@@ -10,7 +10,7 @@
 | **Rolingiz** | Frontend-1 (frontend yetakchisi) |
 | **Nima qilasiz** | Frontend skeleti va menyu, kirish va ro'yxatdan o'tish, xodimlar, sozlamalar, super-admin paneli, onlayn buyurtmalar sahifasi |
 | **Sizning papkalaringiz** | `frontend/src/app/`, `auth/`, `layouts/`, `pages/auth/`, `staff/`, `settings/`, `profile/`, `admin/`, `orders/` |
-| **GitHub** | [`dalerqurbonov56-lang`](https://github.com/dalerqurbonov56-lang) — taklif yuborilgan, **Accept invitation** ni bosing |
+| **GitHub** | [`dalerqurbonov56-lang`](https://github.com/dalerqurbonov56-lang) — repoga qo'shilgan ✓, issue'laringiz sizga biriktirilgan |
 | **Review juftingiz** | Muhammad Majidov — siz uning PR'larini, u sizning PR'laringizni ko'radi |
 | **Sizning TZ'ingiz** | [docs/tz/dalerjon-frontend-1.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/dalerjon-frontend-1.md) — har task bo'yicha qadamlar va qabul mezoni |
 | **AI uchun ko'rsatma** | [docs/ai/dalerjon.md](https://github.com/suyunovdev/Market/blob/main/docs/ai/dalerjon.md) — AI yordamchingizga shu faylni bering |
@@ -67,7 +67,7 @@ Kutayotgan narsangiz hali tayyor bo'lmasa — kutib o'tirmang: `docs/api.md` dag
 
 ## Birinchi qadamlar (18–21 dekabr)
 
-- [ ] GitHub taklifini qabul qilish ([github.com/suyunovdev/Market](https://github.com/suyunovdev/Market))
+- [ ] GitHub taklifini qabul qilish (bajarilgan ✓)
 - [ ] GitHub → Settings → Emails → "Keep my email addresses private" va `git config --global user.email "<...@users.noreply.github.com>"`
 - [ ] GitHub'da 2FA (ikki bosqichli kirish) ni yoqish
 - [ ] Node.js 24, Git, Docker Desktop, VS Code o'rnatish
