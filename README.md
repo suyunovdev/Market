@@ -10,7 +10,7 @@
 | **Rolingiz** | Backend-3 |
 | **Nima qilasiz** | Pul va miqdor utilitlari, kassa smenasi, sotuv, chek, qaytarish |
 | **Sizning papkalaringiz** | `backend/src/shifts/`, `sales/`, `common/money.ts`, `quantity.ts`, `counters.ts` |
-| **GitHub** | [`muhammadaliahmadov30-sketch`](https://github.com/muhammadaliahmadov30-sketch) — taklif yuborilgan, **Accept invitation** ni bosing |
+| **GitHub** | [`muhammadaliahmadov30-sketch`](https://github.com/muhammadaliahmadov30-sketch) — repoga qo'shilgan ✓, issue'laringiz sizga biriktirilgan |
 | **Review juftingiz** | Jahongir — siz uning PR'larini, u sizning PR'laringizni ko'radi |
 | **Sizning TZ'ingiz** | [docs/tz/muhammadali-backend-3.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/muhammadali-backend-3.md) — har task bo'yicha qadamlar va qabul mezoni |
 | **AI uchun ko'rsatma** | [docs/ai/muhammadali.md](https://github.com/suyunovdev/Market/blob/main/docs/ai/muhammadali.md) — AI yordamchingizga shu faylni bering |
@@ -61,7 +61,7 @@ Kutayotgan narsangiz hali tayyor bo'lmasa — kutib o'tirmang: `docs/api.md` dag
 
 ## Birinchi qadamlar (18–21 dekabr)
 
-- [ ] GitHub taklifini qabul qilish ([github.com/suyunovdev/Market](https://github.com/suyunovdev/Market))
+- [ ] GitHub taklifini qabul qilish (bajarilgan ✓)
 - [ ] GitHub → Settings → Emails → "Keep my email addresses private" va `git config --global user.email "<...@users.noreply.github.com>"`
 - [ ] GitHub'da 2FA (ikki bosqichli kirish) ni yoqish
 - [ ] Node.js 24, Git, Docker Desktop, VS Code o'rnatish
