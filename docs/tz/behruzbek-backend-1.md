@@ -20,7 +20,7 @@ Siz platformaning "poydevori"siz: baza sxemasi, kim kirishi mumkinligi va eng mu
 | T-13 | Do'konlarni ajratish, rollar va filial ruxsati | 24.12 | 30.12 | Butun backend |
 | T-26 | Tariflar va limitlar | 04.01 | 08.01 | Dalerjon (T-36), o'zingiz (T-43) |
 | T-43 | Super-admin API | 12.01 | 15.01 | Dalerjon (T-49) |
-| T-57 | Telegram bot | 19.01 | 24.01 | Muhammad Majidov (T-63), Dalerjon (T-62) |
+| T-57 | Telegram bot | 19.01 | 24.01 | Muhammad Majidov (T-63), Dalerjon (T-62), Husanjon (T-59) |
 | T-70 | Xatolarni tuzatish: auth, tenant, tarif, bot | — | 31.01 | Pilot |
 
 ---

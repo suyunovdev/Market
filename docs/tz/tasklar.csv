@@ -7,13 +7,13 @@ T-05,H1,Behruzbek,BE-1,"Baza sxemasi, migratsiya va seed",,23.12,Butun backend,b
 T-06,H1,Muhammadali,BE-3,"Pul, miqdor va raqamlash utilitlari",,23.12,Butun backend,muhammadali-backend-3.md
 T-07,H1,Dalerjon,FE-1,"Frontend skeleti: tema, menyu, rol himoyasi",,23.12,Butun frontend,dalerjon-frontend-1.md
 T-08,H1,Nurmuhammad,Dizayner,Wireframe'lar va asosiy oqimlar,,23.12,Butun frontend,nurmuhammad-dizayner.md
-T-09,H1,Nurmuhammad,Dizayner,Dizayn tokenlari va UI kit,qoralama 23.12,26.12,"Dalerjon (T-07), Umidjon (T-22)",nurmuhammad-dizayner.md
+T-09,H1,Nurmuhammad,Dizayner,Dizayn tokenlari va UI kit,qoralama 23.12,26.12,"Dalerjon (T-07), Umidjon (T-22), Muhammad Majidov (T-20)",nurmuhammad-dizayner.md
 T-10,H1,Muhammad Tovboyev,QA,Test reja va QA tartibi,,23.12,—,tovboyev-qa-landing.md
 T-11,H2,Behruzbek,BE-1,Kirish va sessiyalar (telefon bilan),24.12,26.12,Dalerjon (T-18),behruzbek-backend-1.md
 T-12,H2,Behruzbek,BE-1,Ro'yxatdan o'tish: yangi do'kon,24.12,28.12,Dalerjon (T-18),behruzbek-backend-1.md
 T-13,H2,Behruzbek,BE-1,"Do'konlarni ajratish, rollar va filial ruxsati",24.12,30.12,Butun backend,behruzbek-backend-1.md
 T-14,H2,Husanjon,BE-2,Toifalar va tovarlar API,24.12,29.12,"Muhammad Majidov (T-20), Muhammadali (T-33)",husanjon-backend-2.md
-T-15,H2,Muhammadali,BE-3,Smena API,26.12,30.12,"Niginaxon (T-30), Jahongir (T-35)",muhammadali-backend-3.md
+T-15,H2,Muhammadali,BE-3,Smena API,26.12,30.12,"Niginaxon (T-30), Jahongir (T-35, T-47), Husanjon (T-59)",muhammadali-backend-3.md
 T-16,H2,Jahongir,BE-4,Xodimlar API,24.12,28.12,Dalerjon (T-19),jahongir-backend-4.md
 T-17,H2,Jahongir,BE-4,Filiallar va do'kon sozlamalari API,25.12,29.12,Dalerjon (T-19),jahongir-backend-4.md
 T-18,H2,Dalerjon,FE-1,"Kirish, ro'yxatdan o'tish va parol sahifalari",,29.12,Demo №1,dalerjon-frontend-1.md
@@ -26,7 +26,7 @@ T-24,H2,Nurmuhammad,Dizayner,"Ombor, kirim va mijozlar ekranlari dizayni",,30.12
 T-25,H2,Muhammad Tovboyev,QA,Demo №1 keyslari va regress,,29.12,Demo №1,tovboyev-qa-landing.md
 T-26,YY,Behruzbek,BE-1,Tariflar va limitlar,04.01,08.01,"Dalerjon (T-36), Behruzbek (T-43)",behruzbek-backend-1.md
 T-27,YY,Husanjon,BE-2,"Qoldiq, harakatlar va kirim API",31.12,05.01,"Muhammad Majidov (T-29), Muhammadali (T-33)",husanjon-backend-2.md
-T-28,YY,Jahongir,BE-4,Mijozlar va yetkazib beruvchilar API,31.12,06.01,"Umidjon (T-39), Muhammadali (T-33), Muhammad Majidov (T-29)",jahongir-backend-4.md
+T-28,YY,Jahongir,BE-4,Mijozlar va yetkazib beruvchilar API,31.12,06.01,"Umidjon (T-39), Muhammadali (T-33), Muhammad Majidov (T-29), Husanjon (T-59)",jahongir-backend-4.md
 T-29,YY,Muhammad Majidov,FE-2,Kirim va qoldiq sahifalari,,06.01,—,majidov-frontend-2.md
 T-30,YY,Niginaxon,FE-3,Smena ekranlari,,06.01,—,niginaxon-frontend-3.md
 T-31,YY,Muhammad Tovboyev,QA,Ombor va kirim keyslari,,06.01,—,tovboyev-qa-landing.md
@@ -55,7 +55,7 @@ T-53,H4,Umidjon,FE-4,Mijoz kartasi: qarz daftar va to'lov,,14.01,Demo 20.01,umid
 T-54,H4,Umidjon,FE-4,Xarajatlar sahifasi,,17.01,Demo 20.01,umidjon-frontend-4.md
 T-55,H4,Nurmuhammad,Dizayner,"Vitrina, Mini App va landing dizayni",,16.01,"Muhammad Majidov (T-63), Muhammad Tovboyev (T-68)",nurmuhammad-dizayner.md
 T-56,H4,Muhammad Tovboyev,QA,"Qarz, ombor va hisobot keyslari",,19.01,Demo 20.01,tovboyev-qa-landing.md
-T-57,H5,Behruzbek,BE-1,Telegram bot,19.01,24.01,"Muhammad Majidov (T-63), Dalerjon (T-62)",behruzbek-backend-1.md
+T-57,H5,Behruzbek,BE-1,Telegram bot,19.01,24.01,"Muhammad Majidov (T-63), Dalerjon (T-62), Husanjon (T-59)",behruzbek-backend-1.md
 T-58,H5,Husanjon,BE-2,Vitrina ochiq API,19.01,22.01,Muhammad Majidov (T-63),husanjon-backend-2.md
 T-59,H5,Husanjon,BE-2,Onlayn buyurtmalar API,19.01,24.01,"Dalerjon (T-62), Muhammad Majidov (T-63), Niginaxon (T-64)",husanjon-backend-2.md
 T-60,H5,Muhammadali,BE-3,Buyurtmani sotuvga aylantirish va smena hisoboti,21.01,24.01,"Husanjon (T-59), Niginaxon (T-64)",muhammadali-backend-3.md

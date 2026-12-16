@@ -14,6 +14,7 @@ F-18 jamoaviy o'quv loyihasi · 18.12.2026 – 03.02.2027 · mentor: Ilyos Suyun
 | [docs/tz/](docs/tz/) | Har a'zoning TZ'i |
 | [docs/tz/tasklar.csv](docs/tz/tasklar.csv) | Hamma 80 task bitta jadvalda |
 | [docs/ai/](docs/ai/) | Har a'zoning AI yordamchisi uchun ko'rsatma |
+| `jamoa/<ism>` branch'lari | Har a'zoning shaxsiy sahifasi: vazifalar, muddatlar, bog'liqliklar ([ro'yxat](docs/tz/README.md#shaxsiy-sahifangiz)) |
 
 Treker — GitHub [Issues](../../issues) va Projects.
 

@@ -92,7 +92,7 @@ Fayllarni o'qiy olmasang — Jahongirdan ularni chatga yuklashni so'ra. O'qimasd
 | --- | --- | --- | --- | --- |
 | T-16 | Xodimlar API | 24.12 | 28.12 | Dalerjon (T-19) |
 | T-17 | Filiallar va do'kon sozlamalari API | 25.12 | 29.12 | Dalerjon (T-19) |
-| T-28 | Mijozlar va yetkazib beruvchilar API | 31.12 | 06.01 | Umidjon (T-39), Muhammadali (T-33), Muhammad Majidov (T-29) |
+| T-28 | Mijozlar va yetkazib beruvchilar API | 31.12 | 06.01 | Umidjon (T-39), Muhammadali (T-33), Muhammad Majidov (T-29), Husanjon (T-59) |
 | T-35 | Qarz daftar va to'lovlar API | 08.01 | 12.01 | Umidjon (T-53) |
 | T-47 | Xarajatlar API | 14.01 | 16.01 | Umidjon (T-54) |
 | T-48 | Hisobotlar API | 15.01 | 20.01 | Umidjon (T-65), Jahongir (T-61) |

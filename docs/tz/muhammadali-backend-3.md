@@ -14,7 +14,7 @@ Siz do'konning "kassasi"siz: har bir chek, har bir so'm. Bu yerda xato — do'ko
 | ID | Task | Kontrakt | Muddat | Sizni kim kutadi |
 | --- | --- | --- | --- | --- |
 | T-06 | Pul, miqdor va raqamlash utilitlari | — | 23.12 | Butun backend |
-| T-15 | Smena API | 26.12 | 30.12 | Niginaxon (T-30), Jahongir (T-35) |
+| T-15 | Smena API | 26.12 | 30.12 | Niginaxon (T-30), Jahongir (T-35, T-47), Husanjon (T-59) |
 | T-33 | Sotuv API | 28.12 | 09.01 | Niginaxon (T-37) |
 | T-34 | Chek va sotuvlar ro'yxati API | 08.01 | 12.01 | Niginaxon (T-38) |
 | T-46 | Qaytarish API | 14.01 | 17.01 | Niginaxon (T-52) |

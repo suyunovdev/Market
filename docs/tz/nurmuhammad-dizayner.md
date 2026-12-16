@@ -16,7 +16,7 @@ Siz Market'ning "ko'rinishi"siz. Uchta har xil foydalanuvchi bor: **kassir** (te
 | ID | Task | Muddat | Sizni kim kutadi |
 | --- | --- | --- | --- |
 | T-08 | Wireframe'lar va asosiy oqimlar | 23.12 | Butun frontend |
-| T-09 | Dizayn tokenlari va UI kit (qoralama 23.12) | 26.12 | Dalerjon (T-07), Umidjon (T-22) |
+| T-09 | Dizayn tokenlari va UI kit (qoralama 23.12) | 26.12 | Dalerjon (T-07), Umidjon (T-22), Muhammad Majidov (T-20) |
 | T-23 | Kassa va chek dizayni | 28.12 | Niginaxon (T-21, T-38) |
 | T-24 | Ombor, kirim va mijozlar ekranlari dizayni | 30.12 | Muhammad Majidov (T-29), Umidjon (T-39) |
 | T-40 | Hisobotlar, dashboard va super-admin dizayni | 09.01 | Dalerjon (T-49), Umidjon (T-65, T-66) |

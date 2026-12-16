@@ -28,6 +28,14 @@ Har taskning **qabul mezoni** TZ'da yozilgan va issue'ga ko'chirilgan. Task faqa
 
 **Juftlik qoidasi:** juftingizning PR'larini siz ko'rasiz, u — sizning PR'laringizni. Shuning uchun uning modulini ham tushunasiz: u kasal bo'lsa yoki kechiksa, ishni siz davom ettirasiz. Bitta odamga bog'liq yo'l bo'lmasligi kerak.
 
+## Shaxsiy sahifangiz
+
+Har a'zoning shaxsiy branch'i bor: `jamoa/<ism>` — masalan, [`jamoa/husanjon`](https://github.com/suyunovdev/Market/tree/jamoa/husanjon). GitHub'da branch tanlagichdan (`main` yozuvi turgan tugma) o'z ismingizni tanlang: ochilgan sahifada vazifalaringiz (issue havolalari bilan), muddatlar, kim sizni kutadi, siz kimni kutasiz va birinchi qadamlar.
+
+Ismlar: `behruzbek`, `husanjon`, `muhammadali`, `jahongir`, `dalerjon`, `majidov`, `niginaxon`, `umidjon`, `nurmuhammad`, `tovboyev`.
+
+Bu branch'lar **faqat o'qish uchun** (ularga push qilib bo'lmaydi). Kod yozish uchun har task'ga yangi branch `main`dan ochiladi.
+
 ## AI bilan ishlash
 
 Har a'zo uchun AI yordamchiga ko'rsatma bor: `docs/ai/<ism>.md` (masalan, `docs/ai/husanjon.md`).
