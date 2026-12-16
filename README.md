@@ -10,7 +10,7 @@
 | **Rolingiz** | QA va landing |
 | **Nima qilasiz** | Test reja va test keyslari, har seshanba staging'da tekshiruv, xatolar ro'yxati, landing sahifa |
 | **Sizning papkalaringiz** | `docs/qa/`, `landing/` |
-| **GitHub** | [`mtovboyev18-beep`](https://github.com/mtovboyev18-beep) — taklif yuborilgan, **Accept invitation** ni bosing |
+| **GitHub** | [`mtovboyev18-beep`](https://github.com/mtovboyev18-beep) — repoga qo'shilgan ✓, issue'laringiz sizga biriktirilgan |
 | **Review juftingiz** | Nurmuhammad (landing) — siz uning PR'larini, u sizning PR'laringizni ko'radi |
 | **Sizning TZ'ingiz** | [docs/tz/tovboyev-qa-landing.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/tovboyev-qa-landing.md) — har task bo'yicha qadamlar va qabul mezoni |
 | **AI uchun ko'rsatma** | [docs/ai/tovboyev.md](https://github.com/suyunovdev/Market/blob/main/docs/ai/tovboyev.md) — AI yordamchingizga shu faylni bering |
@@ -57,7 +57,7 @@ Kutayotgan narsangiz hali tayyor bo'lmasa — kutib o'tirmang: `docs/api.md` dag
 
 ## Birinchi qadamlar (18–21 dekabr)
 
-- [ ] GitHub taklifini qabul qilish ([github.com/suyunovdev/Market](https://github.com/suyunovdev/Market))
+- [ ] GitHub taklifini qabul qilish (bajarilgan ✓)
 - [ ] GitHub → Settings → Emails → "Keep my email addresses private" va `git config --global user.email "<...@users.noreply.github.com>"`
 - [ ] GitHub'da 2FA (ikki bosqichli kirish) ni yoqish
 - [ ] Node.js 24, Git, Docker Desktop, VS Code o'rnatish
