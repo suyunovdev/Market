@@ -1,0 +1,79 @@
+name: Xato haqida xabar
+description: Market'dagi xato haqida xabar berish
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Ogohlantirish:** parol, token va haqiqiy do'kon yoki mijoz ma'lumotini yozmang — issue hammaga ko'rinadi.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Qisqacha tavsif
+      description: Nima xato bo'ldi?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Ustuvorlik
+      description: "kritik — pul yoki qoldiq noto'g'ri, boshqa do'kon ma'lumoti ko'rinadi, sotib bo'lmaydi; yuqori — asosiy oqim ishlamaydi; o'rta — noqulay; past — matn yoki ko'rinish"
+      options:
+        - kritik
+        - yuqori
+        - o'rta
+        - past
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Muhit
+      options:
+        - local
+        - staging
+        - production
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: Rol
+      options:
+        - OWNER
+        - MANAGER
+        - CASHIER
+        - STOREKEEPER
+        - SUPER_ADMIN
+        - Xaridor (vitrina)
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Qadamlar
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kutilgan natija
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Haqiqiy natija (xato matni, skrinshot)
+    validations:
+      required: true
