@@ -10,7 +10,7 @@
 | **Rolingiz** | Backend-4 |
 | **Nima qilasiz** | Xodimlar, filiallar va sozlamalar, mijozlar va qarz daftar, yetkazib beruvchilar, xarajatlar, hisobotlar va dashboard |
 | **Sizning papkalaringiz** | `backend/src/users/`, `store/`, `customers/`, `suppliers/`, `expenses/`, `reports/` |
-| **GitHub** | [`soliyevu84`](https://github.com/soliyevu84) — taklif yuborilgan, **Accept invitation** ni bosing |
+| **GitHub** | [`soliyevu84`](https://github.com/soliyevu84) — repoga qo'shilgan ✓, issue'laringiz sizga biriktirilgan |
 | **Review juftingiz** | Muhammadali — siz uning PR'larini, u sizning PR'laringizni ko'radi |
 | **Sizning TZ'ingiz** | [docs/tz/jahongir-backend-4.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/jahongir-backend-4.md) — har task bo'yicha qadamlar va qabul mezoni |
 | **AI uchun ko'rsatma** | [docs/ai/jahongir.md](https://github.com/suyunovdev/Market/blob/main/docs/ai/jahongir.md) — AI yordamchingizga shu faylni bering |
@@ -62,7 +62,7 @@ Kutayotgan narsangiz hali tayyor bo'lmasa — kutib o'tirmang: `docs/api.md` dag
 
 ## Birinchi qadamlar (18–21 dekabr)
 
-- [ ] GitHub taklifini qabul qilish ([github.com/suyunovdev/Market](https://github.com/suyunovdev/Market))
+- [ ] GitHub taklifini qabul qilish (bajarilgan ✓)
 - [ ] GitHub → Settings → Emails → "Keep my email addresses private" va `git config --global user.email "<...@users.noreply.github.com>"`
 - [ ] GitHub'da 2FA (ikki bosqichli kirish) ni yoqish
 - [ ] Node.js 24, Git, Docker Desktop, VS Code o'rnatish
