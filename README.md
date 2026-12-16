@@ -10,7 +10,7 @@
 | **Rolingiz** | Frontend-3 |
 | **Nima qilasiz** | Kassa ekrani (POS): smena, skaner bilan sotuv, to'lov, chek, sotuvlar tarixi, qaytarish |
 | **Sizning papkalaringiz** | `frontend/src/pages/pos/`, `pages/sales/`, `features/receipt/`, `features/scanner/` |
-| **GitHub** | [`niginashomurodova`](https://github.com/niginashomurodova) — taklif yuborilgan, **Accept invitation** ni bosing |
+| **GitHub** | [`niginashomurodova`](https://github.com/niginashomurodova) — repoga qo'shilgan ✓, issue'laringiz sizga biriktirilgan |
 | **Review juftingiz** | Umidjon — siz uning PR'larini, u sizning PR'laringizni ko'radi |
 | **Sizning TZ'ingiz** | [docs/tz/niginaxon-frontend-3.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/niginaxon-frontend-3.md) — har task bo'yicha qadamlar va qabul mezoni |
 | **AI uchun ko'rsatma** | [docs/ai/niginaxon.md](https://github.com/suyunovdev/Market/blob/main/docs/ai/niginaxon.md) — AI yordamchingizga shu faylni bering |
@@ -66,7 +66,7 @@ Kutayotgan narsangiz hali tayyor bo'lmasa — kutib o'tirmang: `docs/api.md` dag
 
 ## Birinchi qadamlar (18–21 dekabr)
 
-- [ ] GitHub taklifini qabul qilish ([github.com/suyunovdev/Market](https://github.com/suyunovdev/Market))
+- [ ] GitHub taklifini qabul qilish (bajarilgan ✓)
 - [ ] GitHub → Settings → Emails → "Keep my email addresses private" va `git config --global user.email "<...@users.noreply.github.com>"`
 - [ ] GitHub'da 2FA (ikki bosqichli kirish) ni yoqish
 - [ ] Node.js 24, Git, Docker Desktop, VS Code o'rnatish
