@@ -10,7 +10,7 @@
 | **Rolingiz** | Frontend-4 |
 | **Nima qilasiz** | Umumiy komponentlar, mijozlar va qarz daftar, yetkazib beruvchilar, xarajatlar, hisobotlar, dashboard |
 | **Sizning papkalaringiz** | `frontend/src/components/`, `lib/format.ts`, `pages/customers/`, `suppliers/`, `expenses/`, `reports/`, `dashboard/` |
-| **GitHub** | [`ufayzimurodov`](https://github.com/ufayzimurodov) — taklif yuborilgan, **Accept invitation** ni bosing |
+| **GitHub** | [`ufayzimurodov`](https://github.com/ufayzimurodov) — repoga qo'shilgan ✓, issue'laringiz sizga biriktirilgan |
 | **Review juftingiz** | Niginaxon — siz uning PR'larini, u sizning PR'laringizni ko'radi |
 | **Sizning TZ'ingiz** | [docs/tz/umidjon-frontend-4.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/umidjon-frontend-4.md) — har task bo'yicha qadamlar va qabul mezoni |
 | **AI uchun ko'rsatma** | [docs/ai/umidjon.md](https://github.com/suyunovdev/Market/blob/main/docs/ai/umidjon.md) — AI yordamchingizga shu faylni bering |
@@ -66,7 +66,7 @@ Kutayotgan narsangiz hali tayyor bo'lmasa — kutib o'tirmang: `docs/api.md` dag
 
 ## Birinchi qadamlar (18–21 dekabr)
 
-- [ ] GitHub taklifini qabul qilish ([github.com/suyunovdev/Market](https://github.com/suyunovdev/Market))
+- [ ] GitHub taklifini qabul qilish (bajarilgan ✓)
 - [ ] GitHub → Settings → Emails → "Keep my email addresses private" va `git config --global user.email "<...@users.noreply.github.com>"`
 - [ ] GitHub'da 2FA (ikki bosqichli kirish) ni yoqish
 - [ ] Node.js 24, Git, Docker Desktop, VS Code o'rnatish
