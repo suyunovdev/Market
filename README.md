@@ -10,7 +10,7 @@
 | **Rolingiz** | Backend-2 |
 | **Nima qilasiz** | Tovar katalogi, ombor (qoldiq, kirim, inventarizatsiya, ko'chirish), onlayn buyurtmalar |
 | **Sizning papkalaringiz** | `backend/src/catalog/`, `stock/`, `orders/` |
-| **GitHub** | [`storayeva117-creator`](https://github.com/storayeva117-creator) — taklif yuborilgan, **Accept invitation** ni bosing |
+| **GitHub** | [`storayeva117-creator`](https://github.com/storayeva117-creator) — repoga qo'shilgan ✓, issue'laringiz sizga biriktirilgan |
 | **Review juftingiz** | Behruzbek — siz uning PR'larini, u sizning PR'laringizni ko'radi |
 | **Sizning TZ'ingiz** | [docs/tz/husanjon-backend-2.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/husanjon-backend-2.md) — har task bo'yicha qadamlar va qabul mezoni |
 | **AI uchun ko'rsatma** | [docs/ai/husanjon.md](https://github.com/suyunovdev/Market/blob/main/docs/ai/husanjon.md) — AI yordamchingizga shu faylni bering |
@@ -65,7 +65,7 @@ Kutayotgan narsangiz hali tayyor bo'lmasa — kutib o'tirmang: `docs/api.md` dag
 
 ## Birinchi qadamlar (18–21 dekabr)
 
-- [ ] GitHub taklifini qabul qilish ([github.com/suyunovdev/Market](https://github.com/suyunovdev/Market))
+- [ ] GitHub taklifini qabul qilish (bajarilgan ✓)
 - [ ] GitHub → Settings → Emails → "Keep my email addresses private" va `git config --global user.email "<...@users.noreply.github.com>"`
 - [ ] GitHub'da 2FA (ikki bosqichli kirish) ni yoqish
 - [ ] Node.js 24, Git, Docker Desktop, VS Code o'rnatish
