@@ -45,7 +45,7 @@ Siz do'konning "omboriga" javobgarsiz: qaysi tovar qancha bor, qayerdan keldi, q
 
 **Testlar:** unit — EAN-13 nazorat raqami (ma'lum kodlar: `4006381333931`), shtrix-kod dublikati, `PIECE` tovarga `minStock: 1.5` → `422`. E2E — boshqa do'konning tovari `404`; kassir tovar yarata olmaydi (`403`).
 
-**Qayerdan boshlash:** kontrakt PR'i birinchi (24.12) — Muhammad Majidov shu kuni sahifani boshlaydi. Keyin toifalar (oddiy CRUD — skeletdagi namuna modul bilan bir xil), keyin tovarlar.
+**Qayerdan boshlash:** kontrakt PR'i birinchi (24.12) — Muhammad Majidov shu kuni sahifani boshlaydi. Keyin toifalar (oddiy CRUD: controller → service → Prisma; tuzilmasi `health/` va `auth/` dagidek, to'liq namuna — F-2 dagi [`chairs` moduli](https://github.com/suyunovdev/Dental/tree/main/backend/src/chairs)), keyin tovarlar.
 
 **Qabul mezoni**
 

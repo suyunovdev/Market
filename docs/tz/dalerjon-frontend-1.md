@@ -34,7 +34,7 @@ Skeletda (T-01, Ilyos) Vite + React 19 + AntD 6 + TanStack Query + React Router,
 3. **Layout'lar:** `MainLayout` (chap menyu, header'da do'kon nomi, foydalanuvchi menyusi), `AuthLayout`. `PosLayout` (Niginaxon) va `PublicLayout` (Muhammad Majidov) uchun bo'sh fayl va yo'l.
 4. **Tema:** `theme.ts` — Nurmuhammadning tokenlari (T-09 qoralamasi 23.12; yakuniysi 26.12 da yangilanadi). Komponentlarda rang kodi yo'q.
 5. **`BranchProvider` / `useBranch()`** — stub: CASHIER/STOREKEEPER uchun `me.branchId`, boshqalar uchun birinchi filial. T-36 da tanlagich qo'shiladi.
-6. `lib/labels.ts` — rollar nomlari ("Do'kon egasi", "Menejer", "Kassir", "Omborchi").
+6. `lib/labels.ts` — rollar nomlari skeletda bor (`ROLE_MAP`). Ranglarini T-09 tokenlariga moslang; boshqa holatlar shu faylga shu tuzilmada qo'shiladi.
 7. Staging'da "STAGING" belgisi (`VITE_APP_ENV`).
 8. `docs/frontend.md` (1 sahifa): yangi sahifa qanday qo'shiladi (menu → router → api hook → sahifa), 4 holat qoidasi.
 

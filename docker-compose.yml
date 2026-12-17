@@ -1,0 +1,22 @@
+# Lokal ishlab chiqish uchun faqat baza. Backend va frontend `npm run dev` bilan ishlaydi.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: market-db
+    environment:
+      POSTGRES_USER: market
+      POSTGRES_PASSWORD: market
+      POSTGRES_DB: market
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U market -d market"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:
