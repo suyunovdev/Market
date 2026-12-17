@@ -55,7 +55,9 @@ Siz platformaning "poydevori"siz: baza sxemasi, kim kirishi mumkinligi va eng mu
    - Har model (Store, RefreshToken, SubscriptionPayment'dan tashqari) — `storeId Int` + `store Store @relation(...)` + `@@index([storeId])`.
    - Do'kon ichida unique kalitlar — `@@unique([storeId, barcode])`, `@@unique([storeId, number])` va hokazo.
    - Miqdor — `Decimal @db.Decimal(12, 3)`. Pul — `Int`. `spentAt` — `@db.Date`. `StoreCounter` — `@@id([storeId, key])`.
-2. Birinchi migratsiya: `npx prisma migrate dev --name init`.
+2. Skeletda `init` migratsiyasi bor (`User`, `RefreshToken`). Sizniki — keyingisi: `npx prisma migrate dev --create-only --name schema`.
+   - `User` ga majburiy `phone` qo'shiladi, skelet seed'idagi soxta xodimlar (`owner`, `cashier` ...) unga xalaqit beradi. Yaratilgan `migration.sql` boshiga `DELETE FROM "RefreshToken"; DELETE FROM "User";` yozing, keyin `npx prisma migrate dev`. Staging'da ham shu ishlaydi.
+   - `username` o'chgani uchun skeletdagi `auth.service.ts`, DTO'lar va seed **shu PR'da** `phone` ga o'tkaziladi (T-11 ning 1-bandi), aks holda CI qizil bo'ladi.
 3. Ikkinchi migratsiya — qo'lda SQL: `npx prisma migrate dev --create-only --name constraints` → 6.3-bo'limdagi SQL → `npx prisma migrate dev`.
 4. `src/prisma/tenant-models.ts` — `storeId` bor modellar ro'yxati (`TENANT_MODELS`). T-13 shundan foydalanadi.
 5. `prisma/seed.ts` — faqat soxta ma'lumot (`@faker-js/faker`):
@@ -142,7 +144,7 @@ Skeletda login, refresh, logout, `me`, parolni almashtirish **ishlaydi** (userna
 4. **`JwtAuthGuard`** har so'rovda xodimni o'qiydi: `isActive`, `role`, `storeId`, `branchId`, do'kon `status`. Do'kon `BLOCKED` → `403 STORE_BLOCKED`. SUPER_ADMIN faqat `/api/admin/*` va `/api/auth/*` ga kira oladi, boshqasi — `403`.
 5. **`mustChangePassword`** — skeletdagidek: faqat `/auth/me`, `/auth/change-password`, `/auth/logout`.
 6. **`BranchAccessService.assertBranch(user, branchId)`**: `user.branchId` bo'lsa va boshqa filial so'ralsa → `403 BRANCH_FORBIDDEN`; filial shu do'konniki bo'lmasa → `404`. `resolveBranch(user, branchId?)` — CASHIER va STOREKEEPER uchun `branchId` yuborilmasa o'z filialini qaytaradi.
-7. **`AuditService.log()`** — `storeId` kontekstdan.
+7. **`AuditService.log()`** — skeletda faqat server logiga yozadi. T-05 dagi `AuditLog` jadvaliga yozadigan qiling, `storeId` kontekstdan. Imzo o'zgarmaydi: `log(entry, tx?)`.
 8. **Tenant e2e testi** — `test/tenant.e2e-spec.ts`, jadval ko'rinishida: `[metod, yo'l, A do'kon xodimi B do'konning id'si bilan, kutilgan: 404 yoki bo'sh ro'yxat]`. H2 endpoint'lari (users, branches, store, categories, products) uchun to'ldiring. Keyingi modullar egalari o'z qatorlarini qo'shadi.
 9. **Rollar e2e testi** — `test/roles.e2e-spec.ts`: `[metod, yo'l, rol, kutilgan status]`, 9-bo'lim jadvali bo'yicha, H2 endpoint'lari uchun.
 10. Jamoaga qisqa yo'riqnoma (`docs/tenant.md`, 1 sahifa): yangi endpoint qo'shganda tenant va rollar jadvaliga qanday qator qo'shiladi.

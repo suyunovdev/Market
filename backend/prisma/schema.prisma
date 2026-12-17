@@ -1,0 +1,52 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// Skelet (T-01): faqat kirish uchun kerakli ikki jadval.
+// Qolgan 29 jadval, Store bilan bog'lanish va telefon bilan login — T-05 va T-11 (Behruzbek).
+// Sxema: docs/arxitektura.md, 6-bo'lim.
+
+enum Role {
+  SUPER_ADMIN
+  OWNER
+  MANAGER
+  CASHIER
+  STOREKEEPER
+}
+
+/// Xodim
+model User {
+  id                 Int       @id @default(autoincrement())
+  fullName           String
+  username           String    @unique
+  passwordHash       String
+  role               Role
+  isActive           Boolean   @default(true)
+  mustChangePassword Boolean   @default(false)
+  lastLoginAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  refreshTokens RefreshToken[]
+}
+
+/// Sessiya (refresh token). Bazada faqat sha256 xeshi turadi.
+model RefreshToken {
+  id           Int       @id @default(autoincrement())
+  userId       Int
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash    String    @unique
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  replacedById Int?
+  userAgent    String?
+  ip           String?
+  createdAt    DateTime  @default(now())
+
+  @@index([userId])
+}
