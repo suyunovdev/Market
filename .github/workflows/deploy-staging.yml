@@ -51,7 +51,7 @@ jobs:
               echo "Staging ishlayapti: $body"
               exit 0
             fi
-            echo "Kutilmoqda ($i/30): ${body:-javob yo'q}"
+            echo "Kutilmoqda ($i/30): ${body:-javob kelmadi}"
             sleep 10
           done
           echo "Staging health check o'tmadi"
