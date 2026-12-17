@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Role } from '../generated/prisma/client.js';
+import { internalEan13 } from './ean13.js';
 import {
   CategoryDto,
   CreateCategoryDto,
@@ -81,7 +82,9 @@ export class CatalogService {
   }
 
   generateBarcode(id: number): Promise<ProductDto> {
-    return Promise.resolve(this.patch(this.fakeProduct(null), { id }));
+    return Promise.resolve(
+      this.patch(this.fakeProduct(null), { id, barcode: internalEan13(id) }),
+    );
   }
 
   /** TZ 7-bo'lim: Muhammadali (T-33) sotuvda ishlatadi — 26.12 kelishiladi. */
