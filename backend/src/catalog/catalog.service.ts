@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Role } from '../generated/prisma/client.js';
 import { internalEan13 } from './ean13.js';
+import { assertQuantityValid } from './quantity.js';
 import {
   CategoryDto,
   CreateCategoryDto,
@@ -61,6 +62,9 @@ export class CatalogService {
   }
 
   createProduct(dto: CreateProductDto): Promise<ProductDto> {
+    if (dto.minStock !== undefined) {
+      assertQuantityValid(dto.unit, dto.minStock, 'minStock');
+    }
     return Promise.resolve(
       this.patch(this.fakeProduct(null), {
         name: dto.name,
@@ -76,6 +80,10 @@ export class CatalogService {
   }
 
   updateProduct(id: number, dto: UpdateProductDto): Promise<ProductDto> {
+    if (dto.minStock !== undefined) {
+      // Keyingi PR'da birlik bazadan olinadi; hozircha DTO'dagi yoki soxta PIECE.
+      assertQuantityValid(dto.unit ?? Unit.PIECE, dto.minStock, 'minStock');
+    }
     return Promise.resolve(
       this.patch(this.fakeProduct(null), Object.assign({}, dto, { id })),
     );
