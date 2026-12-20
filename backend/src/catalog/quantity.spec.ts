@@ -27,6 +27,11 @@ describe('Miqdor birlikka mosligi', () => {
     expect(isQuantityValid(Unit.METER, 12)).toBe(true);
   });
 
+  it('KG uchun eng kichik miqdor 0.001 qabul qilinadi', () => {
+    expect(isQuantityValid(Unit.KG, 0.001)).toBe(true);
+    expect(isQuantityValid(Unit.KG, 0.0005)).toBe(false);
+  });
+
   it('KG uchun 3 xonadan ko\'p kasrni rad etadi', () => {
     expect(isQuantityValid(Unit.KG, 1.2555)).toBe(false);
   });
