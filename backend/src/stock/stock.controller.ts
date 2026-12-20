@@ -1,18 +1,28 @@
 import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Query } from '@nestjs/common';
-import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  ApiExtraModels,
+  ApiOkResponse,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+  getSchemaPath,
+} from '@nestjs/swagger';
 import { Role } from '../generated/prisma/client.js';
 import { Roles } from '../common/decorators/roles.decorator.js';
-import { ApiPaginatedResponse } from '../common/dto/pagination.dto.js';
+import { ApiPaginatedResponse, PaginatedDto } from '../common/dto/pagination.dto.js';
 import { StockService } from './stock.service.js';
 import {
   CreateReceiptDto,
+  PosCatalogQueryDto,
   PosProductDto,
   ReceiptQueryDto,
   StockListQueryDto,
+  StockListResponseDto,
   StockMovementQueryDto,
   StockMovementRowDto,
   StockReceiptDto,
   StockRowDto,
+  StockTotalsDto,
 } from './dto/index.js';
 
 /** Qoldiq va harakatlar — docs/api.md 4.6 (T-27). Hamma ko'radi; CASHIER tannarxni ko'rmaydi. */
@@ -22,9 +32,23 @@ export class StockController {
   constructor(private readonly stockService: StockService) {}
 
   @Get()
-  @ApiOperation({ summary: "Qoldiq ro'yxati (filial, qidiruv, toifa, kam qoldi)" })
-  @ApiPaginatedResponse(StockRowDto)
-  list(@Query() query: StockListQueryDto) {
+  @ApiOperation({ summary: "Qoldiq ro'yxati (filial, qidiruv, toifa, kam qoldi) + totals.value" })
+  @ApiExtraModels(PaginatedDto, StockRowDto, StockTotalsDto)
+  @ApiOkResponse({
+    description: "Sahifalangan ro'yxat + totals (value — faqat OWNER)",
+    schema: {
+      allOf: [
+        { $ref: getSchemaPath(PaginatedDto) },
+        {
+          properties: {
+            items: { type: 'array', items: { $ref: getSchemaPath(StockRowDto) } },
+            totals: { $ref: getSchemaPath(StockTotalsDto) },
+          },
+        },
+      ],
+    },
+  })
+  list(@Query() query: StockListQueryDto): Promise<StockListResponseDto> {
     return this.stockService.listStock(query);
   }
 
@@ -46,8 +70,8 @@ export class PosCatalogController {
   @Get('catalog')
   @ApiOperation({ summary: 'Kassa uchun faol tovarlar (available bilan)' })
   @ApiResponse({ status: 200, type: [PosProductDto] })
-  catalog() {
-    return this.stockService.listPosCatalog();
+  catalog(@Query() query: PosCatalogQueryDto) {
+    return this.stockService.listPosCatalog(query.branchId);
   }
 }
 

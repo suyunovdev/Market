@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
 import { IsBoolean, IsEnum, IsInt, IsOptional, IsString } from 'class-validator';
-import { PaginationQueryDto } from '../../common/dto/pagination.dto.js';
+import { PaginatedDto, PaginationQueryDto } from '../../common/dto/pagination.dto.js';
 import { Unit } from '../../catalog/dto/index.js';
 
 /**
@@ -30,6 +30,18 @@ export class BranchShortDto {
 
   @ApiProperty({ example: 'Asosiy filial' })
   name!: string;
+}
+
+/** Harakat tarixidagi tovar — kontraktda { id, name, unit } (shtrix-kodsiz). */
+export class MovementProductShortDto {
+  @ApiProperty({ example: 41 })
+  id!: number;
+
+  @ApiProperty({ example: 'Coca-Cola 1,5 l' })
+  name!: string;
+
+  @ApiProperty({ enum: Unit, enumName: 'Unit', example: Unit.PIECE })
+  unit!: Unit;
 }
 
 export class UserShortDto {
@@ -117,8 +129,8 @@ export class StockMovementRowDto {
   @ApiProperty({ enum: MovementType, enumName: 'MovementType', example: MovementType.RECEIPT })
   type!: MovementType;
 
-  @ApiProperty({ type: StockProductShortDto })
-  product!: StockProductShortDto;
+  @ApiProperty({ type: MovementProductShortDto })
+  product!: MovementProductShortDto;
 
   @ApiProperty({ type: BranchShortDto })
   branch!: BranchShortDto;
@@ -148,6 +160,17 @@ export class StockMovementRowDto {
   createdAt!: string;
 }
 
+/** `GET /api/stock` qo'shimcha yig'masi: `totals.value` — faqat OWNER ko'radi. */
+export class StockTotalsDto {
+  @ApiProperty({ example: 4200000, nullable: true, description: 'OWNER uchun ombor qiymati, boshqalar uchun null' })
+  value!: number | null;
+}
+
+export class StockListResponseDto extends PaginatedDto<StockRowDto> {
+  @ApiProperty({ type: StockTotalsDto })
+  totals!: StockTotalsDto;
+}
+
 export class StockMovementQueryDto extends PaginationQueryDto {
   @ApiPropertyOptional({ example: 1 })
   @IsOptional()
@@ -175,6 +198,15 @@ export class StockMovementQueryDto extends PaginationQueryDto {
   @IsOptional()
   @IsString()
   to?: string;
+}
+
+/** So'rov: `GET /api/pos/catalog?branchId=`. */
+export class PosCatalogQueryDto {
+  @ApiPropertyOptional({ example: 1, description: "Filial; berilmasa — foydalanuvchining asosiy filiali" })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  branchId?: number;
 }
 
 /** Javob: kassa katalogi qatori — `GET /api/pos/catalog`. */

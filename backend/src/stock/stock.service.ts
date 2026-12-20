@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { paginate, type Paginated } from '../common/dto/pagination.dto.js';
 import {
   CreateReceiptDto,
   DocStatus,
@@ -6,7 +7,9 @@ import {
   PosProductDto,
   ReceiptQueryDto,
   StockListQueryDto,
+  StockListResponseDto,
   StockMovementQueryDto,
+  StockMovementRowDto,
   StockReceiptDto,
   StockRowDto,
   Unit,
@@ -29,37 +32,34 @@ export class StockService {
     unit: Unit.PIECE,
   };
 
-  listStock(query: StockListQueryDto): Promise<{ items: StockRowDto[]; total: number }> {
-    void query;
-    return Promise.resolve({ items: [this.fakeStockRow()], total: 1 });
-  }
-
-  listMovements(
-    query: StockMovementQueryDto,
-  ): Promise<{ items: StockRowDto[] | unknown[]; total: number }> {
-    void query;
+  listStock(query: StockListQueryDto): Promise<StockListResponseDto> {
+    const row = this.fakeStockRow();
     return Promise.resolve({
-      items: [
-        {
-          id: 120,
-          type: MovementType.RECEIPT,
-          product: this.product,
-          branch: this.branch,
-          quantity: 10,
-          balanceAfter: 24,
-          unitCost: 2000,
-          refType: 'RECEIPT',
-          refId: 7,
-          refNumber: 12,
-          user: this.user,
-          createdAt: new Date().toISOString(),
-        },
-      ],
-      total: 1,
+      ...paginate([row], 1, query),
+      totals: { value: row.value },
     });
   }
 
-  listPosCatalog(): Promise<PosProductDto[]> {
+  listMovements(query: StockMovementQueryDto): Promise<Paginated<StockMovementRowDto>> {
+    const row: StockMovementRowDto = {
+      id: 120,
+      type: MovementType.RECEIPT,
+      product: { id: this.product.id, name: this.product.name, unit: this.product.unit },
+      branch: this.branch,
+      quantity: 10,
+      balanceAfter: 24,
+      unitCost: 2000,
+      refType: 'RECEIPT',
+      refId: 7,
+      refNumber: 12,
+      user: this.user,
+      createdAt: new Date().toISOString(),
+    };
+    return Promise.resolve(paginate([row], 1, query));
+  }
+
+  listPosCatalog(branchId?: number): Promise<PosProductDto[]> {
+    void branchId;
     return Promise.resolve([
       {
         id: 41,
@@ -74,9 +74,9 @@ export class StockService {
     ]);
   }
 
-  listReceipts(query: ReceiptQueryDto): Promise<{ items: StockReceiptDto[]; total: number }> {
-    void query;
-    return Promise.resolve({ items: [this.fakeReceipt()], total: 1 });
+  listReceipts(query: ReceiptQueryDto): Promise<Paginated<StockReceiptDto>> {
+    // Ro'yxatda `items` bo'sh massiv bo'ladi (api.md 4.6) — qatorlarni faqat GET :id beradi.
+    return Promise.resolve(paginate([this.fakeReceipt(7, { items: [] })], 1, query));
   }
 
   getReceipt(id: number): Promise<StockReceiptDto> {
@@ -123,7 +123,7 @@ export class StockService {
 
   private fakeReceipt(
     id = 7,
-    patch: Partial<Pick<StockReceiptDto, 'status' | 'note' | 'postedAt' | 'postedBy'>> = {},
+    patch: Partial<Pick<StockReceiptDto, 'status' | 'note' | 'postedAt' | 'postedBy' | 'items'>> = {},
   ): StockReceiptDto {
     return {
       id,
@@ -133,7 +133,7 @@ export class StockService {
       status: patch.status ?? DocStatus.DRAFT,
       total: 20000,
       note: patch.note ?? null,
-      items: [
+      items: patch.items ?? [
         {
           id: 101,
           productId: 41,
