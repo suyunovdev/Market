@@ -15,8 +15,11 @@ export const IMPORT_HEADERS = [
   'Kam qolgan chegarasi',
 ];
 
-/** Namuna qator: o'quvchi shablonni ochganda qanday to'ldirishni ko'radi. */
-const SAMPLE_ROW = ['Olma', '123456', 'Meva', 'kg', 12000, 5];
+/** Namuna qatorlar (TZ: 2 ta misol): foydalanuvchi shablonni ochganda qanday to'ldirishni ko'radi. */
+export const SAMPLE_ROWS: (string | number)[][] = [
+  ['Olma', '123456', 'Meva', 'kg', 12000, 5],
+  ['Suv 1,5 l', '200000000417', 'Ichimliklar', 'dona', 4000, 10],
+];
 
 /** Shablon `.xlsx` faylini baytlar (Buffer) sifatida qaytaradi. */
 export async function buildImportTemplate(): Promise<Buffer> {
@@ -25,7 +28,7 @@ export async function buildImportTemplate(): Promise<Buffer> {
 
   sheet.addRow(IMPORT_HEADERS);
   sheet.getRow(1).font = { bold: true };
-  sheet.addRow(SAMPLE_ROW);
+  for (const sample of SAMPLE_ROWS) sheet.addRow(sample);
 
   for (let col = 1; col <= IMPORT_COLUMNS; col++) {
     sheet.getColumn(col).width = 22;

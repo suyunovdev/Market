@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Role } from '../generated/prisma/client.js';
+import { buildImportTemplate } from '../media/import-template.js';
 import { internalEan13 } from './ean13.js';
 import { assertQuantityValid } from './quantity.js';
 import {
@@ -93,6 +94,11 @@ export class CatalogService {
     return Promise.resolve(
       this.patch(this.fakeProduct(null), { id, barcode: internalEan13(id) }),
     );
+  }
+
+  /** T-44: import uchun namunaviy `.xlsx` fayl (bazaga tegmaydi). */
+  importTemplate(): Promise<Buffer> {
+    return buildImportTemplate();
   }
 
   /** TZ 7-bo'lim: Muhammadali (T-33) sotuvda ishlatadi — 26.12 kelishiladi. */

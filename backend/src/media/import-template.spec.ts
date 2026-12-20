@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildImportTemplate } from './import-template.js';
+import { buildImportTemplate, SAMPLE_ROWS } from './import-template.js';
 import { IMPORT_COLUMNS, readImportFile } from './excel-file.js';
 
 describe('buildImportTemplate', () => {
@@ -11,8 +11,9 @@ describe('buildImportTemplate', () => {
     const result = await readImportFile(buffer);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.rows).toHaveLength(1);
-    expect(result.rows[0].ok).toBe(true);
+    // TZ: shablonda 2 ta misol qator bo'ladi va ikkisi ham to'g'ri o'qilishi kerak.
+    expect(result.rows).toHaveLength(SAMPLE_ROWS.length);
+    for (const row of result.rows) expect(row.ok).toBe(true);
   });
 
   it('ustunlar soni excel-file kutgan bilan mos', async () => {
