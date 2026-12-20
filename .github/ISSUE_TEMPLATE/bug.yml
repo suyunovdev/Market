@@ -1,42 +1,31 @@
-name: Xato haqida xabar
-description: Market'dagi xato haqida xabar berish
-title: "[BUG] "
+name: Xato (bug) haqida xabar
+description: Test paytida topilgan xatoni yozing. Majburiy maydonlarni to'liq to'ldiring.
+title: "[MODUL] qisqa tavsif"
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        > **Ogohlantirish:** parol, token va haqiqiy do'kon yoki mijoz ma'lumotini yozmang — issue hammaga ko'rinadi.
+        Sarlavhada modul kodini yozing, masalan: `[SALE] 422 o'rniga 500 qaytadi`.
+        Qadamlar aniq bo'lsin — boshqa odam aynan takrorlay olishi kerak.
+        Parol, token, haqiqiy mijoz ma'lumoti va uning skrinshotini yozmang.
 
   - type: textarea
     id: description
     attributes:
       label: Qisqacha tavsif
-      description: Nima xato bo'ldi?
+      description: Nima xato bo'ldi? Bir-ikki gapda yozing.
     validations:
       required: true
 
   - type: dropdown
-    id: priority
-    attributes:
-      label: Ustuvorlik
-      description: "kritik — pul yoki qoldiq noto'g'ri, boshqa do'kon ma'lumoti ko'rinadi, sotib bo'lmaydi; yuqori — asosiy oqim ishlamaydi; o'rta — noqulay; past — matn yoki ko'rinish"
-      options:
-        - kritik
-        - yuqori
-        - o'rta
-        - past
-    validations:
-      required: true
-
-  - type: dropdown
-    id: environment
+    id: env
     attributes:
       label: Muhit
       options:
-        - local
-        - staging
-        - production
+        - Local (localhost:5173)
+        - Staging
+        - Production (Ilyos ruxsati bilan)
     validations:
       required: true
 
@@ -44,6 +33,7 @@ body:
     id: role
     attributes:
       label: Rol
+      description: Xato qaysi rol bilan ko'rindi?
       options:
         - OWNER
         - MANAGER
@@ -54,13 +44,53 @@ body:
     validations:
       required: true
 
+  - type: dropdown
+    id: module
+    attributes:
+      label: Modul
+      options:
+        - AUTH
+        - TENANT
+        - ROLES
+        - CATALOG
+        - STOCK
+        - SHIFT
+        - SALE
+        - RETURN
+        - DEBT
+        - EXP
+        - REPORT
+        - ORDER
+        - TG
+        - PLAN
+        - ADMIN
+        - UI
+        - LAND
+        - Boshqa
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Ustuvorlik
+      description: "P0 — ish to'siladi, P1 — asosiy oqim buziladi, P2 — ikkinchi darajali, P3 — kosmetik"
+      options:
+        - P0 — Blocker
+        - P1 — Yuqori
+        - P2 — O'rta
+        - P3 — Past
+    validations:
+      required: true
+
   - type: textarea
     id: steps
     attributes:
       label: Qadamlar
       placeholder: |
-        1. ...
-        2. ...
+        1. OWNER bilan kirish
+        2. /pos ga o'tish
+        3. ...
     validations:
       required: true
 
@@ -68,12 +98,43 @@ body:
     id: expected
     attributes:
       label: Kutilgan natija
+      placeholder: "Masalan: 422 PAYMENT_MISMATCH va o'zbekcha xato matni"
     validations:
       required: true
 
   - type: textarea
     id: actual
     attributes:
-      label: Haqiqiy natija (xato matni, skrinshot)
+      label: Haqiqiy natija
+      placeholder: "Masalan: 500 va 'Internal server error'"
     validations:
       required: true
+
+  - type: input
+    id: ref
+    attributes:
+      label: Hujjat havolasi
+      description: arxitektura.md bo'limi yoki api.md paragrafi
+      placeholder: "arxitektura 7.6 / api.md 2.3"
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Qo'shimcha
+      description: Xato matni, HTTP kod, brauzer versiyasi, skrinshot (soxta ma'lumot bilan)
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Tekshiruv
+      options:
+        - label: Testda soxta ma'lumot ishlatdim (haqiqiy mijoz yoki do'kon ma'lumoti yo'q)
+          required: true
+        - label: Parol, token yoki sir skrinshot/matnda yo'q
+          required: true
+        - label: Xatoni bir marta qayta urinib ko'rdim va u yana takrorlandi
+          required: true

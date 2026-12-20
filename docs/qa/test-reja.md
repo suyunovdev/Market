@@ -1,0 +1,130 @@
+# Test rejasi — Market platformasi (T-10)
+
+Holat: qoralama, v1.0 (16.12.2026)
+Egasi: Muhammad Tovboyev (QA)
+Asos: `docs/arxitektura.md` v1.0. Hujjat faqat PR orqali o'zgartiriladi.
+
+## 1. Maqsad
+
+Market platformasida xatolarni ishlab chiqarishga chiqishdan oldin topish va
+har bir xato bir xil, tushunarli ko'rinishda yozilishini ta'minlash.
+
+## 2. Qamrov
+
+Sinovdan o'tadi (arxitektura 1-bo'lim, MVP):
+
+- ro'yxatdan o'tish, login, sessiya, tariflar va limitlar
+- filiallar, xodimlar va rollar
+- tovar katalogi (shtrix-kod, rasm, Excel import)
+- ombor: kirim, qoldiq, hisobdan chiqarish, inventarizatsiya, ko'chirish
+- kassa: smena, sotuv, chek, qaytarish
+- mijozlar va qarz daftar, yetkazib beruvchilar, xarajatlar
+- hisobotlar va dashboard
+- onlayn vitrina, Telegram bot, super-admin paneli
+- landing sahifasi (`landing/`)
+
+Sinovdan tashqarida (arxitektura 13-bo'lim, MVP'da yo'q):
+offline kassa, fiskal chek, ko'p valyuta, onlayn to'lov (Click/Payme),
+SMS, tarozi shtrix-kodlari, mobil ilova.
+
+## 3. Sinov turlari va ustuvorligi
+
+1. **Tenant izolyatsiyasi** (10.1) — eng muhim. Do'kon A xodimi do'kon B
+   ma'lumotini id bilan o'qish/tahrirlash/o'chirishga uringanda har doim
+   404 yoki bo'sh ro'yxat.
+2. **Rollar matritsasi** (9-bo'lim) — har rol uchun taqiqlangan amal 403,
+   filial tekshiruvi 403 BRANCH_FORBIDDEN.
+3. **Pul va qoldiq qoidalari** (7.3–7.8) — yaxlitlash, to'lovlar yig'indisi,
+   manfiy qoldiq, qaytarish summasi, qarz hisobi, smena kassasi.
+4. **Sessiya va xavfsizlik** (10.2–10.3) — token muddati, bloklash darhol
+   kuchga chiqishi, mustChangePassword, ochiq endpointlarda ortiqcha ma'lumot
+   chiqmasligi.
+5. **Funksional oqimlar** — ro'yxatdan o'tishdan birinchi sotuvgacha,
+   onlayn buyurtma, to'lov va qaytarish.
+6. **UI** — har sahifada 4 holat (yuklanmoqda, bo'sh, xato, ma'lumot),
+   xato matnlari o'zbekcha, forma tekshiruvlari.
+7. **Landing** — havolalar, mobil ko'rinish, matn xatolari.
+
+Backend'ning majburiy unit va e2e testlari (12-bo'limdagi ro'yxat) ham shu
+rejaga tegishli — ular PR'da CI'da tekshiriladi.
+
+## 4. Muhitlar
+
+| Muhit     | Manzil                         | Ma'lumot        |
+|-----------|--------------------------------|-----------------|
+| local     | localhost:5173                 | Seed (soxta)    |
+| staging   | market.84-46-252-77.sslip.io   | Seed (soxta)    |
+| production| domen T-42 da                  | Haqiqiy         |
+
+Qoidalar:
+- Sinov faqat local va staging'da. Production'da faqat Ilyos ruxsati bilan,
+  haqiqiy mijoz ma'lumotini skrinshotga yoki chatga olmaymiz (10.4).
+- Testda faqat soxta telefon va ism ishlatiladi. Parol va token yozilmaydi.
+- Bug'ni teslim qilganda muhit, brauzer/tizim versiyasi va vaqt (UTC+5)
+  ko'rsatiladi.
+
+## 5. Test holati formati
+
+Har bir holat alohida faylda: `docs/qa/test-holatlar/<modul>.md`.
+
+Kalit: `TC-<MODUL>-<3 xona>` — masalan `TC-AUTH-001`.
+
+Har bir holatda bo'ladi:
+
+- ID, sarlavha, ustuvorlik (P0–P3)
+- oldingi shart (qaysi rol, qaysi muhit, qaysi ma'lumot)
+- qadamlar
+- kutilgan natija (matn va HTTP kod / xato kodi, masalan `422 PAYMENT_MISMATCH`)
+- havola: arxitektura yoki api.md bo'limi
+
+Modul kodlari: AUTH, TENANT, ROLES, CATALOG, STOCK, SHIFT, SALE, RETURN,
+DEBT, EXP, REPORT, ORDER, TG, PLAN, ADMIN, UI, LAND.
+
+## 6. Xato (bug) yozish qoidasi
+
+Xato GitHub'da "Bug report" formasi orqali ochiladi
+(`.github/ISSUE_TEMPLATE/bug.yml`).
+
+Sarlavha: `[<modul>] qisqa tavsif` — masalan `[SALE] 422 o'rniga 500 qaytadi`.
+
+Majburiy maydonlar: qadamlar, kutilgan natija, haqiqiy natija, muhit,
+ustuvorlik, arxitektura/api havolasi.
+
+### Ustuvorlik
+
+| Daraja | Nomi            | Qachon                                                    |
+|--------|-----------------|-----------------------------------------------------------|
+| P0     | Blocker         | Butun tizim yoki pulga oid ma'lumot buziladi; ish to'siladi (masalan, boshqa do'kon ma'lumoti ko'rinadi, noto'g'ri summa saqlanadi, login umuman ishlamaydi) |
+| P1     | Yuqori          | Asosiy oqim (sotuv, kirim, qaytarish) o'tmaydi, lekin aylanib ishlash mumkin |
+| P2     | O'rta           | Ikkinchi darajali funksiya xato ishlaydi yoki noqulaylik keltiradi (masalan, qidiruv katta-kichik harfni ajratadi)|
+| P3     | Past            | Kosmetik: matn, joylashuv, kichik noaniqlik               |
+
+Bir xatoda bir necha daraja bo'lsa — eng yuqorisi yoziladi.
+
+Xulosa: bug yopilishi uchun tuzatuvchi PR'da xato matni yoki `Fixes #N`
+bo'lishi va QA qayta tekshirishi kerak.
+
+## 7. Kirish va chiqish mezonlari
+
+Kirish (sinovni boshlash uchun):
+- staging'ga o'sha kundagi main deploy qilingan, `/api/health` javob beradi
+- seed ma'lumot yuklangan (ega, manager, kassir, omborchi, ikki do'kon)
+- Swagger `/api/docs` ochiq (staging'da) va test holatlari yozilgan
+
+Chiqish (relizga tayyor):
+- P0 va P1 xatolar yo'q
+- barcha P0 test holatlari o'tgan, qolganlari 95%+ o'tgan
+- oxirgi CI qizil emas, tenant e2e testi yashil
+- ochiq P2/P3 xatolar ro'yxati va kechiktirish sababi yozilgan
+
+## 8. Ishni taqsimlash va muddat
+
+| Ish                                  | Muddat        |
+|--------------------------------------|---------------|
+| Test rejasi + bug formasi (T-10)     | 23.12.2026    |
+| Login/ro'yxatdan o'tish holatlari (T-25) | T-25 muddati |
+| Tenant va rollar matritsasi holatlari| T-25          |
+| UI va landing tekshiruvi             | reliz oldidan |
+
+Har bir yangi modul egasi o'z endpoint'ini `test/tenant.e2e-spec.ts`
+jadvaliga qo'shadi; QA o'sha jadvalni o'qib qo'lda ham tekshiradi.
