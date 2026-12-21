@@ -15,7 +15,7 @@ Har keys: oldingi holat → qadamlar → kutilgan natija → havola.
 ### REG-001 — To'g'ri ro'yxatdan o'tish · P0 · Public
 - **Oldin:** `+998901112233` bazada yo'q, brauzerda sessiya yo'q.
 - **Qadam:** "Ro'yxatdan o'tish" sahifasi → Do'kon: `Baraka Test`, Ism: `Test Ega`, Telefon: `+998901112233`, Parol: `Parol1234` → yuborish.
-- **Kutilgan:** `201`; ega darhol tizimga kiradi (bosh sahifa ochiladi); rol `OWNER`; slug `baraka-test`; tarif `STANDARD`, muddati ~14 kun; javobda 5 ta xarajat toifasi bor; `rt` cookie `HttpOnly`.
+- **Kutilgan:** `201`; ega darhol tizimga kiradi (bosh sahifa ochiladi); rol `OWNER`; slug `baraka-test`; tarif `STANDARD`, muddati ~14 kun; javob `{ accessToken, user }`; bazada 5 ta xarajat toifasi yaratiladi (Xarajatlar bo'limida ko'rinadi); `rt` cookie `HttpOnly`.
 
 ### REG-002 — Band telefon · P1 · Public
 - **Oldin:** REG-001 dagi do'kon mavjud.
@@ -57,7 +57,7 @@ Har keys: oldingi holat → qadamlar → kutilgan natija → havola.
 - **Qadam:** `POST /api/auth/register` javobini Swagger'da ko'rish.
 - **Kutilgan:** `user` ichida `password` yoki `passwordHash` maydoni yo'q; javobda telefon to'liq qaytadi, boshqa xodimning ma'lumoti yo'q.
 
-### REG-009 — Forma xabarlari o'zbekcha va tushunarli · P3 — past · Public
+### REG-009 — Forma xabarlari o'zbekcha va tushunarli · P3 · Public
 - **Oldin:** ro'yxatdan o'tish sahifasi ochiq.
 - **Qadam:** bo'sh formani yuborish, keyin noto'g'ri telefon (`12345`) kiritish.
 - **Kutilgan:** xabarlar o'zbekcha, maydon yonida ko'rinadi; "undefined", "null" yoki inglizcha matn chiqmaydi; ortiqcha bo'sh joy yo'q.
@@ -130,5 +130,5 @@ Har keys: oldingi holat → qadamlar → kutilgan natija → havola.
 
 ### PWD-005 — Yangi parol qisqa bo'lsa · P2 · Hamma
 - **Oldin:** parol almashtirish sahifasi ochiq.
-- **Qadam:** (o'zingiz to'ldiring — shu joyga qadamni yozing)
-- **Kutilgan:** (o'zingiz yozing)
+- **Qadam:** yangi parolga 7 belgili parol (masalan, `Qisqa12`) kiritib saqlash.
+- **Kutilgan:** `400 VALIDATION_ERROR` (parol kamida 8 belgi); parol o'zgarmaydi; eski parol bilan kirish ishlayveradi.

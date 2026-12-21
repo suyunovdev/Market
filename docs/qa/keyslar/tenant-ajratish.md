@@ -37,7 +37,7 @@ Ustuvorlik: **P0 — kritik** (boshqa do'kon ma'lumoti ko'rinadi), **P1 — yuqo
 
 ### TEN-006 — So'rovga `storeId` qo'shib yuborish · P1 · OWNER (A)
 - **Qadam:** `POST /api/products` `{ name: "Aldash", unit: "PIECE", salePrice: 1000, storeId: <B_storeId> }`.
-- **Kutilgan:** `storeId` e'tiborsiz qoldiriladi (tovar A do'konida yaratiladi) yoki `400`; B do'konida "Aldash" tovari paydo bo'lmaydi.
+- **Kutilgan:** notanish `storeId` maydoni rad etiladi (`400 VALIDATION_ERROR`) yoki e'tiborsiz qoldirilib, tovar A do'konida yaratiladi; B do'konida "Aldash" tovari paydo bo'lmaydi.
 
 ### TEN-007 — Shtrix-kod faqat do'kon ichida unique · P1 · OWNER (A)
 - **Qadam:** A do'konida B tovarining shtrix-kodi bilan yangi tovar qo'shish.
