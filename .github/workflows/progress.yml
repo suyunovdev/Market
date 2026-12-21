@@ -1,7 +1,7 @@
 name: Loyiha holati sahifasi
 
-# progress/ sahifasini GitHub Pages'ga chiqaradi: har 10 daqiqada va issue/PR o'zgarganda.
-# PR kodi ishga tushirilmaydi — faqat main'dagi skript GitHub API'dan o'qiydi.
+# progress/ sahifasini GitHub Pages'ga chiqaradi: har 10 daqiqada, issue o'zgarganda va main'ga push'da.
+# PR va branch'lar har 10 daqiqalik yurishda olinadi (pull_request_target github-pages muhitiga deploy qila olmaydi).
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -11,8 +11,6 @@ on:
     paths: ['progress/**', 'docs/tz/tasklar.csv', '.github/workflows/progress.yml']
   issues:
     types: [opened, closed, reopened, assigned, unassigned, milestoned, demilestoned]
-  pull_request_target:
-    types: [opened, reopened, closed, ready_for_review]
 
 permissions:
   contents: read
