@@ -11,7 +11,7 @@ import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { UsersService } from './users.service.js';
 import { CreateUserDto, UpdateUserDto } from './dto/index.js';
 import { Roles } from '../common/decorators/roles.decorator.js';
-import type { Role } from '../generated/prisma/client.js';
+import { Role } from '../generated/prisma/client.js';
 
 @ApiTags('Users')
 @Controller('users')
