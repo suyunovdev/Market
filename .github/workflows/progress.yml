@@ -1,0 +1,52 @@
+name: Loyiha holati sahifasi
+
+# progress/ sahifasini GitHub Pages'ga chiqaradi: har 10 daqiqada va issue/PR o'zgarganda.
+# PR kodi ishga tushirilmaydi — faqat main'dagi skript GitHub API'dan o'qiydi.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['progress/**', 'docs/tz/tasklar.csv', '.github/workflows/progress.yml']
+  issues:
+    types: [opened, closed, reopened, assigned, unassigned, milestoned, demilestoned]
+  pull_request_target:
+    types: [opened, reopened, closed, ready_for_review]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: progress-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Ma'lumot yig'ish
+        run: node progress/build.mjs _site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
