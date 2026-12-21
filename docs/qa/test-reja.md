@@ -23,7 +23,7 @@ Sinovdan o'tadi (arxitektura 1-bo'lim, MVP):
 - onlayn vitrina, Telegram bot, super-admin paneli
 - landing sahifasi (`landing/`)
 
-Sinovdan tashqarida (arxitektura 13-bo'lim, MVP'da yo'q):
+Sinovdan tashqarida (arxitektura 1-bo'lim, "MVP'da yo'q"):
 offline kassa, fiskal chek, ko'p valyuta, onlayn to'lov (Click/Payme),
 SMS, tarozi shtrix-kodlari, mobil ilova.
 
@@ -56,6 +56,10 @@ rejaga tegishli — ular PR'da CI'da tekshiriladi.
 | staging   | market.84-46-252-77.sslip.io   | Seed (soxta)    |
 | production| domen T-42 da                  | Haqiqiy         |
 
+Staging'da ikkita test do'koni bor: **A** va **B** (TZ, T-10 3-band).
+Har bir keys ikkala do'kon bilan ham tekshiriladi: A do'kon xodimi B do'kon
+ma'lumotiga yeta olmasligi kerak (arxitektura 10.1).
+
 Qoidalar:
 - Sinov faqat local va staging'da. Production'da faqat Ilyos ruxsati bilan,
   haqiqiy mijoz ma'lumotini skrinshotga yoki chatga olmaymiz (10.4).
@@ -65,13 +69,15 @@ Qoidalar:
 
 ## 5. Test holati formati
 
-Har bir modul alohida faylda (TZ'dagi papka nomi): `docs/qa/keyslar/<modul>.md`.
+Har bir modul alohida faylda: `docs/qa/keyslar/<modul>.md`
+(masalan `auth-dokon.md`, `tenant-ajratish.md`).
 
-Kalit: `TC-<MODUL>-<3 xona>` — masalan `TC-AUTH-001`.
+Kalit: `<MODUL>-<3 xona>` — masalan `REG-001`, `PWD-003`, `TEN-006`.
+Faylni ko'rishda ID bir xil ko'rinishda yoziladi.
 
 Har bir holatda bo'ladi:
 
-- ID, sarlavha, ustuvorlik (P0–P3)
+- ID, sarlavha, ustuvorlik: P0 — kritik, P1 — yuqori, P2 — o'rta, P3 — past
 - oldingi shart (qaysi rol, qaysi muhit, qaysi ma'lumot)
 - qadamlar
 - kutilgan natija (matn va HTTP kod / xato kodi, masalan `422 PAYMENT_MISMATCH`)
@@ -87,8 +93,10 @@ Xato GitHub'da "Bug report" formasi orqali ochiladi
 
 Sarlavha: `[<modul>] qisqa tavsif` — masalan `[SALE] 422 o'rniga 500 qaytadi`.
 
-Majburiy maydonlar: qadamlar, kutilgan natija, haqiqiy natija, muhit,
-ustuvorlik, arxitektura/api havolasi.
+Majburiy maydonlar (`bug.yml` dagi `required: true`): qisqacha tavsif,
+muhit, rol, modul, ustuvorlik, qadamlar, kutilgan natija, haqiqiy natija,
+uchta tekshiruv belgisi. Hujjat havolasi (`ref`) va qo'shimcha ma'lumot
+ixtiyoriy — lekin iloji bo'lsa yoziladi.
 
 ### Ustuvorlik
 
