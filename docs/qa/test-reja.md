@@ -65,7 +65,7 @@ Qoidalar:
 
 ## 5. Test holati formati
 
-Har bir holat alohida faylda: `docs/qa/test-holatlar/<modul>.md`.
+Har bir modul alohida faylda (TZ'dagi papka nomi): `docs/qa/keyslar/<modul>.md`.
 
 Kalit: `TC-<MODUL>-<3 xona>` — masalan `TC-AUTH-001`.
 
@@ -92,12 +92,12 @@ ustuvorlik, arxitektura/api havolasi.
 
 ### Ustuvorlik
 
-| Daraja | Nomi            | Qachon                                                    |
+| Daraja | Nomi (TZ)       | Qachon                                                    |
 |--------|-----------------|-----------------------------------------------------------|
-| P0     | Blocker         | Butun tizim yoki pulga oid ma'lumot buziladi; ish to'siladi (masalan, boshqa do'kon ma'lumoti ko'rinadi, noto'g'ri summa saqlanadi, login umuman ishlamaydi) |
-| P1     | Yuqori          | Asosiy oqim (sotuv, kirim, qaytarish) o'tmaydi, lekin aylanib ishlash mumkin |
-| P2     | O'rta           | Ikkinchi darajali funksiya xato ishlaydi yoki noqulaylik keltiradi (masalan, qidiruv katta-kichik harfni ajratadi)|
-| P3     | Past            | Kosmetik: matn, joylashuv, kichik noaniqlik               |
+| P0     | kritik          | Pul yoki qoldiq noto'g'ri, boshqa do'kon ma'lumoti ko'rinadi, sotib bo'lmaydi |
+| P1     | yuqori          | Asosiy oqim ishlamaydi, aylanib o'tish yo'li bor |
+| P2     | o'rta           | Noqulay yoki chiroysiz, lekin ishlaydi (masalan, qidiruv katta-kichik harfni ajratadi) |
+| P3     | past            | Matn, kichik ko'rinish |
 
 Bir xatoda bir necha daraja bo'lsa — eng yuqorisi yoziladi.
 
@@ -125,6 +125,12 @@ Chiqish (relizga tayyor):
 | Login/ro'yxatdan o'tish holatlari (T-25) | T-25 muddati |
 | Tenant va rollar matritsasi holatlari| T-25          |
 | UI va landing tekshiruvi             | reliz oldidan |
+
+**Regress jadvali:** har seshanba staging'da regress o'tkaziladi (demodan bir kun
+oldin). O'sha kuni yangi tayyor modullar ham, avvalgi modullar ham qayta
+tekshiriladi; natija jadvali `docs/qa/natijalar/<sana>.md` ga yoziladi, xatolar
+GitHub issue bo'lib ochiladi. Regress kuni kela olmasangiz, oldindan Ilyosga
+ayting — boshqa kunga ko'chirish mumkin, lekin tashlab ketilmaydi.
 
 Har bir yangi modul egasi o'z endpoint'ini `test/tenant.e2e-spec.ts`
 jadvaliga qo'shadi; QA o'sha jadvalni o'qib qo'lda ham tekshiradi.
