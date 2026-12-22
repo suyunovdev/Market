@@ -50,3 +50,81 @@ model RefreshToken {
 
   @@index([userId])
 }
+
+// T-17 va T-28 (Jahongir) uchun kerakli jadvallar.
+// T-05 (to'liq sxema) kelgach shu modellar unga moslashtiriladi.
+// Eslatma: `debt` hozircha vaqtincha saqlanadi — savdo jadvallari (Sale, SaleReturn)
+// qo'shilgach qarz bitta SQL so'rovda hisoblanadi (docs/tz/jahongir-backend-4.md, T-35).
+
+/// Do'kon sozlamalari (T-17). Hozircha bitta do'kon ishlatiladi.
+model Store {
+  id                        Int      @id @default(autoincrement())
+  name                      String   @default("Yangi do'kon")
+  slug                      String   @unique
+  phone                     String?
+  address                   String?
+  allowNegativeStock        Boolean  @default(false)
+  cashierMaxDiscountPercent Int      @default(0)
+  receiptWidth              Int      @default(58)
+  receiptFooter             String?
+  onlineOrdersEnabled       Boolean  @default(false)
+  onlineBranchId            Int?
+  deliveryEnabled           Boolean  @default(false)
+  deliveryFee               Int      @default(0)
+  minOrderAmount            Int      @default(0)
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  branches  Branch[]
+  customers Customer[]
+  suppliers Supplier[]
+}
+
+/// Filial (T-17)
+model Branch {
+  id        Int      @id @default(autoincrement())
+  storeId   Int
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  name      String
+  address   String?
+  phone     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([storeId])
+}
+
+/// Mijoz (T-28). Telefon do'kon ichida takrorlanmaydi.
+model Customer {
+  id        Int      @id @default(autoincrement())
+  storeId   Int
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  fullName  String
+  phone     String
+  note      String?
+  debtLimit Int?
+  debt      Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([storeId, phone])
+  @@index([storeId])
+}
+
+/// Yetkazib beruvchi (T-28)
+model Supplier {
+  id        Int      @id @default(autoincrement())
+  storeId   Int
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  name      String
+  phone     String?
+  note      String?
+  debt      Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([storeId])
+}
