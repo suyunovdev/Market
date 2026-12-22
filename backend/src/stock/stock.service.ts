@@ -1,9 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { paginate, type Paginated } from '../common/dto/pagination.dto.js';
 import {
+  CreateInventoryDto,
   CreateReceiptDto,
+  CreateTransferDto,
+  CreateWriteOffDto,
   DocStatus,
+  InventoryDto,
+  InventoryQueryDto,
   MovementType,
+  PatchInventoryItemsDto,
   PosProductDto,
   ReceiptQueryDto,
   StockListQueryDto,
@@ -12,7 +18,11 @@ import {
   StockMovementRowDto,
   StockReceiptDto,
   StockRowDto,
+  StockTransferDto,
+  TransferQueryDto,
   Unit,
+  WriteOffDto,
+  WriteOffQueryDto,
 } from './dto/index.js';
 
 /**
@@ -105,7 +115,193 @@ export class StockService {
     return Promise.resolve(this.fakeReceipt(id, { status: DocStatus.CANCELLED }));
   }
 
+  // ---------- T-32: hisobdan chiqarish ----------
+  // Qoidalar `write-off-rules.ts` da tayyor (testlar bilan); Prisma yozuvi T-05 dan keyin:
+  // bitta tranzaksiyada WriteOff + `apply(WRITE_OFF, −qty, unitCost = tannarx)`.
+
+  listWriteOffs(query: WriteOffQueryDto): Promise<Paginated<WriteOffDto>> {
+    return Promise.resolve(paginate([this.fakeWriteOff()], 1, query));
+  }
+
+  createWriteOff(dto: CreateWriteOffDto): Promise<WriteOffDto> {
+    const base = this.fakeWriteOff();
+    return Promise.resolve({
+      id: base.id,
+      number: base.number,
+      branch: base.branch,
+      reason: dto.reason,
+      items: dto.items.map((item) => ({
+        productId: item.productId,
+        productName: this.product.name,
+        unit: this.product.unit,
+        quantity: item.quantity,
+        unitCost: 7500,
+      })),
+      createdBy: base.createdBy,
+      createdAt: base.createdAt,
+    });
+  }
+
+  // ---------- T-32: inventarizatsiya ----------
+  // Farq hisobi `inventory-diff.ts` da tayyor; Prisma yozuvi T-05 dan keyin.
+
+  listInventories(query: InventoryQueryDto): Promise<Paginated<InventoryDto>> {
+    return Promise.resolve(paginate([this.fakeInventory({ items: [] })], 1, query));
+  }
+
+  createInventory(dto: CreateInventoryDto): Promise<InventoryDto> {
+    return Promise.resolve(this.fakeInventory({ note: dto.note ?? null }));
+  }
+
+  getInventory(id: number): Promise<InventoryDto> {
+    return Promise.resolve(this.fakeInventory({ id }));
+  }
+
+  patchInventoryItems(id: number, dto: PatchInventoryItemsDto): Promise<InventoryDto> {
+    const counted = new Map(dto.items.map((item) => [item.productId, item.countedQty]));
+    const base = this.fakeInventory({ id });
+    const items = base.items.map((item) => {
+      const countedQty = counted.has(item.productId)
+        ? (counted.get(item.productId) as number)
+        : item.countedQty;
+      return {
+        productId: item.productId,
+        productName: item.productName,
+        unit: item.unit,
+        currentQty: item.currentQty,
+        countedQty,
+        expectedQty: item.expectedQty,
+        difference: item.difference,
+      };
+    });
+    return Promise.resolve(this.fakeInventory({ id, items }));
+  }
+
+  completeInventory(id: number): Promise<InventoryDto> {
+    return Promise.resolve(
+      this.fakeInventory({
+        id,
+        status: DocStatus.POSTED,
+        postedAt: new Date().toISOString(),
+        complete: true,
+      }),
+    );
+  }
+
+  cancelInventory(id: number): Promise<InventoryDto> {
+    return Promise.resolve(this.fakeInventory({ id, status: DocStatus.CANCELLED }));
+  }
+
+  // ---------- T-45: filiallararo ko'chirish ----------
+  // Filial va qoldiq tekshiruvi `transfer-rules.ts` da tayyor; Prisma yozuvi T-05 dan keyin:
+  // bitta tranzaksiyada StockTransfer + `planTransferMovements()` bo'yicha apply() juftlari.
+
+  listTransfers(query: TransferQueryDto): Promise<Paginated<StockTransferDto>> {
+    return Promise.resolve(paginate([this.fakeTransfer(6)], 1, query));
+  }
+
+  createTransfer(dto: CreateTransferDto): Promise<StockTransferDto> {
+    return Promise.resolve(
+      this.fakeTransfer(6, {
+        note: dto.note ?? null,
+        items: dto.items.map((item) => ({
+          productId: item.productId,
+          productName: this.product.name,
+          unit: this.product.unit,
+          quantity: item.quantity,
+        })),
+      }),
+    );
+  }
+
   // ---------- Soxta namunalar (kontrakt shakli uchun) ----------
+
+  private fakeTransfer(
+    id: number,
+    patch: Partial<Pick<StockTransferDto, 'note' | 'items'>> = {},
+  ): StockTransferDto {
+    return {
+      id,
+      number: 2,
+      fromBranch: this.branch,
+      toBranch: { id: 2, name: 'Chilonzor filiali' },
+      note: patch.note ?? null,
+      items: patch.items ?? [
+        {
+          productId: this.product.id,
+          productName: this.product.name,
+          unit: this.product.unit,
+          quantity: 4,
+        },
+      ],
+      createdBy: this.user,
+      createdAt: new Date().toISOString(),
+    };
+  }
+
+  private fakeWriteOff(): WriteOffDto {
+    return {
+      id: 3,
+      number: 5,
+      branch: this.branch,
+      reason: "Muddati o'tgan",
+      items: [
+        {
+          productId: this.product.id,
+          productName: this.product.name,
+          unit: this.product.unit,
+          quantity: 2,
+          unitCost: 7500,
+        },
+      ],
+      createdBy: this.user,
+      createdAt: new Date().toISOString(),
+    };
+  }
+
+  private fakeInventory(
+    patch: Partial<InventoryDto> & { complete?: boolean } = {},
+  ): InventoryDto {
+    const currentQty = 9;
+    const items =
+      patch.items ??
+      [
+        {
+          productId: this.product.id,
+          productName: this.product.name,
+          unit: this.product.unit,
+          currentQty,
+          countedQty: 8 as number | null,
+          expectedQty: null as number | null,
+          difference: null as number | null,
+        },
+      ];
+    const withDiffs = patch.complete
+      ? items.map((item) => ({
+          productId: item.productId,
+          productName: item.productName,
+          unit: item.unit,
+          currentQty: item.currentQty,
+          countedQty: item.countedQty,
+          expectedQty: item.currentQty,
+          difference: item.countedQty === null ? null : item.countedQty - item.currentQty,
+        }))
+      : items;
+    return {
+      id: patch.id ?? 4,
+      number: 8,
+      branch: this.branch,
+      category: { id: 2, name: 'Ichimliklar' },
+      status: patch.status ?? DocStatus.DRAFT,
+      note: patch.note ?? null,
+      items: withDiffs,
+      countedCount: withDiffs.filter((item) => item.countedQty !== null).length,
+      totalCount: withDiffs.length,
+      createdBy: this.user,
+      createdAt: new Date().toISOString(),
+      postedAt: patch.postedAt ?? null,
+    };
+  }
 
   private fakeStockRow(): StockRowDto {
     return {

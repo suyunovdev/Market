@@ -6,6 +6,7 @@ import { HealthModule } from './health/health.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { CatalogModule } from './catalog/catalog.module.js';
 import { StockModule } from './stock/stock.module.js';
+import { OrdersModule } from './orders/orders.module.js';
 
 /**
  * Ildiz modul. Yangi modul (masalan, `CatalogModule`) shu ro'yxatga qo'shiladi.
@@ -20,6 +21,7 @@ import { StockModule } from './stock/stock.module.js';
     AuthModule,
     CatalogModule,
     StockModule,
+    OrdersModule,
   ],
 })
 export class AppModule {}
