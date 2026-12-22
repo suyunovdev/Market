@@ -1,32 +1,53 @@
 name: Loyiha holati sahifasi
 
-# progress/ sahifasini GitHub Pages'ga chiqaradi: har 10 daqiqada, issue o'zgarganda va main'ga push'da.
-# PR va branch'lar har 10 daqiqalik yurishda olinadi (pull_request_target github-pages muhitiga deploy qila olmaydi).
+# progress/ sahifasini GitHub Pages'ga chiqaradi.
+# github-pages muhiti faqat main'dan deploy qiladi. Shuning uchun branch push va PR'da
+# "so'rov" job'i main'da shu workflow'ni qayta ishga tushiradi (GITHUB_TOKEN workflow_dispatch'ga ruxsat beradi).
+# Natijada sahifa har o'zgarishdan 1-2 daqiqa keyin yangilanadi; 10 daqiqalik cron faqat zaxira
+# (GitHub tez-tez jadvalni o'tkazib yuboradi).
 on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: ['progress/**', 'docs/tz/tasklar.csv', '.github/workflows/progress.yml']
+  delete:
+  pull_request:
+    types: [opened, reopened, closed, edited, ready_for_review, converted_to_draft]
   issues:
     types: [opened, closed, reopened, assigned, unassigned, milestoned, demilestoned]
 
-permissions:
-  contents: read
-  issues: read
-  pull-requests: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: progress-pages
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
+  request:
+    name: Sahifani yangilash so'rovi
+    # Fork va Dependabot PR'larida token faqat o'qish uchun, ular o'tkazib yuboriladi.
+    if: >-
+      github.ref != 'refs/heads/main' &&
+      github.actor != 'dependabot[bot]' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run progress.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: progress-pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
