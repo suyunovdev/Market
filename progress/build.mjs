@@ -90,13 +90,16 @@ async function gh(path) {
   return items;
 }
 
-/** Branch yoki PR nomidan task raqami: feature/T-14-catalog-api → 14. */
+/**
+ * Branch yoki PR nomidan task raqami. To'g'ri shakl: feature/T-14-catalog-api → 14.
+ * O'quvchilar xatosini ham kechiradi: feature/t14-..., T-14-..., fix/T14_... .
+ */
 function taskNumberFromRef(ref) {
-  const m = /^(?:feature|fix)\/T-0*(\d{1,3})(?:-|$)/i.exec(ref ?? '');
+  const m = /^(?:(?:feature|fix)\/)?T-?0*(\d{1,3})(?:[-_/]|$)/i.exec(ref ?? '');
   return m ? Number(m[1]) : null;
 }
 function taskNumberFromTitle(title) {
-  const m = /^\s*T-0*(\d{1,3})\b/i.exec(title ?? '');
+  const m = /^\s*T[-\s]?0*(\d{1,3})\b/i.exec(title ?? '');
   return m ? Number(m[1]) : null;
 }
 
