@@ -8,6 +8,7 @@ import {
   IsOptional,
   IsPositive,
   IsString,
+  Max,
   MaxLength,
   Min,
   ValidateNested,
@@ -147,10 +148,15 @@ export class CreateSaleItemDto {
   @Min(1, { message: "Tovar ID noto'g'ri" })
   productId!: number;
 
-  @ApiProperty({ example: 1, description: 'Miqdor (dona — butun, qolgani 3 xonagacha kasr)' })
+  @ApiProperty({
+    example: 1,
+    maximum: 99999,
+    description: "Miqdor (dona — butun, qolgani 3 xonagacha kasr; ko'pi bilan 99 999)",
+  })
   @TransformType(() => Number)
   @IsNumber({ maxDecimalPlaces: 3 }, { message: "Miqdor ko'pi bilan 3 xona kasr bo'lishi mumkin" })
   @IsPositive({ message: "Miqdor 0 dan katta bo'lishi kerak" })
+  @Max(99999, { message: 'Miqdor 99 999 dan oshmasligi kerak' })
   quantity!: number;
 }
 
