@@ -10,6 +10,7 @@ import {
   IsPositive,
   IsString,
   Matches,
+  Max,
   MaxLength,
   Min,
   MinLength,
@@ -26,10 +27,11 @@ export class CreateReturnItemDto {
   @Min(1)
   saleItemId!: number;
 
-  @ApiProperty({ example: 1 })
+  @ApiProperty({ example: 1, maximum: 99999 })
   @TransformType(() => Number)
   @IsNumber({ maxDecimalPlaces: 3 }, { message: "Miqdor ko'pi bilan 3 xona kasr bo'lishi mumkin" })
   @IsPositive({ message: "Miqdor 0 dan katta bo'lishi kerak" })
+  @Max(99999, { message: 'Miqdor 99 999 dan oshmasligi kerak' })
   quantity!: number;
 }
 

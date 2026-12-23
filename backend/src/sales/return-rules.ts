@@ -99,7 +99,7 @@ export function assertDebtRefundAllowed(
     throw new AppException(
       ErrorCode.DEBT_REQUIRES_CUSTOMER,
       HttpStatus.UNPROCESSABLE_ENTITY,
-      'Qarzdan ayirish uchun sotuvda mijoz bo‘lishi kerak',
+      "Qarzdan ayirish uchun sotuvda mijoz bo'lishi kerak",
     );
   }
 
