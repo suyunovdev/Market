@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market — do'kon uchun kassa, ombor va qarz daftari</title>
+  <meta name="description" content="Market — do'kon egasi uchun oddiy kassa, ombor, qarz daftari va onlayn vitrina. 14 kun bepul sinov, Telegram orqali buyurtmalar.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Open Graph: Telegram'da havola chiroyli chiqishi uchun -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Market — do'kon uchun kassa, ombor va qarz daftari">
+  <meta property="og:description" content="14 kun bepul — do'koningizni onlayn oching.">
+  <meta property="og:image" content="https://market.zyron.uz/images/og-image.svg">
+  <meta property="og:url" content="https://market.zyron.uz/">
+  <meta property="og:locale" content="uz_UZ">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="/" aria-label="Market bosh sahifa">
+      <img src="images/logo.svg" alt="" width="32" height="32">
+      <span>Market</span>
+    </a>
+    <nav class="nav" aria-label="Asosiy menyu">
+      <a href="#imkoniyatlar">Imkoniyatlar</a>
+      <a href="#kimlar-uchun">Kimlar uchun</a>
+      <a href="#tariflar">Tariflar</a>
+      <a href="#savol-javob">Savol-javob</a>
+      <a class="link-login" href="/login">Kirish</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Do'koningizni tartibli boshqaring</h1>
+      <p>Kassa, ombor, qarz daftari va onlayn vitrina — bitta joyda, telefonda ham ishlaydi.</p>
+      <a class="btn btn-primary" href="/register">14 kun bepul — do'kon ochish</a>
+      <a class="btn btn-outline" href="/login">Kirish</a>
+    </section>
+
+    <section id="imkoniyatlar" class="section">
+      <h2>Imkoniyatlar</h2>
+      <ul class="cards">
+        <li class="card"><h3>Kassa</h3><p>Shtrix-kod bilan tez sotuv, aralash to'lov, chek chop etish. Internet uzilsa ham sotuv saqlanadi.</p></li>
+        <li class="card"><h3>Ombor</h3><p>Kirim, qoldiq va inventarizatsiya. Tannarx va qoldiq har doim aniq.</p></li>
+        <li class="card"><h3>Qarz daftari</h3><p>Mijozlar, qarzga sotuv, qisman to'lov va qaytarishlar — daftar avtomatik yuritiladi.</p></li>
+        <li class="card"><h3>Onlayn vitrina</h3><p>Xaridorlar tovarlarni ko'radi va buyurtma beradi — buyurtma xodimga Telegram'ga keladi.</p></li>
+        <li class="card"><h3>Hisobotlar</h3><p>Kunlik savdo, sof daromad, xarajatlar va Excel fayl — bir tugma bilan.</p></li>
+        <li class="card"><h3>Rollar</h3><p>Ega, boshqaruvchi, kassir va omborchi — har kim faqat o'z ishini ko'radi.</p></li>
+      </ul>
+    </section>
+
+    <section id="kimlar-uchun" class="section section-alt">
+      <h2>Kimlar uchun</h2>
+      <ul class="audience">
+        <li>Oziq-ovqat va kiyim-kechak do'konlari</li>
+        <li>Bir yoki bir necha filiali bor savdo nuqtalari</li>
+        <li>Qarzga sotadigan va qaytarishni yozib boradigan do'konlar</li>
+        <li>Onlayn buyurtma qabul qilmoqchi bo'lgan kichik do'konlar</li>
+      </ul>
+    </section>
+
+    <section id="tariflar" class="section">
+      <h2>Tariflar</h2>
+      <p class="muted">Ro'yxatdan o'tganda 14 kunlik bepul sinov boshlanadi. Narxlar oyda so'mda.</p>
+      <!-- Qiymatlar GET /api/plans dan olinadi; API ishlamasa shu yozuvlar ko'rinadi -->
+      <ul class="cards plans" id="plans">
+        <li class="card" data-code="FREE">
+          <h3>FREE</h3>
+          <p class="price">0 so'm<small>/oy</small></p>
+          <ul class="limits">
+            <li>1 filial</li><li>2 xodim</li><li>200 tovar</li>
+            <li>Onlayn vitrina — yo'q</li><li>Excel import — yo'q</li>
+          </ul>
+        </li>
+        <li class="card card-featured" data-code="STANDARD">
+          <h3>STANDARD</h3>
+          <p class="price">149 000 so'm<small>/oy</small></p>
+          <ul class="limits">
+            <li>2 filial</li><li>8 xodim</li><li>5 000 tovar</li>
+            <li>Onlayn vitrina va Telegram buyurtma</li><li>Excel import</li>
+          </ul>
+        </li>
+        <li class="card" data-code="BUSINESS">
+          <h3>BUSINESS</h3>
+          <p class="price">349 000 so'm<small>/oy</small></p>
+          <ul class="limits">
+            <li>10 filial</li><li>50 xodim</li><li>50 000 tovar</li>
+            <li>Onlayn vitrina va Telegram buyurtma</li><li>Excel import</li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn-primary" href="/register">14 kun bepul — do'kon ochish</a>
+    </section>
+
+    <section id="savol-javob" class="section section-alt">
+      <h2>Savol-javob</h2>
+      <details>
+        <summary>Market qanday ishlaydi?</summary>
+        <p>Brauzer orqali ochiladi — o'rnatish kerak emas. Telefon, kompyuter va planshetda bir xil ishlaydi.</p>
+      </details>
+      <details>
+        <summary>Sinovdan keyin nima bo'ladi?</summary>
+        <p>Xohlasangiz tarifni tanlaysiz. Tanlamasangiz FREE tarif qoladi: ma'lumotlaringiz o'chmaydi.</p>
+      </details>
+      <details>
+        <summary>Qarz daftari ham bormi?</summary>
+        <p>Ha. Mijozlar, qarzga sotuv, qisman to'lov va qaytarishlar avtomatik hisoblanadi.</p>
+      </details>
+      <details>
+        <summary>Telegram bilan qanday ishlaydi?</summary>
+        <p>Do'kondagi xodim Telegram'ni ulaydi va yangi onlayn buyurtma haqida xabar oladi.</p>
+      </details>
+    </section>
+
+    <section id="aloqa" class="section">
+      <h2>Aloqa</h2>
+      <p>Savollar bo'lsa yozing: <a href="https://t.me/market_dokon_bot">Telegram</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Market</p>
+    <nav aria-label="Footer menyu">
+      <a href="#imkoniyatlar">Imkoniyatlar</a>
+      <a href="#tariflar">Tariflar</a>
+      <a href="/login">Kirish</a>
+    </nav>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

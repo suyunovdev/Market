@@ -1,0 +1,156 @@
+/* Market landing — mobil birinchi uslub */
+:root {
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --ink: #0f172a;
+  --muted: #475569;
+  --bg: #ffffff;
+  --bg-alt: #f1f5f9;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--teal); }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.nav a { text-decoration: none; font-size: .95rem; }
+.nav a[href^="#"] { display: none; } /* telefonda uzun menyu yashirin */
+.link-login {
+  padding: 6px 14px;
+  border: 1px solid var(--teal);
+  border-radius: 999px;
+}
+
+/* Sections */
+.section { padding: 40px 16px; max-width: 1040px; margin: 0 auto; }
+.section-alt { background: var(--bg-alt); max-width: none; }
+.section-alt > * { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.muted { color: var(--muted); }
+
+/* Hero */
+.hero {
+  padding: 48px 16px;
+  text-align: center;
+  background: linear-gradient(180deg, #ecfdf5, #ffffff);
+}
+.hero p { color: var(--muted); max-width: 520px; margin: 0 auto 24px; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  margin: 4px;
+}
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-outline { border: 2px solid var(--teal); color: var(--teal); }
+
+/* Cards */
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: grid;
+  gap: 14px;
+}
+.card {
+  background: var(--bg);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.card p { margin: 0; color: var(--muted); }
+.card-featured { border: 2px solid var(--teal); }
+
+/* Plans */
+.price { font-size: 1.6rem; font-weight: 700; color: var(--ink) !important; margin: 6px 0 10px !important; }
+.price small { font-size: .9rem; font-weight: 400; color: var(--muted); }
+.limits { padding-left: 18px; margin: 0; color: var(--muted); }
+
+/* Audience */
+.audience { padding-left: 20px; margin: 0; }
+.audience li { margin-bottom: 6px; }
+
+/* FAQ */
+details {
+  background: var(--bg);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 8px 0 0; color: var(--muted); }
+
+/* Footer */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 16px;
+  border-top: 1px solid #e2e8f0;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.footer p { margin: 0; }
+.footer nav { display: flex; gap: 14px; }
+
+/* Desktop */
+@media (min-width: 768px) {
+  h1 { font-size: 2.6rem; }
+  h2 { font-size: 1.9rem; }
+  .header { padding: 16px 32px; }
+  .nav { gap: 22px; }
+  .nav a[href^="#"] { display: inline; }
+  .nav a[href^="#"]:hover { color: var(--teal-dark); }
+  .hero { padding: 80px 32px; }
+  .section { padding: 64px 32px; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  #imkoniyatlar .cards { grid-template-columns: repeat(2, 1fr); }
+}
