@@ -10,7 +10,7 @@
 | **Rolingiz** | Backend-1 (backend yetakchisi) |
 | **Nima qilasiz** | Baza sxemasi, kirish va ro'yxatdan o'tish, do'konlarni bir-biridan ajratish, tariflar, super-admin, Telegram bot |
 | **Sizning papkalaringiz** | `backend/prisma/`, `auth/`, `audit/`, `plans/`, `admin/`, `telegram/` |
-| **GitHub** | **hali yo'q** — GitHub login'ingizni Ilyosga yozing, taklif yuboriladi |
+| **GitHub** | [`ZIA12345x`](https://github.com/ZIA12345x) — repoga qo'shilgan ✓, issue'laringiz sizga biriktirilgan |
 | **Review juftingiz** | Husanjon — siz uning PR'larini, u sizning PR'laringizni ko'radi |
 | **Sizning TZ'ingiz** | [docs/tz/behruzbek-backend-1.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/behruzbek-backend-1.md) — har task bo'yicha qadamlar va qabul mezoni |
 | **AI uchun ko'rsatma** | [docs/ai/behruzbek.md](https://github.com/suyunovdev/Market/blob/main/docs/ai/behruzbek.md) — AI yordamchingizga shu faylni bering |
