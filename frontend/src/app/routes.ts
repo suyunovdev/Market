@@ -33,7 +33,13 @@ export const pageRoutes: PageRoute[] = [
     page: () => import('@/pages/auth/ChangePasswordPage'),
   },
   { path: '/dashboard', title: 'Bosh sahifa', roles: ['OWNER', 'MANAGER'], task: 'T-66' },
-  { path: '/pos', title: 'Kassa', roles: ['OWNER', 'MANAGER', 'CASHIER'], task: 'T-21' },
+  {
+    path: '/pos',
+    title: 'Kassa',
+    roles: ['OWNER', 'MANAGER', 'CASHIER'],
+    task: 'T-21',
+    page: () => import('@/pages/pos/PosPage'),
+  },
   { path: '/stock', title: 'Qoldiq', roles: [], task: 'T-29' },
   { path: '/admin', title: 'Super-admin', roles: ['SUPER_ADMIN'], task: 'T-49' },
   {
