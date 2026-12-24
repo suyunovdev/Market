@@ -104,16 +104,29 @@ export class CustomersService {
       return await this.prisma.customer.update({
         where: { id },
         data: {
-          fullName: dto.fullName,
+          fullName: dto.fullName?.trim(),
           phone,
           note: dto.note,
           debtLimit: dto.debtLimit,
           isActive: dto.isActive,
         },
       });
-    } catch {
-      throw new AppException(ErrorCode.PHONE_TAKEN, HttpStatus.CONFLICT, 'Bu telefon band');
+    } catch (error) {
+      // Faqat telefon raqami takrorlanganda (P2002) 409 qaytaramiz,
+      // boshqa xatolar (masalan baza uzilishi) o'z holicha yuqoriga chiqadi.
+      if (this.isUniqueViolation(error)) {
+        throw new AppException(ErrorCode.PHONE_TAKEN, HttpStatus.CONFLICT, 'Bu telefon band');
+      }
+      throw error;
     }
+  }
+
+  private isUniqueViolation(error: unknown): boolean {
+    return (
+      typeof error === 'object' &&
+      error !== null &&
+      (error as { code?: string }).code === 'P2002'
+    );
   }
 
   /** Mijozning hozirgi qarzi (T-35 to'lovlari ham shu yerga tayanadi). */
