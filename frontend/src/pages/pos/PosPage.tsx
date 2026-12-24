@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { App, Button, Modal, Radio, Typography, type InputRef } from 'antd';
+import { App, Badge, Button, Drawer, Grid, Modal, Radio, Typography, type InputRef } from 'antd';
+import { ShoppingCartOutlined } from '@ant-design/icons';
 import { MoneyText } from '@/components';
 import { isWeighable, type PosProduct } from './cart';
 import CartPanel from './CartPanel';
@@ -26,6 +27,8 @@ function isTypingTarget(target: EventTarget | null): boolean {
 export default function PosPage() {
   const cart = usePosCart();
   const { message, modal } = App.useApp();
+  const screens = Grid.useBreakpoint();
+  const isWide = screens.lg !== false;
   const searchRef = useRef<InputRef>(null);
 
   const [search, setSearch] = useState('');
@@ -35,6 +38,7 @@ export default function PosPage() {
   const [customerDraft, setCustomerDraft] = useState(MOCK_CUSTOMERS[0]);
   const [customer, setCustomer] = useState(MOCK_CUSTOMERS[0]);
   const [payOpen, setPayOpen] = useState(false);
+  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
 
   const visible = useMemo(() => {
     const found = searchProducts(MOCK_PRODUCTS, search);
@@ -96,7 +100,11 @@ export default function PosPage() {
 
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (cart.lines.length > 0) askClear();
+        if (cartDrawerOpen) {
+          setCartDrawerOpen(false);
+        } else if (cart.lines.length > 0) {
+          askClear();
+        }
         return;
       }
       if (isTypingTarget(e.target)) return;
@@ -134,16 +142,39 @@ export default function PosPage() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [cart, qtyProduct, customerOpen, payOpen, askClear]);
+  }, [cart, qtyProduct, customerOpen, payOpen, cartDrawerOpen, askClear]);
 
   const qtyInCart = (productId: number) =>
     cart.lines.find((l) => l.productId === productId)?.quantity ?? 0;
 
   const confirmPay = () => {
     setPayOpen(false);
+    setCartDrawerOpen(false);
     cart.clear();
     message.success("To'lov qabul qilindi (demo). T-37 da haqiqiy sotuv bo'ladi.");
   };
+
+  const cartPanel = (
+    <CartPanel
+      lines={cart.lines}
+      selectedId={cart.selectedId}
+      onSelect={cart.setSelectedId}
+      onStepQty={cart.stepQty}
+      onSetQty={cart.setQty}
+      onRemove={cart.remove}
+      subtotal={cart.subtotal}
+      discount={cart.discount}
+      onDiscountChange={cart.setDiscount}
+      total={cart.total}
+      customerName={customer}
+      onCustomerClick={() => {
+        setCustomerDraft(customer);
+        setCustomerOpen(true);
+      }}
+      onPay={() => setPayOpen(true)}
+      fullWidth={!isWide}
+    />
+  );
 
   // Hozircha /pos MainLayout (menyu) ichida ochiladi; PosLayout —
   // router to'liq ekranga o'tgach (Dalerjon bilan kelishiladi) ishlatiladi.
@@ -152,15 +183,16 @@ export default function PosPage() {
       <div
         style={{
           display: 'flex',
+          flexDirection: isWide ? 'row' : 'column',
           height: 'calc(100vh - 56px - 48px)',
-          minHeight: 520,
+          minHeight: 480,
           border: '1px solid var(--ant-color-border-secondary)',
           borderRadius: 8,
           overflow: 'hidden',
           background: 'var(--ant-color-bg-container)',
         }}
       >
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
           <ProductPanel
             products={visible}
             categories={MOCK_CATEGORIES}
@@ -174,25 +206,52 @@ export default function PosPage() {
             qtyInCart={qtyInCart}
           />
         </div>
-        <CartPanel
-          lines={cart.lines}
-          selectedId={cart.selectedId}
-          onSelect={cart.setSelectedId}
-          onStepQty={cart.stepQty}
-          onSetQty={cart.setQty}
-          onRemove={cart.remove}
-          subtotal={cart.subtotal}
-          discount={cart.discount}
-          onDiscountChange={cart.setDiscount}
-          total={cart.total}
-          customerName={customer}
-          onCustomerClick={() => {
-            setCustomerDraft(customer);
-            setCustomerOpen(true);
-          }}
-          onPay={() => setPayOpen(true)}
-        />
+        {isWide ? (
+          cartPanel
+        ) : (
+          <div
+            style={{
+              flex: 'none',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              padding: '10px 12px',
+              borderTop: '1px solid var(--ant-color-border-secondary)',
+              background: 'var(--ant-color-bg-container)',
+            }}
+          >
+            <div style={{ minWidth: 0 }}>
+              <Typography.Text type="secondary" style={{ fontSize: 12, display: 'block' }}>
+                {cart.lines.length} xil tovar
+              </Typography.Text>
+              <MoneyText amount={cart.total} bold />
+            </div>
+            <Badge count={cart.lines.length} overflowCount={99}>
+              <Button
+                type="primary"
+                icon={<ShoppingCartOutlined />}
+                onClick={() => setCartDrawerOpen(true)}
+              >
+                Savatcha
+              </Button>
+            </Badge>
+          </div>
+        )}
       </div>
+
+      {!isWide && (
+        <Drawer
+          open={cartDrawerOpen}
+          title="Savatcha"
+          placement="bottom"
+          onClose={() => setCartDrawerOpen(false)}
+          styles={{ body: { padding: 0, display: 'flex', flexDirection: 'column' } }}
+          size="large"
+        >
+          {cartPanel}
+        </Drawer>
+      )}
 
       <QtyDialog
         key={qtyProduct?.id ?? 'none'}

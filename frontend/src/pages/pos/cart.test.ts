@@ -107,6 +107,8 @@ describe('savatcha hisobi (usePosCart mantig\'i)', () => {
     expect(cartSubtotal(lines)).toBe(27000);
 
     expect(discountAmount(27000, { type: 'PERCENT', value: 10 })).toBe(2700);
+    // arxitektura.md 7.6 va T-33 (PR #98): foizli chegirma pastga yaxlitlanadi
+    expect(discountAmount(99999, { type: 'PERCENT', value: 5 })).toBe(4999);
     expect(cartTotal(lines, { type: 'PERCENT', value: 10 })).toBe(24300);
     expect(cartTotal(lines, { type: 'AMOUNT', value: 5000 })).toBe(22000);
     expect(cartTotal(lines, { type: 'AMOUNT', value: 999999 })).toBe(0);

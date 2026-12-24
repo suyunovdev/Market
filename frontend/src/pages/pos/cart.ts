@@ -118,7 +118,7 @@ export function discountAmount(
 
   const amount =
     discount.type === 'PERCENT'
-      ? Math.round((subtotal * Math.min(discount.value, 100)) / 100)
+      ? Math.floor((subtotal * Math.min(discount.value, 100)) / 100)
       : Math.round(discount.value);
 
   return Math.min(Math.max(amount, 0), subtotal);

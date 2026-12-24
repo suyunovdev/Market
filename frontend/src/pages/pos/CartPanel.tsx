@@ -26,6 +26,8 @@ interface CartPanelProps {
   customerName: string;
   onCustomerClick: () => void;
   onPay: () => void;
+  /** Mobil Drawer ichida to'liq kenglikda ochilishi uchun. */
+  fullWidth?: boolean;
 }
 
 export default function CartPanel({
@@ -42,6 +44,7 @@ export default function CartPanel({
   customerName,
   onCustomerClick,
   onPay,
+  fullWidth = false,
 }: CartPanelProps) {
   const { token } = theme.useToken();
   const discountType = discount?.type ?? 'PERCENT';
@@ -57,9 +60,9 @@ export default function CartPanel({
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
-        width: 400,
-        flex: 'none',
-        borderLeft: `1px solid ${token.colorBorderSecondary}`,
+        width: fullWidth ? '100%' : 400,
+        flex: fullWidth ? 1 : 'none',
+        borderLeft: fullWidth ? 'none' : `1px solid ${token.colorBorderSecondary}`,
         background: token.colorBgContainer,
       }}
     >
