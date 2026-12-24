@@ -4,12 +4,13 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { AuditModule } from './audit/audit.module.js';
 import { HealthModule } from './health/health.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { ReportsModule } from './reports/reports.module.js';
 
 /**
  * Ildiz modul. Yangi modul (masalan, `CatalogModule`) shu ro'yxatga qo'shiladi.
  * Modullar va egalari — arxitektura.md, 4-bo'lim.
  */
 @Module({
-  imports: [AppConfigModule, PrismaModule, AuditModule, HealthModule, AuthModule],
+  imports: [AppConfigModule, PrismaModule, AuditModule, HealthModule, AuthModule, ReportsModule],
 })
 export class AppModule {}
