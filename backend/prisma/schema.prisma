@@ -33,6 +33,9 @@ model User {
   updatedAt          DateTime  @updatedAt
 
   refreshTokens RefreshToken[]
+
+  customerPayments CustomerPayment[] @relation("CustomerPaymentCashier")
+  supplierPayments SupplierPayment[] @relation("SupplierPaymentCreator")
 }
 
 /// Sessiya (refresh token). Bazada faqat sha256 xeshi turadi.
@@ -78,6 +81,9 @@ model Store {
   branches  Branch[]
   customers Customer[]
   suppliers Supplier[]
+
+  customerPayments CustomerPayment[]
+  supplierPayments SupplierPayment[]
 }
 
 /// Filial (T-17)
@@ -91,6 +97,9 @@ model Branch {
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  customerPayments CustomerPayment[]
+  supplierPayments SupplierPayment[]
 
   @@index([storeId])
 }
@@ -109,6 +118,8 @@ model Customer {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  payments CustomerPayment[]
+
   @@unique([storeId, phone])
   @@index([storeId])
 }
@@ -126,5 +137,62 @@ model Supplier {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  payments SupplierPayment[]
+
   @@index([storeId])
+}
+
+// T-35 (Jahongir): qarz to'lovlari. Har bir to'lov qarzni kamaytiradi.
+// `debtAfter` — to'lovdan keyingi qarz (qarz daftarida "balanceAfter" bo'lib chiqadi).
+// `shiftId` hozircha bo'sh turadi: smena jadvali (Shift — T-33) qo'shilgach ulanadi.
+enum PaymentMethod {
+  CASH
+  CARD
+  TRANSFER
+}
+
+/// Mijozning qarz to'lovi (T-35)
+model CustomerPayment {
+  id             Int           @id @default(autoincrement())
+  storeId        Int
+  store          Store         @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  customerId     Int
+  customer       Customer      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  branchId       Int
+  branch         Branch        @relation(fields: [branchId], references: [id])
+  cashierId      Int
+  cashier        User          @relation("CustomerPaymentCashier", fields: [cashierId], references: [id])
+  amount         Int
+  method         PaymentMethod
+  shiftId        Int?
+  note           String?
+  debtAfter      Int
+  idempotencyKey String
+  createdAt      DateTime      @default(now())
+
+  @@unique([storeId, idempotencyKey])
+  @@index([customerId, createdAt])
+}
+
+/// Yetkazib beruvchiga qarz to'lovi (T-35)
+model SupplierPayment {
+  id             Int           @id @default(autoincrement())
+  storeId        Int
+  store          Store         @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  supplierId     Int
+  supplier       Supplier      @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  branchId       Int
+  branch         Branch        @relation(fields: [branchId], references: [id])
+  createdById    Int
+  createdBy      User          @relation("SupplierPaymentCreator", fields: [createdById], references: [id])
+  amount         Int
+  method         PaymentMethod
+  shiftId        Int?
+  note           String?
+  debtAfter      Int
+  idempotencyKey String
+  createdAt      DateTime      @default(now())
+
+  @@unique([storeId, idempotencyKey])
+  @@index([supplierId, createdAt])
 }
