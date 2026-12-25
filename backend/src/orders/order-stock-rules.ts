@@ -26,12 +26,15 @@ export function reserveStock(
   stock: Map<number, StockRow>,
   items: OrderStockItem[],
 ): void {
+  // T-71: bir tovar bir nechta qatorda kelishi mumkin (masalan, 3 + 3) —
+  // shuning uchun avval miqdorlarni tovar bo'yicha JAMLaymiz.
+  const totals = totalByProduct(items);
   const shortages: { productId: number; available: number; requested: number }[] = [];
-  for (const item of items) {
-    const row = stock.get(item.productId);
+  for (const [productId, requested] of totals) {
+    const row = stock.get(productId);
     const available = row ? row.quantity - row.reserved : 0;
-    if (item.quantity > available) {
-      shortages.push({ productId: item.productId, available, requested: item.quantity });
+    if (requested > available) {
+      shortages.push({ productId, available, requested });
     }
   }
   if (shortages.length > 0) {
@@ -42,12 +45,21 @@ export function reserveStock(
       { items: shortages },
     );
   }
-  for (const item of items) {
-    const row = stock.get(item.productId);
+  for (const [productId, requested] of totals) {
+    const row = stock.get(productId);
     if (row) {
-      row.reserved += item.quantity;
+      row.reserved += requested;
     }
   }
+}
+
+/** Takroriy qatorlarni tovar bo'yicha jamlaydi: [{1:3},{1:4}] → {1:7}. */
+function totalByProduct(items: OrderStockItem[]): Map<number, number> {
+  const totals = new Map<number, number>();
+  for (const item of items) {
+    totals.set(item.productId, (totals.get(item.productId) ?? 0) + item.quantity);
+  }
+  return totals;
 }
 
 /**
@@ -58,10 +70,10 @@ export function releaseStock(
   stock: Map<number, StockRow>,
   items: OrderStockItem[],
 ): void {
-  for (const item of items) {
-    const row = stock.get(item.productId);
+  for (const [productId, quantity] of totalByProduct(items)) {
+    const row = stock.get(productId);
     if (row) {
-      row.reserved = Math.max(0, row.reserved - item.quantity);
+      row.reserved = Math.max(0, row.reserved - quantity);
     }
   }
 }
