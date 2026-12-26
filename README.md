@@ -18,6 +18,8 @@ F-18 jamoaviy o'quv loyihasi · 18.12.2026 – 03.02.2027 · mentor: Ilyos Suyun
 
 Treker — GitHub [Issues](../../issues) va Projects.
 
+**Loyiha holati:** https://suyunovdev.github.io/Market/ — umumiy va har bir a'zo bo'yicha bajarilgan ish foizlarda, har 10 daqiqada yangilanadi. Foiz qanday hisoblanishi sahifaning oxirida; manbasi `progress/`.
+
 ## Stack
 
 NestJS 12 + Prisma 7 + PostgreSQL 17 · React 19 + Vite + Ant Design 6 + TanStack Query · Docker Compose · GitHub Actions · Node.js 24 LTS.
