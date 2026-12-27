@@ -133,8 +133,8 @@ Sarlavha: `[<modul>] qisqa tavsif` — masalan `[SALE] 422 o'rniga 500 qaytadi`.
 
 Majburiy maydonlar (`bug.yml` dagi `required: true`): qisqacha tavsif,
 muhit, rol, modul, ustuvorlik, qadamlar, kutilgan natija, haqiqiy natija,
-ikkita tekshiruv belgisi: xato takrorlanganini tasdiqlash va parol/token
-yo'qligi. Ixtiyoriy maydonlar: «Takrorlanadimi» tanlovi (har doim / ba'zan /
+ikkita tekshiruv belgisi: «Testda soxta ma'lumot ishlatdim (haqiqiy mijoz yoki
+do'kon ma'lumoti yo'q)» va «Parol, token yoki sir skrinshot/matnda yo'q». Ixtiyoriy maydonlar: «Takrorlanadimi» tanlovi (har doim / ba'zan /
 bir marta bo'ldi — chunki dublikat sotuv kabi xatolar har doim ham
 takrorlanmaydi), hujjat havolasi (`ref`) va qo'shimcha ma'lumot. Ixtiyoriy
 maydonlarni ham iloji bo'lsa to'ldiramiz.
@@ -171,12 +171,14 @@ Chiqish (relizga tayyor):
 | Ish                                  | Muddat        |
 |--------------------------------------|---------------|
 | Test rejasi + bug formasi (T-10)     | 23.12.2026    |
-| Login/ro'yxatdan o'tish holatlari (T-25) | T-25 muddati |
-| Tenant va rollar matritsasi holatlari| T-25          |
-| UI va landing tekshiruvi             | reliz oldidan |
+| Login/ro'yxatdan o'tish holatlari (T-25) | 29.12.2026 |
+| Tenant va rollar matritsasi holatlari| 29.12.2026    |
+| UI va landing tekshiruvi              | 22.01.2027 (T-68), 26.01.2027 (T-69) |
 
 **Regress jadvali:** har seshanba staging'da regress o'tkaziladi (demodan bir kun
-oldin). O'sha kuni yangi tayyor modullar ham, avvalgi modullar ham qayta
+oldin). Regress kunlari: 29.12.2026, 05.01.2027, 12.01.2027, 19.01.2027,
+26.01.2027. 31.01.2027 (yakshanba) — barcha keyslar bo'yicha to'liq regress
+(`docs/qa/natijalar/2027-01-31.md`), 01.02.2027 — pilot cheklisti (T-78). O'sha kuni yangi tayyor modullar ham, avvalgi modullar ham qayta
 tekshiriladi; natija jadvali `docs/qa/natijalar/<sana>.md` ga yoziladi, xatolar
 GitHub issue bo'lib ochiladi. Regress kuni kela olmasangiz, oldindan Ilyosga
 ayting — boshqa kunga ko'chirish mumkin, lekin tashlab ketilmaydi.
