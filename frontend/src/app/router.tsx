@@ -19,7 +19,7 @@ const toRoute = (r: PageRoute): RouteObject => ({
 });
 
 /** Kirish va parol sahifalari menyusiz AuthLayout ichida ochiladi. */
-const AUTH_LAYOUT_PATHS = ['/login', '/change-password'];
+const AUTH_LAYOUT_PATHS = ['/login', '/register', '/change-password'];
 const authPages = pageRoutes.filter((r) => AUTH_LAYOUT_PATHS.includes(r.path));
 const publicPages = pageRoutes.filter(
   (r) => r.roles === null && !AUTH_LAYOUT_PATHS.includes(r.path),

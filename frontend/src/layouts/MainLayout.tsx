@@ -6,6 +6,7 @@ import {
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  UserOutlined,
 } from '@ant-design/icons';
 import { Link, Outlet, useLocation, useMatches, useNavigate } from 'react-router';
 import { activeMenuKey, menuFor } from '@/app/menu';
@@ -117,11 +118,13 @@ export default function MainLayout() {
                   trigger={['click']}
                   menu={{
                     items: [
+                      { key: 'profile', icon: <UserOutlined />, label: 'Profil' },
                       { key: 'password', icon: <KeyOutlined />, label: 'Parolni almashtirish' },
                       { type: 'divider' },
                       { key: 'logout', icon: <LogoutOutlined />, label: 'Chiqish', danger: true },
                     ],
                     onClick: ({ key }) => {
+                      if (key === 'profile') navigate('/profile');
                       if (key === 'password') navigate('/change-password');
                       if (key === 'logout') void logout();
                     },

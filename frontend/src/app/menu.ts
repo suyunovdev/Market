@@ -1,9 +1,23 @@
 import type { ComponentType } from 'react';
 import {
+  AuditOutlined,
+  BarChartOutlined,
+  ContactsOutlined,
   CrownOutlined,
   DashboardOutlined,
-  InboxOutlined,
+  DatabaseOutlined,
+  ExportOutlined,
+  HistoryOutlined,
+  ImportOutlined,
+  ProfileOutlined,
+  SettingOutlined,
   ShoppingCartOutlined,
+  ShoppingOutlined,
+  SwapOutlined,
+  TagsOutlined,
+  TeamOutlined,
+  TruckOutlined,
+  WalletOutlined,
 } from '@ant-design/icons';
 import type { Role } from '@/api/auth';
 import { canAccess } from '@/auth/access';
@@ -18,13 +32,28 @@ export interface MenuItem {
 }
 
 /**
- * Menyu tartibi va ikonkalari. Sarlavha va rollar `routes.ts` dan olinadi: ruxsatlar bitta joyda.
- * T-07 da Dalerjon 5.1-jadvaldagi hamma bo'limni qo'shadi.
+ * Menyu tartibi va ikonkalari (arxitektura.md 5.1). Sarlavha va rollar `routes.ts` dan olinadi:
+ * ruxsatlar bitta joyda. Bu ro'yxatda faqat asosiy bo'limlar bor; ichki sahifalar
+ * (`/receipts/:id`, `/stock/movements` ...) menyuga chiqmaydi, lekin yo'li va ruxsati bor.
  */
 const MENU: [path: string, icon: ComponentType][] = [
   ['/dashboard', DashboardOutlined],
   ['/pos', ShoppingCartOutlined],
-  ['/stock', InboxOutlined],
+  ['/sales', HistoryOutlined],
+  ['/products', ShoppingOutlined],
+  ['/categories', TagsOutlined],
+  ['/stock', DatabaseOutlined],
+  ['/receipts', ImportOutlined],
+  ['/write-offs', ExportOutlined],
+  ['/inventories', AuditOutlined],
+  ['/transfers', SwapOutlined],
+  ['/customers', ContactsOutlined],
+  ['/suppliers', TruckOutlined],
+  ['/expenses', WalletOutlined],
+  ['/reports', BarChartOutlined],
+  ['/orders', ProfileOutlined],
+  ['/staff', TeamOutlined],
+  ['/settings', SettingOutlined],
   ['/admin', CrownOutlined],
 ];
 
