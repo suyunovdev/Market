@@ -74,12 +74,12 @@ body:
     id: priority
     attributes:
       label: Ustuvorlik
-      description: "P0 — ish to'siladi, P1 — asosiy oqim buziladi, P2 — ikkinchi darajali, P3 — kosmetik"
+      description: "P0 — kritik: pul yoki qoldiq noto'g'ri, boshqa do'kon ma'lumoti ko'rinadi, sotib bo'lmaydi; P1 — yuqori: asosiy oqim ishlamaydi, aylanib o'tish yo'li bor; P2 — o'rta: noqulay yoki chiroysiz, lekin ishlaydi; P3 — past: matn, kichik ko'rinish"
       options:
-        - P0 — Blocker
-        - P1 — Yuqori
-        - P2 — O'rta
-        - P3 — Past
+        - P0 — kritik
+        - P1 — yuqori
+        - P2 — o'rta
+        - P3 — past
     validations:
       required: true
 
@@ -127,6 +127,18 @@ body:
     validations:
       required: false
 
+  - type: dropdown
+    id: repeatable
+    attributes:
+      label: Takrorlanadimi
+      description: Ba'zi xatolar (dublikat sotuv, ikki kassir bir vaqtda) har doim ham takrorlanmaydi — shuning uchun bu maydon majburiy emas.
+      options:
+        - Har doim takrorlanadi
+        - Ba'zan takrorlanadi
+        - Bir marta bo'ldi, takrorlay olmadim
+    validations:
+      required: false
+
   - type: checkboxes
     id: checks
     attributes:
@@ -135,6 +147,4 @@ body:
         - label: Testda soxta ma'lumot ishlatdim (haqiqiy mijoz yoki do'kon ma'lumoti yo'q)
           required: true
         - label: Parol, token yoki sir skrinshot/matnda yo'q
-          required: true
-        - label: Xatoni bir marta qayta urinib ko'rdim va u yana takrorlandi
           required: true

@@ -56,7 +56,19 @@ rejaga tegishli — ular PR'da CI'da tekshiriladi.
 | staging   | market.84-46-252-77.sslip.io   | Seed (soxta)    |
 | production| domen T-42 da                  | Haqiqiy         |
 
-Staging'da ikkita test do'koni bor: **A** va **B** (TZ, T-10 3-band).
+### Ikki test do'koni: **A** va **B** (TZ, T-10 3-band)
+
+Hozircha staging'da do'kon tushunchasining o'zi yo'q: baza sxemasi (T-05) va
+ro'yxatdan o'tish (T-12) hali main'ga chiqmagan. Shuning uchun:
+
+- **Kim:** ikki test do'konini QA (Muhammad Tovboyev) ro'yxatdan o'tkazadi.
+- **Qachon:** T-12 staging'ga chiqqan kuni, 29.12 regressidan oldin.
+- **Qanday:** staging saytida A va B do'konlari alohida soxta telefon va ism
+  bilan ro'yxatdan o'tkaziladi; login va parollar chatga yozilmaydi.
+- **Zaxira reja:** T-12 28.12 gacha chiqmasa, Ilyos va Behruzbekdan seed'ga
+  A va B do'konlarini qo'shishni so'raymiz, regress esa local seed bilan
+  boshlanadi.
+
 Har bir keys ikkala do'kon bilan ham tekshiriladi: A do'kon xodimi B do'kon
 ma'lumotiga yeta olmasligi kerak (arxitektura 10.1).
 
@@ -72,8 +84,10 @@ Qoidalar:
 Har bir modul alohida faylda: `docs/qa/keyslar/<modul>.md`
 (masalan `auth-dokon.md`, `tenant-ajratish.md`).
 
-Kalit: `<MODUL>-<3 xona>` — masalan `REG-001`, `PWD-003`, `TEN-006`.
-Faylni ko'rishda ID bir xil ko'rinishda yoziladi.
+Kalit: `<PREFIKS>-<3 xona>` — masalan `REG-001`, `PWD-003`, `TEN-006`.
+ID bir xil yoziladi: keys sarlavhasida, natija faylida
+(`docs/qa/natijalar/...`) va GitHub issue sarlavhasida — qisqa chiziq bilan,
+bo'sh joysiz: `REG-003`.
 
 Har bir holatda bo'ladi:
 
@@ -86,6 +100,30 @@ Har bir holatda bo'ladi:
 Modul kodlari: AUTH, TENANT, ROLES, CATALOG, STOCK, SHIFT, SALE, RETURN,
 DEBT, EXP, REPORT, ORDER, TG, PLAN, ADMIN, UI, LAND.
 
+### Prefiks → modul (`bug.yml` dagi modul)
+
+`bug.yml` dagi modul ro'yxati bitta manba. Keys prefiksi shu jadvaldan
+olinadi: masalan `REG-003` yiqilsa, xato `bug.yml` da **AUTH** moduliga
+yoziladi.
+
+| Prefiks | Modul (bug.yml) | Nima tekshiriladi |
+|---------|-----------------|-------------------|
+| REG, AUTH, PWD | AUTH | Ro'yxatdan o'tish, kirish, parol |
+| TEN | TENANT | Do'konlarni ajratish |
+| ROLE, USR, BR | ROLES | Rollar, xodimlar, filiallar |
+| CAT | CATALOG | Mahsulot va kategoriya |
+| RCP, STK, MOV | STOCK | Kirim, qoldiq, omborlar orasida ko'chirish |
+| RTN | RETURN | Qaytarish |
+| SHF | SHIFT | Smena |
+| SAL, PAY, DSC, IDM, CHK, KEY, HIS | SALE | Sotuv, to'lov, kassa tarixi |
+| DBT | DEBT | Qarz |
+| EXP | EXP | Xarajat |
+| INV, RPT | REPORT | Inventarizatsiya, hisobot |
+| ONL | ORDER | Onlayn buyurtma |
+| TGL | TG | Telegram bot |
+
+Yangi prefiks yoki modul qo'shilsa — shu jadvalga ham yoziladi.
+
 ## 6. Xato (bug) yozish qoidasi
 
 Xato GitHub'da "Bug report" formasi orqali ochiladi
@@ -95,8 +133,11 @@ Sarlavha: `[<modul>] qisqa tavsif` — masalan `[SALE] 422 o'rniga 500 qaytadi`.
 
 Majburiy maydonlar (`bug.yml` dagi `required: true`): qisqacha tavsif,
 muhit, rol, modul, ustuvorlik, qadamlar, kutilgan natija, haqiqiy natija,
-uchta tekshiruv belgisi. Hujjat havolasi (`ref`) va qo'shimcha ma'lumot
-ixtiyoriy — lekin iloji bo'lsa yoziladi.
+ikkita tekshiruv belgisi: xato takrorlanganini tasdiqlash va parol/token
+yo'qligi. Ixtiyoriy maydonlar: «Takrorlanadimi» tanlovi (har doim / ba'zan /
+bir marta bo'ldi — chunki dublikat sotuv kabi xatolar har doim ham
+takrorlanmaydi), hujjat havolasi (`ref`) va qo'shimcha ma'lumot. Ixtiyoriy
+maydonlarni ham iloji bo'lsa to'ldiramiz.
 
 ### Ustuvorlik
 
@@ -109,8 +150,8 @@ ixtiyoriy — lekin iloji bo'lsa yoziladi.
 
 Bir xatoda bir necha daraja bo'lsa — eng yuqorisi yoziladi.
 
-Xulosa: bug yopilishi uchun tuzatuvchi PR'da xato matni yoki `Fixes #N`
-bo'lishi va QA qayta tekshirishi kerak.
+Xulosa: bug yopilishi uchun tuzatuvchi PR'da aynan `Fixes #N` (yoki
+`Closes #N`) bo'lishi va QA qayta tekshirishi kerak.
 
 ## 7. Kirish va chiqish mezonlari
 
