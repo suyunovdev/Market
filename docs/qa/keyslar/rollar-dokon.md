@@ -19,7 +19,7 @@ Ustuvorlik (test-reja.md dagi kabi):
 ### ROLE-002 — MANAGER menyusi · P0 · MANAGER
 - **Oldin:** ega manager yaratgan va manager parolini almashtirgan.
 - **Qadam:** manager bilan kirib menyuni ko'rish; "Xodimlar" va "Sozlamalar" bo'limini ochish.
-- **Kutilgan:** "Xodimlar" bor, lekin faqat CASHIER va STOREKEEPER yaratish mumkin; "Sozlamalar" faqat ko'rinadi (saqlash tugmasi yo'q yoki o'chiq); "Foyda" va "Tovar qoldig'i qiymati" hisobotda ko'rinmaydi.
+- **Kutilgan:** "Xodimlar" bor, lekin faqat CASHIER va STOREKEEPER yaratish mumkin; "Sozlamalar" ochiladi, lekin saqlash tugmasi yo'q (o'zgartirib bo'lmaydi); "Foyda" va "Tovar qoldig'i qiymati" hisobotda ko'rinmaydi.
 
 ### ROLE-003 — CASHIER menyusi · P0 · CASHIER
 - **Oldin:** kassir yaratilgan, paroli almashtirilgan; do'konda 1 tovar bor.
@@ -61,7 +61,8 @@ Ustuvorlik (test-reja.md dagi kabi):
 ### USR-003 — Bloklash darhol kuchga kiradi · P0 · OWNER
 - **Oldin:** kassir bir brauzerda tizimga kirgan.
 - **Qadam:** ega kassirni bloklaydi (`POST /api/users/:id/block`); kassir brauzerida sahifani yangilaydi va qayta kirishga urinadi.
-- **Kutilgan:** kassirning keyingi so'rovi `403 USER_BLOCKED` (yoki sessiya yopilib kirish sahifasi); qayta kirish ham `403 USER_BLOCKED`.
+- **Kutilgan:** kassirning keyingi so'rovi `403 USER_BLOCKED` (sessiya yopilgan, brauzer kirish sahifasiga qaytariladi); qayta kirishga urinish ham `403 USER_BLOCKED`.
+- **Havola:** api.md 4.3 (`/api/users/:id/block`), arxitektura 10.2
 
 ### USR-004 — Parolni tiklash · P1 · OWNER
 - **Oldin:** bloklangan yoki parolni unutgan xodim bor.
@@ -70,8 +71,8 @@ Ustuvorlik (test-reja.md dagi kabi):
 
 ### USR-005 — Bloklangan xodimni ochish · P2 · OWNER
 - **Oldin:** USR-003 dagi bloklangan kassir.
-- **Qadam:** ega "Blokdan chiqarish" bosadi; kassir kiradi.
-- **Kutilgan:** `200`; kassir yana kira oladi; tarif limiti to'lgan bo'lsa `422 PLAN_LIMIT_REACHED`.
+- **Qadam:** ega "Blokdan chiqarish" bosadi; kassir kiradi. (Tarif limiti to'lgan bo'lsa — alohida tekshiriladi.)
+- **Kutilgan:** `200`; kassir yana kira oladi. Tarif limiti to'lgan bo'lsa: `422 PLAN_LIMIT_REACHED`, xodim bloklangan holicha qoladi.
 
 ### USR-006 — Tarif limiti · P2 · OWNER
 - **Oldin:** STANDARD tarifda 8 ta faol xodim (ega bilan) bor.
