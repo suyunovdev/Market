@@ -12,17 +12,19 @@ Barcha tasklar bitta jadvalda: [tasklar.csv](tasklar.csv). Treker — GitHub **I
 
 | Kim | Rol | Doira | TZ | Tasklar | Review juftligi |
 | --- | --- | --- | --- | --- | --- |
-| Behruzbek Habibulaev | BE-1 (backend yetakchisi) | Baza, auth, do'konlarni ajratish, tariflar, super-admin, Telegram bot | [behruzbek-backend-1.md](behruzbek-backend-1.md) | 9 | Husanjon |
-| Husanjon Isomiddinov | BE-2 | Katalog, ombor, onlayn buyurtma | [husanjon-backend-2.md](husanjon-backend-2.md) | 8 | Behruzbek |
-| Muhammadali Axmadov | BE-3 | Umumiy utilitlar, smena, sotuv, chek, qaytarish | [muhammadali-backend-3.md](muhammadali-backend-3.md) | 7 | Jahongir |
-| Soliyev Jahongir | BE-4 | Xodimlar, filiallar, mijozlar va qarz, yetkazib beruvchilar, xarajat, hisobotlar | [jahongir-backend-4.md](jahongir-backend-4.md) | 8 | Muhammadali |
-| Dalerjon | FE-1 (frontend yetakchisi) | Skelet, kirish, sozlamalar, xodimlar, super-admin, buyurtmalar | [dalerjon-frontend-1.md](dalerjon-frontend-1.md) | 7 | Muhammad Majidov |
-| Muhammad Majidov | FE-2 | Tovarlar, ombor sahifalari, onlayn vitrina | [majidov-frontend-2.md](majidov-frontend-2.md) | 6 | Dalerjon |
-| Niginaxon Shomurodova | FE-3 | Kassa ekrani (POS), sotuvlar, qaytarish | [niginaxon-frontend-3.md](niginaxon-frontend-3.md) | 7 | Umidjon |
-| Umidjon | FE-4 | Umumiy komponentlar, mijozlar, xarajat, hisobotlar, dashboard | [umidjon-frontend-4.md](umidjon-frontend-4.md) | 7 | Niginaxon |
-| Nurmuhammad To'xtayev | Dizayner | Wireframe, UI kit, kassa, vitrina, landing dizayni | [nurmuhammad-dizayner.md](nurmuhammad-dizayner.md) | 7 | Ilyos |
-| Muhammad Tovboyev | QA + landing | Test reja, keyslar, regress, landing sahifa | [tovboyev-qa-landing.md](tovboyev-qa-landing.md) | 8 | Nurmuhammad (landing) |
-| Ilyos Suyunov | Mentor, PM | Skelet, do'kon egalari bilan suhbat, server, production, pilot | shu fayl, pastda | 6 | — |
+| Behruzbek Habibulaev | BE-1 (backend yetakchisi) | Tariflar, super-admin, Telegram bot | [behruzbek-backend-1.md](behruzbek-backend-1.md) | 4 | Husanjon |
+| Husanjon Isomiddinov | BE-2 | Baza sxemasi, katalog, ombor, onlayn buyurtma; tovarlar va kirim sahifalari | [husanjon-backend-2.md](husanjon-backend-2.md) | 11 | Behruzbek |
+| Muhammadali Axmadov | BE-3 | Umumiy utilitlar, smena, sotuv, chek, qaytarish; ro'yxatdan o'tish, do'konlarni ajratish | [muhammadali-backend-3.md](muhammadali-backend-3.md) | 9 | Jahongir |
+| Soliyev Jahongir | BE-4 | Kirish va sessiyalar, xodimlar, filiallar, mijozlar va qarz, yetkazib beruvchilar, xarajat, hisobotlar; mijozlar sahifalari | [jahongir-backend-4.md](jahongir-backend-4.md) | 11 | Muhammadali |
+| Dalerjon | FE-1 (frontend yetakchisi) | Skelet, UI kit, kirish, sozlamalar, xodimlar, super-admin, buyurtmalar | [dalerjon-frontend-1.md](dalerjon-frontend-1.md) | 8 | Muhammad Majidov |
+| Muhammad Majidov | FE-2 | Ombor sahifalari (inventarizatsiya, ko'chirish), import, onlayn vitrina | [majidov-frontend-2.md](majidov-frontend-2.md) | 4 | Dalerjon |
+| Niginaxon Shomurodova | FE-3 | Kassa ekrani (POS) va uning dizayni, umumiy komponentlar, sotuvlar, qaytarish | [niginaxon-frontend-3.md](niginaxon-frontend-3.md) | 9 | Umidjon |
+| Umidjon | FE-4 | Xarajat, hisobotlar, dashboard | [umidjon-frontend-4.md](umidjon-frontend-4.md) | 4 | Niginaxon |
+| Nurmuhammad To'xtayev | Dizayner | Hisobot, vitrina va landing dizayni, UI tekshiruvi | [nurmuhammad-dizayner.md](nurmuhammad-dizayner.md) | 3 | Ilyos |
+| Muhammad Tovboyev | QA + landing | Test reja, keyslar, regress, landing sahifa; wireframe, ombor va mijozlar dizayni | [tovboyev-qa-landing.md](tovboyev-qa-landing.md) | 10 | Nurmuhammad (landing) |
+| Ilyos Suyunov | Mentor, PM | Skelet, arxitekturani tushuntirish, do'kon egalari bilan suhbat, server, production, pilot | shu fayl, pastda | 7 | — |
+
+**28.12 dagi taqsimot:** 14 ta taskning egasi almashdi, bir qismining muddati surildi. To'liq ro'yxat — [tasklar.csv](tasklar.csv); har kimning TZ faylida o'tgan tasklar "28.12 dagi taqsimot" belgisi bilan turadi. Dizayn tasklari (T-08, T-09, T-23, T-24) endi Figma'siz: natija — `docs/dizayn/` dagi hujjat va sxemalar.
 
 Har taskning **qabul mezoni** TZ'da yozilgan va issue'ga ko'chirilgan. Task faqat shu ro'yxatdagi hamma band bajarilganda "Bajarildi" bo'ladi.
 
@@ -56,7 +58,7 @@ AI yozgan kod uchun ham **siz** javobgarsiz: review'da "nega bunday?" degan savo
 - [ ] Node.js 24 LTS, Git, Docker (Docker Desktop), VS Code o'rnatish. `node -v` → `v24.x`.
 - [ ] Repo'ni klon qilib, `README.md` dagi buyruqlar bilan lokalda ishga tushirish (skelet 20.12 da tayyor). Login sahifasi ochilsa — muhit tayyor.
 - [ ] `arxitektura.md`, `api.md` va o'z TZ'ingizni o'qish. Tushunmagan joyni yozib qo'yish.
-- [ ] 21.12 dagi T-04 uchrashuvida (Behruzbek tushuntiradi) savollarni berish.
+- [ ] T-04 uchrashuvida (arxitekturani Ilyos darsda tushuntiradi) savollarni berish.
 - [ ] GitHub Issues'da o'z tasklaringiz va muddatlarini ko'rib chiqish. Real bo'lmagan muddat bo'lsa — **shu kuni** Ilyosga aytish.
 
 ## Task qanday bajariladi
@@ -69,7 +71,7 @@ AI yozgan kod uchun ham **siz** javobgarsiz: review'da "nega bunday?" degan savo
 6. Review 24 soat ichida. Izohlar tuzatilgach — merge.
 7. Staging'da o'zingiz tekshirib ko'ring. Hammasi ishlasa — **Bajarildi**.
 
-**Kim kimni review qiladi:** jamoa jadvalidagi juftliklar. `backend/prisma/` — doim Behruzbek. `.github/`, Docker fayllari — Ilyos. `docs/` — Ilyos. UI o'zgargan PR'ga skrinshot qo'shiladi, Nurmuhammad ko'rib chiqadi. Kassa ekraniga tegadigan PR — Niginaxon ham ko'radi.
+**Kim kimni review qiladi:** jamoa jadvalidagi juftliklar. `backend/prisma/` — Husanjon (T-05 egasi); uning o'z sxema PR'ini Ilyos ko'radi. Backendchi yozgan frontend sahifasini (T-20, T-29, T-39, T-53) Dalerjon ham ko'radi. `.github/`, Docker fayllari — Ilyos. `docs/` — Ilyos. UI o'zgargan PR'ga skrinshot qo'shiladi, Nurmuhammad ko'rib chiqadi. Kassa ekraniga tegadigan PR — Niginaxon ham ko'radi.
 
 **Taqiqlangan:** o'z PR'ingizni o'zingiz approve yoki merge qilish; avto-merge token va workflow'lari; `main`ga to'g'ridan-to'g'ri push; boshqa birovning PR'i ustiga PR (stacked PR); `--force` push (o'z branch'ingizda `--force-with-lease` — mumkin).
 
@@ -90,25 +92,25 @@ Kontrakt (stub) muddati — frontend yoki boshqa modul ishni boshlay olishi uchu
 | Kim kutadi | Nimani | Kimdan | Kontrakt | Tayyor |
 | --- | --- | --- | --- | --- |
 | Hamma | Skelet, CI, staging (T-01) | Ilyos | — | 20.12 |
-| Butun backend | Baza sxemasi T-05 | Behruzbek | — | 23.12 |
+| Butun backend | Baza sxemasi T-05 | Husanjon | — | 30.12 |
 | Butun backend | Pul, miqdor, raqamlash T-06 | Muhammadali | — | 23.12 |
-| Butun backend | `TenantPrismaService`, guard'lar T-13 | Behruzbek | 24.12 | 30.12 |
-| Dalerjon (T-07), Umidjon (T-22) | UI kit T-09 | Nurmuhammad | qoralama 23.12 | 26.12 |
-| Dalerjon (T-18) | Kirish va ro'yxatdan o'tish API T-11, T-12 | Behruzbek | 24.12 | 26.12 / 28.12 |
+| Butun backend | `TenantPrismaService`, guard'lar T-13 | Muhammadali | 30.12 | 04.01 |
+| Dalerjon (T-07), Niginaxon (T-22), Husanjon (T-20) | UI kit T-09 | Dalerjon | qoralama 30.12 | 02.01 |
+| Dalerjon (T-18) | Kirish va ro'yxatdan o'tish API T-11, T-12 | Jahongir (T-11), Muhammadali (T-12) | 30.12 | 02.01 |
 | Dalerjon (T-19) | Xodimlar T-16, filiallar va sozlamalar T-17 | Jahongir | 24.12 / 25.12 | 28.12 / 29.12 |
-| Muhammad Majidov (T-20) | Toifalar va tovarlar API T-14 | Husanjon | 24.12 | 29.12 |
-| Niginaxon (T-21) | Kassa dizayni T-23 | Nurmuhammad | — | 28.12 |
+| Husanjon (T-20) | Toifalar va tovarlar API T-14 | Husanjon | 24.12 | 29.12 |
+| Niginaxon (T-21) | Kassa dizayni T-23 | Niginaxon | — | 02.01 |
 | Muhammadali (T-33), Husanjon (T-59) | `CatalogService.getForSale` (T-14) | Husanjon | 26.12 | 29.12 |
 | Muhammadali (T-33), Jahongir (T-35, T-47), Husanjon (T-59) | `ShiftService` (T-15) | Muhammadali | 26.12 | 30.12 |
 | Niginaxon (T-21, T-37) | Sotuv API T-33 | Muhammadali | 28.12 | 09.01 |
 | Niginaxon (T-30) | Smena API T-15 | Muhammadali | 26.12 | 30.12 |
-| Muhammad Majidov (T-29), Umidjon (T-39) | Ombor va mijozlar dizayni T-24 | Nurmuhammad | — | 30.12 |
+| Husanjon (T-29), Jahongir (T-39) | Ombor va mijozlar dizayni T-24 | Muhammad Tovboyev | — | 05.01 |
 | Muhammadali (T-33) | `StockService.apply` (T-27) | Husanjon | 31.12 | 05.01 |
-| Muhammad Majidov (T-29) | Qoldiq va kirim API T-27 | Husanjon | 31.12 | 05.01 |
-| Muhammadali (T-33), Umidjon (T-39), Muhammad Majidov (T-29) | Mijozlar va yetkazib beruvchilar API T-28 | Jahongir | 31.12 | 06.01 |
+| Husanjon (T-29) | Qoldiq va kirim API T-27 | Husanjon | 31.12 | 05.01 |
+| Muhammadali (T-33), Jahongir (T-39), Husanjon (T-29) | Mijozlar va yetkazib beruvchilar API T-28 | Jahongir | 31.12 | 06.01 |
 | Husanjon, Jahongir (limit chaqiruvlari), Dalerjon (T-36) | `PlanLimitsService` T-26 | Behruzbek | 04.01 | 08.01 |
 | Niginaxon (T-38) | Chek va sotuvlar API T-34 | Muhammadali | 08.01 | 12.01 |
-| Umidjon (T-53) | Qarz daftar va to'lovlar API T-35 | Jahongir | 08.01 | 12.01 |
+| Jahongir (T-53) | Qarz daftar va to'lovlar API T-35 | Jahongir | 08.01 | 12.01 |
 | Muhammad Majidov (T-50) | Hisobdan chiqarish va inventarizatsiya API T-32 | Husanjon | 08.01 | 13.01 |
 | Dalerjon (T-49), Umidjon (T-65, T-66) | Hisobot, dashboard, super-admin dizayni T-40 | Nurmuhammad | — | 09.01 |
 | Dalerjon (T-49) | Super-admin API T-43 | Behruzbek | 12.01 | 15.01 |
@@ -146,6 +148,7 @@ Agar sizni kutayotgan odam bo'lsa va siz kechiksangiz — **muddatdan oldin** gu
 | T-01 | Skelet, CI va staging | 20.12 | Repo'da ishlaydigan backend va frontend skeleti (login, sessiya, rollar guard'i, xato formati, Swagger), CI (lint, typecheck, test, build), `main` → staging avtomatik deploy, alohida staging bazasi, `README.md` da ishga tushirish buyruqlari |
 | T-02 | Do'kon egalari bilan suhbat | 22.12 | 2–3 ta do'kon egasidan `arxitektura.md` 13.1 savollariga javob; natija `arxitektura.md` ga PR |
 | T-03 | MVP doirasi, rollar va tariflarni tasdiqlash | 23.12 | 7.2 (tariflar) va 9-bo'lim (rollar) tasdiqlangan yoki tuzatilgan |
+| T-04 | Arxitekturani jamoaga tushuntirish | darsda | Arxitektura va multi-tenant qoidasi jamoaga tushuntirilgan; har a'zo o'z moduli yoki sahifasini va birinchi bog'liqligini ayta oladi (28.12 da Behruzbekdan o'tdi) |
 | T-42 | Domen, Telegram botlar va production server | 15.01 | Domen, staging va production uchun ikki bot (token — faqat serverda), O'zbekistondagi production server |
 | T-79 | Production'ga chiqarish | 01.02 | Production'da ishlaydi, backup sozlangan va tiklab ko'rilgan, super-admin yaratilgan |
 | T-80 | Pilot do'kon va yakuniy demo | 03.02 | Kamida bitta haqiqiy do'kon bir kun ishlagan; natija va xatolar ro'yxati; yakuniy demo |

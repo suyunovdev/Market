@@ -2,12 +2,12 @@
 
 | | |
 | --- | --- |
-| **Rol** | Sifat nazorati: test reja, test keyslari, har hafta staging'da regress, xatolar ro'yxati; landing sahifa |
-| **Papkalar** | `docs/qa/`, `landing/` |
-| **Review juftligi** | Nurmuhammad (landing), Ilyos (`docs/qa/`) |
+| **Rol** | Sifat nazorati: test reja, test keyslari, har hafta staging'da regress, xatolar ro'yxati; landing sahifa; wireframe va oqimlar, ombor va mijozlar ekranlari dizayni |
+| **Papkalar** | `docs/qa/`, `landing/`, `docs/dizayn/` (oqimlar, wireframe, T-24) |
+| **Review juftligi** | Nurmuhammad (landing), Ilyos (`docs/qa/`, `docs/dizayn/`) |
 | **Albatta o'qing** | [arxitektura.md](../arxitektura.md) — 1, 7, 8, 9, 10.1-bo'limlar; [api.md](../api.md) — 2 (xato kodlari) |
 
-Siz platformani **do'kon egasi, kassir va xaridor ko'zi bilan** tekshirasiz: dasturchi "ishlaydi" desa ham, siz sinab ko'rmaguningizcha task tayyor emas. Sizning ishingiz hech kimni to'sib qo'ymaydi, lekin demolar va pilot sizning ro'yxatingizga qarab o'tadi.
+Siz platformani **do'kon egasi, kassir va xaridor ko'zi bilan** tekshirasiz: dasturchi "ishlaydi" desa ham, siz sinab ko'rmaguningizcha task tayyor emas. QA ishingiz hech kimni to'sib qo'ymaydi, lekin demolar va pilot sizning ro'yxatingizga qarab o'tadi.
 
 **Ish usuli:** test keys — `docs/qa/keyslar/<modul>.md` da jadval (ID, oldingi holat, qadamlar, kutilgan natija, rol). Xato — GitHub issue (`bug` shabloni: qadamlar, kutilgan, haqiqiy, skrinshot, muhit, rol), tegishli egaga assign, ustuvorlik bilan (kritik / yuqori / o'rta / past). Staging parollari — faqat Ilyosdan, shaxsiy xabarda; hech qayerga yozilmaydi (F-2 da test skriptiga yozilib, sizib chiqqan).
 
@@ -15,9 +15,11 @@ Siz platformani **do'kon egasi, kassir va xaridor ko'zi bilan** tekshirasiz: das
 
 | ID | Task | Muddat | Kimdan kutasiz |
 | --- | --- | --- | --- |
+| T-08 | Wireframe'lar va asosiy oqimlar | 04.01 | — |
 | T-10 | Test reja va QA tartibi | 23.12 | — |
+| T-24 | Ombor, kirim va mijozlar ekranlari dizayni | 05.01 | — |
 | T-25 | Demo №1 keyslari va regress | 29.12 | Behruzbek, Jahongir, Husanjon (H2 API), Dalerjon, Muhammad Majidov (H2 sahifalari) |
-| T-31 | Ombor va kirim keyslari | 06.01 | Husanjon (T-27), Muhammad Majidov (T-29) |
+| T-31 | Ombor va kirim keyslari | 06.01 | Husanjon (T-27, T-29) |
 | T-41 | Kassa keyslari va Demo №2 regress | 12.01 | Muhammadali (T-33), Niginaxon (T-37) |
 | T-56 | Qarz, ombor va hisobot keyslari | 19.01 | Jahongir (T-35, T-48), Husanjon (T-32) |
 | T-68 | Landing sahifa | 22.01 | Nurmuhammad (T-55) |
@@ -25,6 +27,27 @@ Siz platformani **do'kon egasi, kassir va xaridor ko'zi bilan** tekshirasiz: das
 | T-78 | To'liq regress va pilot cheklisti | 01.02 | Hamma (H6 tuzatishlari) |
 
 ---
+
+## T-08 · Wireframe'lar va asosiy oqimlar · 04.01
+
+> **28.12 dagi taqsimot:** bu task Nurmuhammaddan sizga o'tdi. Avvalgi muddat — 23.12, yangisi — 04.01.
+
+**Sizni kim kutadi:** Butun frontend
+
+**Maqsad:** hamma sahifaning sxematik ko'rinishi — frontendchilar nima qurishni shundan biladi.
+
+**Asbob:** Figma shart emas. Oqimlar — mermaid diagramma; wireframe — qog'ozda chizib rasmga olingan yoki istalgan bepul asbobda chizilgan sxema. Muhimi — hammasi repoda, `docs/dizayn/` ichida.
+
+1. **Oqimlar** (`docs/dizayn/oqimlar.md`, mermaid): (1) do'kon ochish → birinchi tovar → kirim → birinchi sotuv; (2) kassada sotuv (skaner, aralash to'lov, qarzga); (3) qaytarish; (4) onlayn buyurtma: vitrina → xodim → kassa; (5) inventarizatsiya.
+2. **Wireframe'lar** (kulrang, ranglarsiz; `docs/dizayn/wireframe/` — har ekran alohida rasm) — kamida 14 ekran: login, ro'yxatdan o'tish, dashboard, kassa, to'lov oynasi, smena yopish, tovarlar + drawer, kirim, qoldiq, inventarizatsiya, mijoz kartasi, hisobotlar, buyurtmalar, vitrina (mobil).
+3. Har ekranda 4 holat ko'rsatilsin yoki yozilsin: yuklanmoqda, bo'sh, xato, ma'lumot.
+4. Kassa wireframe'i 1366×768 da, vitrina — 375 px da.
+
+**Qabul mezoni**
+
+- [ ] 5 oqim `docs/dizayn/oqimlar.md` da (mermaid), 14 ekran sxemasi `docs/dizayn/wireframe/` da, `oqimlar.md` dan havola bilan
+- [ ] Ekranlar `arxitektura.md` 5.1 dagi sahifalar va rollarga mos
+- [ ] Har ekranda 4 holat ko'rsatilgan yoki yozilgan
 
 ## T-10 · Test reja va QA tartibi · 23.12
 
@@ -42,6 +65,23 @@ Siz platformani **do'kon egasi, kassir va xaridor ko'zi bilan** tekshirasiz: das
 
 - [ ] Test reja va ustuvorlik qoidasi repoda
 - [ ] Xato shabloni ishlaydi
+
+## T-24 · Ombor, kirim va mijozlar ekranlari dizayni · 05.01
+
+> **28.12 dagi taqsimot:** bu task Nurmuhammaddan sizga o'tdi. Avvalgi muddat — 30.12, yangisi — 05.01.
+
+**Sizni kim kutadi:** Husanjon (T-29), Jahongir (T-39)
+
+**Asbob:** T-08 dagidek — Figma shart emas, sxemalar `docs/dizayn/` da.
+
+1. Tovarlar jadvali va drawer, kirim hujjati (qatorlar jadvali + jami), qoldiq (kam qolgan belgisi), harakatlar tarixi, inventarizatsiya (sanash ekrani, progress, farq ranglari), hisobdan chiqarish.
+2. Mijozlar ro'yxati (qarz ustuni), mijoz kartasi (qarz daftar), qarz to'lovi oynasi, yetkazib beruvchilar.
+3. `docs/dizayn/t24-ombor-mijozlar.md`.
+
+**Qabul mezoni**
+
+- [ ] Har ekran sxemasi `docs/dizayn/t24-ombor-mijozlar.md` da, har birida 4 holat
+- [ ] Inventarizatsiyada farq (+/−) bir qarashda ko'rinadi
 
 ## T-25 · Demo №1 keyslari va regress · 29.12
 
@@ -136,3 +176,4 @@ Siz platformani **do'kon egasi, kassir va xaridor ko'zi bilan** tekshirasiz: das
 
 - Har seshanba (demodan bir kun oldin) — regress kuni. Shu kuni darsga kela olmasangiz, oldindan Ilyosga ayting: regressni boshqa kuni qilish mumkin, lekin tashlab ketib bo'lmaydi.
 - Xato topsangiz, tuzatishni o'zingiz yozmaysiz — issue ochib, egasiga berasiz.
+- 28.12 dan sizda ikkita dizayn taski ham bor: T-08 ni butun frontend, T-24 ni Husanjon (T-29) va Jahongir (T-39) kutadi. Kechiksangiz, ular sxemasiz boshlaydi va keyin qayta qiladi — xavf bo'lsa, oldindan ayting.

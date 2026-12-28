@@ -60,7 +60,7 @@ Fayllarni o'qiy olmasang — Muhammadalidan ularni chatga yuklashni so'ra. O'qim
 
 **Ish doirasi va kod**
 
-11. Faqat Muhammadaliga tegishli joylarda ishlaysan: `backend/src/shifts/`, `sales/`, `common/money.ts`, `common/quantity.ts`, `common/counters.ts`, `common/decorators/idempotency-key.decorator.ts` va ularning testlari. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Muhammadaliga ayt (egasi bilan kelishiladi).
+11. Faqat Muhammadaliga tegishli joylarda ishlaysan: `backend/src/shifts/`, `sales/`, `common/money.ts`, `common/quantity.ts`, `common/counters.ts`, `common/decorators/`, `common/guards/`, `backend/src/auth/` (ro'yxatdan o'tish va `slug.ts` — T-12; shu papkada Jahongir ham ishlaydi), `audit/`, `src/prisma/` (TenantPrismaService), `backend/test/tenant.e2e-spec.ts`, `roles.e2e-spec.ts` va ularning testlari. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Muhammadaliga ayt (egasi bilan kelishiladi).
 12. API faqat `docs/api.md` bo'yicha. Endpoint, maydon yoki xato kodini o'zgartirish kerak bo'lsa — `api.md`ni o'sha PR'da yangila, Muhammadali esa tegishli jamoadoshga shu kuni xabar bersin.
 13. Hujjatda yo'q talabni o'ylab topma. Katta qarorni (yangi kutubxona, yangi jadval, arxitektura o'zgarishi) o'zing qabul qilma — Muhammadaliga variantlar va tavsiyangni ber.
 14. Versiyalar — `arxitektura.md` 12-bo'limdagidek. Prisma doim `@7` bilan. TypeScript skelet qo'ygan versiyada qoladi.
@@ -91,6 +91,8 @@ Fayllarni o'qiy olmasang — Muhammadalidan ularni chatga yuklashni so'ra. O'qim
 | ID | Task | Kontrakt | Muddat | Kim kutadi |
 | --- | --- | --- | --- | --- |
 | T-06 | Pul, miqdor va raqamlash utilitlari | — | 23.12 | Butun backend |
+| T-12 | Ro'yxatdan o'tish: yangi do'kon | 30.12 | 02.01 | Dalerjon (T-18) |
+| T-13 | Do'konlarni ajratish, rollar va filial ruxsati | 30.12 | 04.01 | Butun backend |
 | T-15 | Smena API | 26.12 | 30.12 | Niginaxon (T-30), Jahongir (T-35, T-47), Husanjon (T-59) |
 | T-33 | Sotuv API | 28.12 | 09.01 | Niginaxon (T-37) |
 | T-34 | Chek va sotuvlar ro'yxati API | 08.01 | 12.01 | Niginaxon (T-38) |
@@ -102,9 +104,13 @@ Fayllarni o'qiy olmasang — Muhammadalidan ularni chatga yuklashni so'ra. O'qim
 
 Bu bo'lim 16.12.2026 holatiga yozilgan. Bugun keyinroq bo'lsa — GitHub Issues'dagi holatga qarab davom et. Muddati o'tgan task bo'lsa, Muhammadaliga ayt.
 
+**28.12.2026 dagi taqsimot:** Muhammadaliga T-12 (ro'yxatdan o'tish; kontrakt 30.12, tayyor 02.01) va T-13 (do'konlarni ajratish, rollar va filial ruxsati; stub 30.12, tayyor 04.01) qo'shildi.
+
 0. **Muhit:** `docs/tz/README.md` dagi "Birinchi kunlar" ro'yxatini Muhammadali bilan birga o'tinglar (GitHub taklifi, noreply email, 2FA, Node 24, Docker, loyihani lokal ishga tushirish). Skelet 20.12 da tayyor bo'ladi — undan oldin hujjatlarni o'qinglar.
 1. **T-06 (23.12, jamoa kutyapti):** `git switch -c feature/T-06-pul-miqdor-utilitlari`. Avval TZ'dagi jadval bo'yicha **testlarni** yoz (`money.spec.ts`, `quantity.spec.ts`), keyin funksiyalarni. `Float` ko'paytirish emas — Prisma `Decimal`. 22.12 gacha PR.
 2. Keyin **T-15 kontrakti (26.12)** — smena controller + DTO + soxta javob, va `ShiftService.getOpenShift` / `requireOpenShift` stub'i.
+3. **T-12 (kontrakt 30.12, tayyor 02.01):** `git switch -c feature/T-12-royxatdan-otish`. Avval kontrakt PR'i (DTO + Swagger + soxta javob), keyin `slug.ts` va testlari, keyin tranzaksiya (TZ, T-12).
+4. **T-13 (stub 30.12, tayyor 04.01):** avval bitta model (`Category`) uchun extension va uning testi, keyin `TENANT_MODELS` ga kengaytirish (TZ, T-13). Bu — loyihaning eng muhim xavfsizlik qoidasi: testsiz PR qilinmaydi.
 
 ## 7. Har ish sessiyasi oxirida
 
