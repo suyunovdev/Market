@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 768" style="max-width:100%;height:auto" font-family="Arial, sans-serif" font-size="13" fill="#333">
+  <rect width="1366" height="768" fill="#f7f7f7"/>
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="200" height="768" fill="#e9e9e9" stroke="#bbb"/>
+  <text x="16" y="34" font-size="17" font-weight="bold">Market</text>
+  <g fill="#444">
+    <text x="20" y="81">Bosh sahifa</text>
+    <text x="20" y="115">Kassa</text>
+    <text x="20" y="149">Tovarlar</text>
+  </g>
+  <rect x="8" y="162" width="184" height="32" fill="#cfcfcf"/>
+  <text x="20" y="183">Kirim</text>
+  <g fill="#444">
+    <text x="20" y="221">Qoldiq</text>
+    <text x="20" y="255">Inventarizatsiya</text>
+    <text x="20" y="289">Sotuvlar</text>
+    <text x="20" y="323">Mijozlar</text>
+    <text x="20" y="357">Hisobotlar</text>
+  </g>
+
+  <!-- Topbar -->
+  <rect x="200" y="0" width="1166" height="56" fill="#fff" stroke="#ccc"/>
+  <text x="224" y="34" fill="#666">Kirim / <tspan font-weight="bold" fill="#333">Yangi kirim</tspan></text>
+  <rect x="1224" y="14" width="120" height="28" rx="14" fill="#e2e2e2" stroke="#999"/>
+  <text x="1240" y="33" font-size="12">QORALAMA</text>
+
+  <!-- Header fields -->
+  <rect x="224" y="76" width="1118" height="128" rx="6" fill="#fff" stroke="#bbb"/>
+  <text x="240" y="102" font-size="12" fill="#666">Yetkazib beruvchi</text>
+  <rect x="240" y="110" width="330" height="36" rx="4" fill="#fff" stroke="#999"/>
+  <text x="254" y="133">Sut-Zavod MChJ ▾</text>
+
+  <text x="590" y="102" font-size="12" fill="#666">Filial</text>
+  <rect x="590" y="110" width="200" height="36" rx="4" fill="#fff" stroke="#999"/>
+  <text x="604" y="133">Asosiy ▾</text>
+
+  <text x="810" y="102" font-size="12" fill="#666">Sana</text>
+  <rect x="810" y="110" width="160" height="36" rx="4" fill="#fff" stroke="#999"/>
+  <text x="824" y="133">28.12.2026</text>
+
+  <text x="240" y="174" font-size="12" fill="#666">Izoh (ixtiyoriy)</text>
+  <rect x="240" y="182" width="730" height="14" fill="#fff" stroke="#999"/>
+  <text x="1140" y="176" font-size="12" fill="#777">Kirim raqami: #14</text>
+
+  <!-- Table -->
+  <rect x="224" y="220" width="1118" height="330" rx="6" fill="#fff" stroke="#bbb"/>
+  <rect x="224" y="220" width="1118" height="34" fill="#eee" stroke="#ccc"/>
+  <g font-size="12" fill="#666">
+    <text x="240" y="242">Tovar</text>
+    <text x="620" y="242">Birlik</text>
+    <text x="720" y="242">Miqdor</text>
+    <text x="860" y="242">Kirim narxi</text>
+    <text x="1040" y="242">Summa</text>
+  </g>
+
+  <!-- Row 1 -->
+  <text x="240" y="286">Sut 1 L</text>
+  <text x="620" y="286" fill="#666">dona</text>
+  <rect x="720" y="268" width="110" height="30" rx="4" fill="#fff" stroke="#999"/><text x="734" y="288">24</text>
+  <rect x="860" y="268" width="140" height="30" rx="4" fill="#fff" stroke="#999"/><text x="874" y="288">9 000</text>
+  <text x="1040" y="286">216 000 so'm</text>
+  <text x="1300" y="286">✕</text>
+  <line x1="224" y1="306" x2="1342" y2="306" stroke="#ddd"/>
+
+  <!-- Row 2 -->
+  <text x="240" y="342">Olma (kg)</text>
+  <text x="620" y="342" fill="#666">kg</text>
+  <rect x="720" y="324" width="110" height="30" rx="4" fill="#fff" stroke="#999"/><text x="734" y="344">50</text>
+  <rect x="860" y="324" width="140" height="30" rx="4" fill="#fff" stroke="#999"/><text x="874" y="344">7 000</text>
+  <text x="1040" y="342">350 000 so'm</text>
+  <text x="1300" y="342">✕</text>
+  <line x1="224" y1="362" x2="1342" y2="362" stroke="#ddd"/>
+
+  <!-- Row 3 -->
+  <text x="240" y="398">Guruch (kg)</text>
+  <text x="620" y="398" fill="#666">kg</text>
+  <rect x="720" y="380" width="110" height="30" rx="4" fill="#fff" stroke="#999"/><text x="734" y="400">40</text>
+  <rect x="860" y="380" width="140" height="30" rx="4" fill="#fff" stroke="#999"/><text x="874" y="400">11 500</text>
+  <text x="1040" y="398">460 000 so'm</text>
+  <text x="1300" y="398">✕</text>
+  <line x1="224" y1="418" x2="1342" y2="418" stroke="#ddd"/>
+
+  <!-- Add row -->
+  <rect x="240" y="434" width="1060" height="38" rx="4" fill="none" stroke="#aaa" stroke-dasharray="6 4"/>
+  <text x="660" y="458" fill="#666">+ Qator qo'shish</text>
+
+  <!-- Footer -->
+  <rect x="224" y="566" width="1118" height="112" rx="6" fill="#fff" stroke="#bbb"/>
+  <text x="240" y="598" fill="#666">Qatorlar: 3 · Jami miqdor: 114</text>
+  <text x="240" y="634" font-size="18" font-weight="bold">Jami: 1 026 000 so'm</text>
+  <rect x="1000" y="600" width="150" height="44" rx="6" fill="#fff" stroke="#888"/>
+  <text x="1030" y="628">Saqlash</text>
+  <rect x="1166" y="600" width="160" height="44" rx="6" fill="#bdbdbd" stroke="#777"/>
+  <text x="1200" y="628" font-weight="bold">O'tkazish</text>
+  <text x="1010" y="666" font-size="11" fill="#777">O'tkazilgandan keyin kirim tahrirlanmaydi</text>
+
+  <text x="224" y="712" font-size="12" fill="#777">O'tkazilgan kirimlar: ro'yxatda holat belgisi (POSTED) bilan turadi · bekor qilish — menejer huquqi</text>
+</svg>
