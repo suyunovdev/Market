@@ -8,21 +8,21 @@
 | --- | --- |
 | **Loyiha** | Market — do'konlar uchun SaaS platforma (F-18) |
 | **Rolingiz** | Frontend-2 |
-| **Nima qilasiz** | Tovarlar va toifalar, ombor sahifalari (kirim, qoldiq, inventarizatsiya), onlayn vitrina (telefon va Telegram) |
-| **Sizning papkalaringiz** | `frontend/src/pages/products/`, `stock/`, `receipts/`, `inventories/`, `vitrina/` |
+| **Nima qilasiz** | Ombor sahifalari (hisobdan chiqarish, inventarizatsiya, ko'chirish), tovar rasmi va import, onlayn vitrina (telefon va Telegram) |
+| **Sizning papkalaringiz** | `frontend/src/pages/write-offs/`, `inventories/`, `transfers/`, `vitrina/` |
 | **GitHub** | **hali yo'q** — GitHub login'ingizni Ilyosga yozing, taklif yuboriladi |
 | **Review juftingiz** | Dalerjon — siz uning PR'larini, u sizning PR'laringizni ko'radi |
 | **Sizning TZ'ingiz** | [docs/tz/majidov-frontend-2.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/majidov-frontend-2.md) — har task bo'yicha qadamlar va qabul mezoni |
 | **AI uchun ko'rsatma** | [docs/ai/majidov.md](https://github.com/suyunovdev/Market/blob/main/docs/ai/majidov.md) — AI yordamchingizga shu faylni bering |
-| **Issue'laringiz** | [6 ta task](https://github.com/suyunovdev/Market/issues?q=is%3Aissue+label%3Aism%3Amajidov) |
+| **Issue'laringiz** | [4 ta task](https://github.com/suyunovdev/Market/issues?q=is%3Aissue+label%3Aism%3Amajidov) |
 | **Muddat** | 18.12.2026 – 03.02.2027, har chorshanba darsda demo |
+
+> **28.12 dagi taqsimot:** T-20 va T-29 Husanjonga o'tdi. Sizda 4 ta task qoldi. Har task tafsiloti — issue'ning o'zida.
 
 ## Vazifalaringiz
 
 | Task (issue) | Nima | Kontrakt | Muddat | Hafta |
 | --- | --- | --- | --- | --- |
-| [T-20](https://github.com/suyunovdev/Market/issues/20) | Toifalar va tovarlar sahifalari | — | **30.12** | Demo №1 · 30.12 |
-| [T-29](https://github.com/suyunovdev/Market/issues/29) | Kirim va qoldiq sahifalari | — | **06.01** | Yangi yil · 06.01 |
 | [T-50](https://github.com/suyunovdev/Market/issues/50) | Hisobdan chiqarish va inventarizatsiya sahifalari | — | **15.01** | H4 · 20.01 |
 | [T-51](https://github.com/suyunovdev/Market/issues/51) | Tovar rasmi, import va ko'chirish sahifalari | — | **20.01** | H4 · 20.01 |
 | [T-63](https://github.com/suyunovdev/Market/issues/63) | Onlayn vitrina (mobil, Telegram Mini App) | — | **26.01** | Demo №3 · 27.01 |
@@ -36,7 +36,6 @@ Siz kechiksangiz, bular ham kechikadi. Kechikish xavfi bo'lsa — **muddatdan ol
 
 | Sizning taskingiz | Kim kutadi |
 | --- | --- |
-| [T-20](https://github.com/suyunovdev/Market/issues/20) Toifalar va tovarlar sahifalari | Demo №1 |
 | [T-50](https://github.com/suyunovdev/Market/issues/50) Hisobdan chiqarish va inventarizatsiya sahifalari | Demo 20.01 |
 | [T-63](https://github.com/suyunovdev/Market/issues/63) Onlayn vitrina (mobil, Telegram Mini App) | Demo №3 |
 | [T-75](https://github.com/suyunovdev/Market/issues/75) Xatolarni tuzatish: tovar, ombor, vitrina | Pilot |
@@ -46,15 +45,10 @@ Siz kechiksangiz, bular ham kechikadi. Kechikish xavfi bo'lsa — **muddatdan ol
 | Task | Kim qiladi | Qachon tayyor | Sizning qaysi taskingiz uchun |
 | --- | --- | --- | --- |
 | [T-01](https://github.com/suyunovdev/Market/issues/1) Skelet, CI va staging | Ilyos | tayyor **20.12** | — |
-| [T-04](https://github.com/suyunovdev/Market/issues/4) Arxitekturani jamoaga tushuntirish | Behruzbek | tayyor **21.12** | — |
+| [T-04](https://github.com/suyunovdev/Market/issues/4) Arxitekturani jamoaga tushuntirish | Ilyos | tayyor **21.12** | — |
 | [T-07](https://github.com/suyunovdev/Market/issues/7) Frontend skeleti: tema, menyu, rol himoyasi | Dalerjon | tayyor **23.12** | — |
-| [T-08](https://github.com/suyunovdev/Market/issues/8) Wireframe'lar va asosiy oqimlar | Nurmuhammad | tayyor **23.12** | — |
-| [T-09](https://github.com/suyunovdev/Market/issues/9) Dizayn tokenlari va UI kit | Nurmuhammad | kontrakt qoralama 23.12, tayyor **26.12** | T-20 |
-| [T-14](https://github.com/suyunovdev/Market/issues/14) Toifalar va tovarlar API | Husanjon | kontrakt 24.12, tayyor **29.12** | T-20 |
-| [T-22](https://github.com/suyunovdev/Market/issues/22) Umumiy komponentlar | Umidjon | tayyor **28.12** | — |
-| [T-24](https://github.com/suyunovdev/Market/issues/24) Ombor, kirim va mijozlar ekranlari dizayni | Nurmuhammad | tayyor **30.12** | T-29 |
-| [T-27](https://github.com/suyunovdev/Market/issues/27) Qoldiq, harakatlar va kirim API | Husanjon | kontrakt 31.12, tayyor **05.01** | T-29 |
-| [T-28](https://github.com/suyunovdev/Market/issues/28) Mijozlar va yetkazib beruvchilar API | Jahongir | kontrakt 31.12, tayyor **06.01** | T-29 |
+| [T-08](https://github.com/suyunovdev/Market/issues/8) Wireframe'lar va asosiy oqimlar | Muhammad Tovboyev | tayyor **04.01** | — |
+| [T-22](https://github.com/suyunovdev/Market/issues/22) Umumiy komponentlar | Niginaxon | tayyor **02.01** | — |
 | [T-32](https://github.com/suyunovdev/Market/issues/32) Hisobdan chiqarish va inventarizatsiya API | Husanjon | kontrakt 08.01, tayyor **13.01** | T-50 |
 | [T-44](https://github.com/suyunovdev/Market/issues/44) Tovar rasmi va Excel import API | Husanjon | kontrakt 14.01, tayyor **17.01** | T-51, T-63 |
 | [T-45](https://github.com/suyunovdev/Market/issues/45) Filiallararo ko'chirish API (past ustuvorlik) | Husanjon | kontrakt 15.01, tayyor **19.01** | T-51 |
@@ -72,8 +66,8 @@ Kutayotgan narsangiz hali tayyor bo'lmasa — kutib o'tirmang: `docs/api.md` dag
 - [ ] GitHub'da 2FA (ikki bosqichli kirish) ni yoqish
 - [ ] Node.js 24, Git, Docker Desktop, VS Code o'rnatish
 - [ ] [arxitektura.md](https://github.com/suyunovdev/Market/blob/main/docs/arxitektura.md), [api.md](https://github.com/suyunovdev/Market/blob/main/docs/api.md), [tz/README.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/README.md) va [o'z TZ'ingizni](https://github.com/suyunovdev/Market/blob/main/docs/tz/majidov-frontend-2.md) o'qish; tushunmaganlarni yozib qo'yish
-- [ ] 21.12 dagi darsda (T-04, Behruzbek arxitekturani tushuntiradi) savollarni berish
-- [ ] Birinchi taskingiz: **T-20 — Toifalar va tovarlar sahifalari** (muddat 30.12). Issue'ni ([T-20](https://github.com/suyunovdev/Market/issues/20)) o'zingizga assign qiling
+- [ ] Darsda (T-04, arxitekturani Ilyos tushuntiradi) savollarni berish
+- [ ] Birinchi taskingiz: **T-50 — Hisobdan chiqarish va inventarizatsiya sahifalari** (muddat 15.01). Issue'ni ([T-50](https://github.com/suyunovdev/Market/issues/50)) o'zingizga assign qiling
 - [ ] AI yordamchingizga: "`docs/ai/majidov.md` faylini to'liq o'qi va undagi ko'rsatma bo'yicha ishni boshla"
 
 ## Haftalik demo (chorshanba, darsda)
