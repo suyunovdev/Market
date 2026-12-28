@@ -1,6 +1,6 @@
 /**
  * SKELET seed'i (T-01): har rolda bitta soxta xodim — login'ni sinash uchun.
- * T-05 da Behruzbek uni to'liq seed bilan almashtiradi (ikki do'kon, tovarlar, sotuvlar).
+ * T-05 da Husanjon uni to'liq seed bilan almashtiradi (ikki do'kon, tovarlar, sotuvlar).
  *
  * Parol `SEED_PASSWORD` env'dan olinadi, repoda yozilmaydi.
  * `NODE_ENV=production` bo'lsa seed o'zi to'xtaydi.

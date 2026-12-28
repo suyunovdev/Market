@@ -1,6 +1,6 @@
 # Market arxitekturasi
 
-> **Holat:** v1.0, qoralama (16.12.2026). T-04 da Behruzbek jamoaga tushuntiradi. T-02 (do'kon egalari bilan suhbat) va T-03 (MVP, rollar, tariflar) natijasiga qarab yangilanadi.
+> **Holat:** v1.0, qoralama (16.12.2026). T-04 da Ilyos jamoaga tushuntiradi. T-02 (do'kon egalari bilan suhbat) va T-03 (MVP, rollar, tariflar) natijasiga qarab yangilanadi.
 > Bu hujjat faqat PR orqali o'zgartiriladi. PR'ni Behruzbek va Ilyos ko'rib chiqadi.
 
 **Kim o'qiydi:** hamma. Keyin o'z TZ'ingizni o'qing: [tz/README.md](tz/README.md). Endpoint'lar ro'yxati va javob shakllari: [api.md](api.md).
@@ -94,8 +94,8 @@ Nginx'da: `/` — landing (statik, `landing/`), `/api` — backend, qolgan hamma
 | --- | --- | --- | --- | --- |
 | `config/`, `prisma/`, `health/` | Skelet, env tekshiruvi | — | Ilyos | T-01 |
 | `common/` | Xato formati, pul va miqdor utilitlari, raqamlash, idempotentlik | StoreCounter | Muhammadali | T-06 |
-| `auth/` | Login, ro'yxatdan o'tish, sessiyalar, guard'lar, tenant konteksti, filial ruxsati | RefreshToken, Store (yaratish), User (OWNER) | Behruzbek | T-11, T-12, T-13 |
-| `audit/` | `AuditService.log()` | AuditLog | Behruzbek | T-13 |
+| `auth/` | Login, ro'yxatdan o'tish, sessiyalar, guard'lar, tenant konteksti, filial ruxsati | RefreshToken, Store (yaratish), User (OWNER) | Jahongir (T-11), Muhammadali (T-12, T-13) | T-11, T-12, T-13 |
+| `audit/` | `AuditService.log()` | AuditLog | Muhammadali | T-13 |
 | `plans/` | Tariflar, limitlar | — (Store.plan ni o'qiydi) | Behruzbek | T-26 |
 | `admin/` | Super-admin: do'konlar, tarif berish, bloklash | SubscriptionPayment, Store (plan, status) | Behruzbek | T-43 |
 | `telegram/` | Bot, xodimni ulash, xabarlar, kunlik hisobot, Mini App tekshiruvi | TelegramLinkCode, User.telegramChatId | Behruzbek | T-57 |
@@ -123,8 +123,8 @@ Nginx'da: `/` — landing (statik, `landing/`), `/api` — backend, qolgan hamma
 | Metod | Kim yozadi | Kim ishlatadi | Stub muddati |
 | --- | --- | --- | --- |
 | `common/money.ts`: `lineAmount(price, qty)`, `percentOf(amount, percent)`; `common/quantity.ts`: `assertQuantity(unit, qty)`, `toNumber(decimal)`; `common/counters.ts`: `nextNumber(tx, storeId, key)`; `@IdempotencyKey()` | Muhammadali (T-06) | hamma | 23.12 |
-| `TenantPrismaService` (`this.db`), `@CurrentUser()`, `@Roles()`, `BranchAccessService.assertBranch(user, branchId)` | Behruzbek (T-13) | hamma modullar | 24.12 (stub: oddiy Prisma, `storeId` qo'lda) |
-| `AuditService.log(entry, tx?)` | skelet, Behruzbek (T-13) | hamma modullar | 20.12 |
+| `TenantPrismaService` (`this.db`), `@CurrentUser()`, `@Roles()`, `BranchAccessService.assertBranch(user, branchId)` | Muhammadali (T-13) | hamma modullar | 30.12 (stub: oddiy Prisma, `storeId` qo'lda) |
+| `AuditService.log(entry, tx?)` | skelet, Muhammadali (T-13) | hamma modullar | 20.12 |
 | `CatalogService.getForSale(productIds)` → `{ id, name, unit, salePrice, costPrice, isActive, showOnline }[]` | Husanjon (T-14) | sales, orders | 26.12 |
 | `ShiftService.getOpenShift(userId, branchId)`, `requireOpenShift(user, branchId)` → `Shift` yoki `422 SHIFT_REQUIRED` | Muhammadali (T-15) | sales, customers, suppliers, expenses, orders | 26.12 |
 | `StockService.apply(tx, movement)` → yangi qoldiq; `getAvailable(branchId, productIds)` | Husanjon (T-27) | sales, orders | 31.12 |
@@ -183,7 +183,7 @@ frontend/src/
 │   ├── router.tsx         # barcha yo'llar, lazy sahifalar, rol himoyasi
 │   ├── providers.tsx      # QueryClient, AntD ConfigProvider (tema, uz_UZ), AuthProvider, BranchProvider
 │   ├── menu.ts            # menyu va ruxsatlar uchun yagona ro'yxat
-│   └── theme.ts           # Nurmuhammadning UI kit tokenlari
+│   └── theme.ts           # UI kit tokenlari (T-09)
 ├── api/
 │   ├── client.ts          # axios: baseURL "/api", token qo'shadi, 401 → refresh → qayta urinadi
 │   ├── schema.d.ts        # openapi-typescript generatsiya qiladi (qo'lda tahrirlanmaydi)
@@ -222,17 +222,17 @@ frontend/src/
 | `/pos` | Kassa (to'liq ekran) | OWNER, MANAGER, CASHIER | Niginaxon | T-21, T-37, T-38, T-64 |
 | `/pos/shift` | Smenani ochish va yopish | OWNER, MANAGER, CASHIER | Niginaxon | T-30 |
 | `/sales`, `/sales/:id` | Sotuvlar tarixi, chek, qaytarish | OWNER, MANAGER; CASHIER — o'z smenalari | Niginaxon | T-38, T-52 |
-| `/products` | Tovarlar (qo'shish va tahrir — drawer) | hamma (tahrir: OWNER, MANAGER, STOREKEEPER) | Muhammad Majidov | T-20 |
-| `/categories` | Toifalar | OWNER, MANAGER, STOREKEEPER | Muhammad Majidov | T-20 |
+| `/products` | Tovarlar (qo'shish va tahrir — drawer) | hamma (tahrir: OWNER, MANAGER, STOREKEEPER) | Husanjon | T-20 |
+| `/categories` | Toifalar | OWNER, MANAGER, STOREKEEPER | Husanjon | T-20 |
 | `/products/import` | Excel'dan import | OWNER, MANAGER | Muhammad Majidov | T-51 |
-| `/stock` | Qoldiq | hamma | Muhammad Majidov | T-29 |
-| `/stock/movements` | Harakatlar tarixi | OWNER, MANAGER, STOREKEEPER | Muhammad Majidov | T-29 |
-| `/receipts`, `/receipts/:id` | Kirim (prixod) | OWNER, MANAGER, STOREKEEPER | Muhammad Majidov | T-29 |
+| `/stock` | Qoldiq | hamma | Husanjon | T-29 |
+| `/stock/movements` | Harakatlar tarixi | OWNER, MANAGER, STOREKEEPER | Husanjon | T-29 |
+| `/receipts`, `/receipts/:id` | Kirim (prixod) | OWNER, MANAGER, STOREKEEPER | Husanjon | T-29 |
 | `/write-offs` | Hisobdan chiqarish | OWNER, MANAGER, STOREKEEPER | Muhammad Majidov | T-50 |
 | `/inventories`, `/inventories/:id` | Inventarizatsiya | OWNER, MANAGER, STOREKEEPER | Muhammad Majidov | T-50 |
 | `/transfers` | Filiallararo ko'chirish | OWNER, MANAGER, STOREKEEPER | Muhammad Majidov | T-51 |
-| `/customers`, `/customers/:id` | Mijozlar, qarz daftar | OWNER, MANAGER, CASHIER | Umidjon | T-39, T-53 |
-| `/suppliers`, `/suppliers/:id` | Yetkazib beruvchilar | OWNER, MANAGER, STOREKEEPER | Umidjon | T-39, T-53 |
+| `/customers`, `/customers/:id` | Mijozlar, qarz daftar | OWNER, MANAGER, CASHIER | Jahongir | T-39, T-53 |
+| `/suppliers`, `/suppliers/:id` | Yetkazib beruvchilar | OWNER, MANAGER, STOREKEEPER | Jahongir | T-39, T-53 |
 | `/expenses` | Xarajatlar | OWNER, MANAGER; CASHIER — smenasidan | Umidjon | T-54 |
 | `/reports` | Hisobotlar (foyda — faqat OWNER) | OWNER, MANAGER | Umidjon | T-65 |
 | `/orders` | Onlayn buyurtmalar | OWNER, MANAGER, CASHIER | Dalerjon | T-62 |
@@ -243,14 +243,14 @@ frontend/src/
 | `/s/:slug` | Onlayn vitrina (mobil, Telegram Mini App) | Public | Muhammad Majidov | T-63 |
 | `/s/:slug/orders/:token` | Buyurtma holati | Public | Muhammad Majidov | T-63 |
 | `/` (domen ildizi) | Landing (statik, `landing/` papkasi) | Public | Muhammad Tovboyev | T-68 |
-| `/dev/components` | Komponentlar vitrini (faqat lokal) | — | Umidjon | T-22 |
+| `/dev/components` | Komponentlar vitrini (faqat lokal) | — | Niginaxon | T-22 |
 | `*` | 404 va 403 sahifalari | — | Dalerjon | T-07 |
 
 Kirgandan keyin yo'naltirish: OWNER, MANAGER → `/dashboard`; CASHIER → `/pos`; STOREKEEPER → `/stock`; SUPER_ADMIN → `/admin`.
 
 ## 6. Ma'lumotlar modeli
 
-31 ta jadval. To'liq Prisma sxemasini Behruzbek T-05 da shu bo'lim asosida yozadi.
+31 ta jadval. To'liq Prisma sxemasini Husanjon T-05 da shu bo'lim asosida yozadi.
 
 ```mermaid
 erDiagram
@@ -927,7 +927,7 @@ Node.js 24 LTS · NestJS 12 · Prisma 7 (`prisma@7`, `@prisma/client@7`, `@prism
 2. Bitta PR — eng ko'pi bilan bitta migratsiya: `npx prisma migrate dev --name <nima-o'zgardi>`.
 3. `main`ga tushgan migratsiya hech qachon tahrirlanmaydi — yangi migratsiya qo'shiladi.
 4. Ikki PR'da migratsiya to'qnashsa: keyingi PR o'z migratsiya papkasini o'chiradi, `main`dan yangilanadi va `migrate dev`ni qaytadan ishlatadi.
-5. `backend/prisma/` dagi har o'zgarishni Behruzbek ko'rib chiqadi.
+5. `backend/prisma/` dagi har o'zgarishni Husanjon (T-05 egasi) ko'rib chiqadi; uning o'z PR'ini — Ilyos.
 6. Yangi jadval qo'shilsa — `storeId` bilan va `TENANT_MODELS` ro'yxatiga qo'shiladi.
 7. Staging va production'da faqat `prisma migrate deploy`.
 

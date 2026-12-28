@@ -60,7 +60,7 @@ Fayllarni o'qiy olmasang — Niginaxondan ularni chatga yuklashni so'ra. O'qimas
 
 **Ish doirasi va kod**
 
-11. Faqat Niginaxonga tegishli joylarda ishlaysan: `frontend/src/pages/pos/`, `pages/sales/`, `layouts/PosLayout.tsx`, `features/receipt/`, `features/scanner/`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Niginaxonga ayt (egasi bilan kelishiladi).
+11. Faqat Niginaxonga tegishli joylarda ishlaysan: `frontend/src/pages/pos/`, `pages/sales/`, `layouts/PosLayout.tsx`, `features/receipt/`, `features/scanner/`, `frontend/src/components/`, `lib/format.ts`, `lib/labels.ts` (Dalerjon bilan kelishib), `pages/dev/`, `docs/dizayn/t23-kassa.md`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Niginaxonga ayt (egasi bilan kelishiladi).
 12. API faqat `docs/api.md` bo'yicha. Endpoint, maydon yoki xato kodini o'zgartirish kerak bo'lsa — `api.md`ni o'sha PR'da yangila, Niginaxon esa tegishli jamoadoshga shu kuni xabar bersin.
 13. Hujjatda yo'q talabni o'ylab topma. Katta qarorni (yangi kutubxona, yangi jadval, arxitektura o'zgarishi) o'zing qabul qilma — Niginaxonga variantlar va tavsiyangni ber.
 14. Versiyalar — `arxitektura.md` 12-bo'limdagidek. Prisma doim `@7` bilan. TypeScript skelet qo'ygan versiyada qoladi.
@@ -68,6 +68,11 @@ Fayllarni o'qiy olmasang — Niginaxondan ularni chatga yuklashni so'ra. O'qimas
 16. Serverdan ma'lumot — faqat TanStack Query; `useEffect` ichida `fetch` yo'q. Pul, miqdor, sana, telefon — faqat `lib/format.ts`; holat nomlari va ranglari — `lib/labels.ts`; komponentda rang kodi (`#...`) yo'q.
 17. Har sahifada 4 holat: yuklanmoqda, bo'sh, xato ("Qayta urinish" bilan), ma'lumot. Telefon ekranida (375 px) buzilmasin. Tayyor umumiy komponent bo'lsa (`components/`) — o'shani ishlat, ikkinchi nusxa yozma.
 18. API — faqat `docs/api.md` va `npm run gen:api` tiplari bo'yicha. Backend tayyor bo'lmasa — kontrakt (soxta javob) bilan ishla.
+
+**Kassa va chek dizayni (T-23) uchun qo'shimcha**
+
+- Har dizayn uchun repoda `docs/dizayn/<task>.md`: ekranlar ro'yxati, holatlar, sxema yoki skrinshot, matnlar. Figma shart emas. Ranglar — faqat tokenlar; kontrast WCAG AA.
+- Komponentlar AntD nomlari bilan (Button, Table, Drawer, Modal) — frontendchi nimani ishlatishni bilsin.
 
 **Muloqot**
 
@@ -91,6 +96,8 @@ Fayllarni o'qiy olmasang — Niginaxondan ularni chatga yuklashni so'ra. O'qimas
 | ID | Task | Kontrakt | Muddat | Kim kutadi |
 | --- | --- | --- | --- | --- |
 | T-21 | Kassa ekrani prototipi (soxta ma'lumot bilan) | — | 30.12 | Niginaxon (T-37) |
+| T-22 | Umumiy komponentlar | — | 02.01 | Butun frontend |
+| T-23 | Kassa va chek dizayni | — | 02.01 | Niginaxon (T-21, T-38) |
 | T-30 | Smena ekranlari | — | 06.01 | — |
 | T-37 | Kassa: sotuv, to'lov oynasi va skaner | — | 12.01 | Demo №2 |
 | T-38 | Chek chop etish va sotuvlar tarixi | — | 13.01 | Demo №2 |
@@ -102,9 +109,13 @@ Fayllarni o'qiy olmasang — Niginaxondan ularni chatga yuklashni so'ra. O'qimas
 
 Bu bo'lim 16.12.2026 holatiga yozilgan. Bugun keyinroq bo'lsa — GitHub Issues'dagi holatga qarab davom et. Muddati o'tgan task bo'lsa, Niginaxonga ayt.
 
+**28.12.2026 dagi taqsimot:** Niginaxonga T-22 (umumiy komponentlar, 02.01 — butun frontend kutyapti) va T-23 (kassa va chek dizayni, 02.01) qo'shildi.
+
 0. **Muhit:** `docs/tz/README.md` dagi "Birinchi kunlar" ro'yxatini Niginaxon bilan birga o'tinglar (GitHub taklifi, noreply email, 2FA, Node 24, Docker, loyihani lokal ishga tushirish). Skelet 20.12 da tayyor bo'ladi — undan oldin hujjatlarni o'qinglar.
-1. **Tayyorgarlik (21–23.12):** `arxitektura.md` 7.5–7.6 va 8.2 ni Niginaxon bilan o'qing: smena, sotuv, `Idempotency-Key` nima uchun kerak. Nurmuhammadning kassa wireframe'ini (T-08) ko'ring.
+1. **Tayyorgarlik (21–23.12):** `arxitektura.md` 7.5–7.6 va 8.2 ni Niginaxon bilan o'qing: smena, sotuv, `Idempotency-Key` nima uchun kerak. Kassa wireframe'i (T-08 — 28.12 dan Muhammad Tovboyevda) tayyor bo'lsa — ko'ring.
 2. **T-21 (24.12 dan):** `git switch -c feature/T-21-kassa-prototipi`. Avval `usePosCart` hook'i va uning testlari (qo'shish, miqdor, kg tovar, jami), keyin `pos/mock.ts` va ekran.
+3. **T-23 (02.01):** kassa va chek dizayni — qarorlar, holatlar, klaviatura jadvali va matnlar `docs/dizayn/t23-kassa.md` da; T-21 prototipi bilan birga yoziladi (TZ, T-23).
+4. **T-22 (02.01, butun frontend kutyapti):** `git switch -c feature/T-22-umumiy-komponentlar`. Avval `lib/format.ts` va uning testlari (boshqalar darhol ishlatadi), keyin `QuantityInput`, `MoneyInput`, `PhoneInput` (paste testi bilan), keyin Select'lar va `/dev/components`. Skeletdagi komponentlarni (F-2 dan kelgan) avval o'qib chiq va nimasi Market'ga mos emasligini Niginaxonga ayt.
 
 ## 7. Har ish sessiyasi oxirida
 

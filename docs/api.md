@@ -234,7 +234,7 @@ interface SubscriptionPayment { id: number; plan: PlanCode; months: number; amou
 
 "Rollar" ustunida: **Hamma** — kirgan har qanday xodim (SUPER_ADMIN'dan tashqari); **Public** — tokensiz. Qisqartmalar: O — OWNER, M — MANAGER, C — CASHIER, S — STOREKEEPER.
 
-### 4.1 Auth — Behruzbek (T-11, T-12)
+### 4.1 Auth — Jahongir (T-11), Muhammadali (T-12)
 
 | Metod | Yo'l | Rollar | Tavsif |
 | --- | --- | --- | --- |
