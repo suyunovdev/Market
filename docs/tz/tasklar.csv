@@ -3,26 +3,26 @@ T-01,H1,Ilyos,Mentor,"Skelet, CI va staging",,20.12,Hamma,README.md
 T-02,H1,Ilyos,Mentor,Do'kon egalari bilan suhbat,,22.12,Hamma (arxitektura.md 13.1),README.md
 T-03,H1,Ilyos,Mentor,"MVP doirasi, rollar va tariflarni tasdiqlash",,23.12,Behruzbek (T-26),README.md
 T-04,H1,Ilyos,Mentor,Arxitekturani jamoaga tushuntirish,,21.12,Hamma,README.md
-T-05,H1,Husanjon,BE-2,"Baza sxemasi, migratsiya va seed",,30.12,Butun backend,husanjon-backend-2.md
+T-05,H2,Husanjon,BE-2,"Baza sxemasi, migratsiya va seed",,30.12,Butun backend,husanjon-backend-2.md
 T-06,H1,Muhammadali,BE-3,"Pul, miqdor va raqamlash utilitlari",,23.12,Butun backend,muhammadali-backend-3.md
 T-07,H1,Dalerjon,FE-1,"Frontend skeleti: tema, menyu, rol himoyasi",,23.12,Butun frontend,dalerjon-frontend-1.md
-T-08,H1,Muhammad Tovboyev,QA,Wireframe'lar va asosiy oqimlar,,04.01,Butun frontend,tovboyev-qa-landing.md
-T-09,H1,Dalerjon,FE-1,Dizayn tokenlari va UI kit,qoralama 30.12,02.01,"Dalerjon (T-07), Niginaxon (T-22), Husanjon (T-20)",dalerjon-frontend-1.md
+T-08,YY,Muhammad Tovboyev,QA,Wireframe'lar va asosiy oqimlar,,04.01,Butun frontend,tovboyev-qa-landing.md
+T-09,YY,Dalerjon,FE-1,Dizayn tokenlari va UI kit,qoralama 30.12,02.01,"Dalerjon (T-07), Niginaxon (T-22), Husanjon (T-20)",dalerjon-frontend-1.md
 T-10,H1,Muhammad Tovboyev,QA,Test reja va QA tartibi,,23.12,—,tovboyev-qa-landing.md
-T-11,H2,Jahongir,BE-4,Kirish va sessiyalar (telefon bilan),30.12,02.01,Dalerjon (T-18),jahongir-backend-4.md
-T-12,H2,Muhammadali,BE-3,Ro'yxatdan o'tish: yangi do'kon,30.12,02.01,Dalerjon (T-18),muhammadali-backend-3.md
-T-13,H2,Muhammadali,BE-3,"Do'konlarni ajratish, rollar va filial ruxsati",30.12,04.01,Butun backend,muhammadali-backend-3.md
+T-11,YY,Jahongir,BE-4,Kirish va sessiyalar (telefon bilan),30.12,02.01,Dalerjon (T-18),jahongir-backend-4.md
+T-12,YY,Muhammadali,BE-3,Ro'yxatdan o'tish: yangi do'kon,30.12,02.01,Dalerjon (T-18),muhammadali-backend-3.md
+T-13,YY,Muhammadali,BE-3,"Do'konlarni ajratish, rollar va filial ruxsati",30.12,04.01,Butun backend,muhammadali-backend-3.md
 T-14,H2,Husanjon,BE-2,Toifalar va tovarlar API,24.12,29.12,"Husanjon (T-20), Muhammadali (T-33)",husanjon-backend-2.md
 T-15,H2,Muhammadali,BE-3,Smena API,26.12,30.12,"Niginaxon (T-30), Jahongir (T-35, T-47), Husanjon (T-59)",muhammadali-backend-3.md
 T-16,H2,Jahongir,BE-4,Xodimlar API,24.12,28.12,Dalerjon (T-19),jahongir-backend-4.md
 T-17,H2,Jahongir,BE-4,Filiallar va do'kon sozlamalari API,25.12,29.12,Dalerjon (T-19),jahongir-backend-4.md
 T-18,H2,Dalerjon,FE-1,"Kirish, ro'yxatdan o'tish va parol sahifalari",,29.12,Demo №1,dalerjon-frontend-1.md
 T-19,H2,Dalerjon,FE-1,"Xodimlar, filiallar va sozlamalar sahifalari",,30.12,Demo №1,dalerjon-frontend-1.md
-T-20,H2,Husanjon,BE-2,Toifalar va tovarlar sahifalari,,04.01,Demo 06.01,husanjon-backend-2.md
+T-20,YY,Husanjon,BE-2,Toifalar va tovarlar sahifalari,,04.01,Demo 06.01,husanjon-backend-2.md
 T-21,H2,Niginaxon,FE-3,Kassa ekrani prototipi (soxta ma'lumot bilan),,30.12,Niginaxon (T-37),niginaxon-frontend-3.md
-T-22,H2,Niginaxon,FE-3,Umumiy komponentlar,,02.01,Butun frontend,niginaxon-frontend-3.md
-T-23,H2,Niginaxon,FE-3,Kassa va chek dizayni,,02.01,"Niginaxon (T-21, T-38)",niginaxon-frontend-3.md
-T-24,H2,Muhammad Tovboyev,QA,"Ombor, kirim va mijozlar ekranlari dizayni",,05.01,"Husanjon (T-29), Jahongir (T-39)",tovboyev-qa-landing.md
+T-22,YY,Niginaxon,FE-3,Umumiy komponentlar,,02.01,Butun frontend,niginaxon-frontend-3.md
+T-23,YY,Niginaxon,FE-3,Kassa va chek dizayni,,02.01,"Niginaxon (T-21, T-38)",niginaxon-frontend-3.md
+T-24,YY,Muhammad Tovboyev,QA,"Ombor, kirim va mijozlar ekranlari dizayni",,05.01,"Husanjon (T-29), Jahongir (T-39)",tovboyev-qa-landing.md
 T-25,H2,Muhammad Tovboyev,QA,Demo №1 keyslari va regress,,29.12,Demo №1,tovboyev-qa-landing.md
 T-26,YY,Behruzbek,BE-1,Tariflar va limitlar,04.01,08.01,"Dalerjon (T-36), Behruzbek (T-43)",behruzbek-backend-1.md
 T-27,YY,Husanjon,BE-2,"Qoldiq, harakatlar va kirim API",31.12,05.01,"Husanjon (T-29), Muhammadali (T-33)",husanjon-backend-2.md
