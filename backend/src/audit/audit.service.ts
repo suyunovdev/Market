@@ -34,7 +34,7 @@ export function redactSensitive(obj?: Record<string, unknown>): Record<string, u
  * Audit jurnali. Imzo — arxitektura.md 4.1: `AuditService.log(entry, tx?)`.
  *
  * SKELET: hozircha server logiga yozadi, chunki `AuditLog` jadvali hali yo'q.
- * T-05 (jadval) va T-13 (`storeId` kontekstdan) da Behruzbek uni bazaga yozadigan qiladi.
+ * T-05 (jadval) va T-13 (`storeId` kontekstdan) da Muhammadali uni bazaga yozadigan qiladi.
  * Boshqa modullar hozirdan shu metodni chaqiraveradi — keyin hech narsa o'zgarmaydi.
  */
 @Injectable()

@@ -60,7 +60,7 @@ Fayllarni o'qiy olmasang — Muhammaddan ularni chatga yuklashni so'ra. O'qimasd
 
 **Ish doirasi va kod**
 
-11. Faqat Muhammadga tegishli joylarda ishlaysan: `frontend/src/pages/products/`, `categories/`, `stock/`, `receipts/`, `write-offs/`, `inventories/`, `transfers/`, `vitrina/`, `layouts/PublicLayout.tsx`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Muhammadga ayt (egasi bilan kelishiladi).
+11. Faqat Muhammadga tegishli joylarda ishlaysan: `frontend/src/pages/write-offs/`, `inventories/`, `transfers/`, `vitrina/`, `layouts/PublicLayout.tsx`; `pages/products/` ichida faqat rasm va import (T-51) — qolgani Husanjonda. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Muhammadga ayt (egasi bilan kelishiladi).
 12. API faqat `docs/api.md` bo'yicha. Endpoint, maydon yoki xato kodini o'zgartirish kerak bo'lsa — `api.md`ni o'sha PR'da yangila, Muhammad esa tegishli jamoadoshga shu kuni xabar bersin.
 13. Hujjatda yo'q talabni o'ylab topma. Katta qarorni (yangi kutubxona, yangi jadval, arxitektura o'zgarishi) o'zing qabul qilma — Muhammadga variantlar va tavsiyangni ber.
 14. Versiyalar — `arxitektura.md` 12-bo'limdagidek. Prisma doim `@7` bilan. TypeScript skelet qo'ygan versiyada qoladi.
@@ -90,8 +90,6 @@ Fayllarni o'qiy olmasang — Muhammaddan ularni chatga yuklashni so'ra. O'qimasd
 
 | ID | Task | Kontrakt | Muddat | Kim kutadi |
 | --- | --- | --- | --- | --- |
-| T-20 | Toifalar va tovarlar sahifalari | — | 30.12 | Demo №1 |
-| T-29 | Kirim va qoldiq sahifalari | — | 06.01 | — |
 | T-50 | Hisobdan chiqarish va inventarizatsiya sahifalari | — | 15.01 | Demo 20.01 |
 | T-51 | Tovar rasmi, import va ko'chirish sahifalari | — | 20.01 | — |
 | T-63 | Onlayn vitrina (mobil, Telegram Mini App) | — | 26.01 | Demo №3 |
@@ -101,9 +99,11 @@ Fayllarni o'qiy olmasang — Muhammaddan ularni chatga yuklashni so'ra. O'qimasd
 
 Bu bo'lim 16.12.2026 holatiga yozilgan. Bugun keyinroq bo'lsa — GitHub Issues'dagi holatga qarab davom et. Muddati o'tgan task bo'lsa, Muhammadga ayt.
 
+**28.12.2026 dagi taqsimot:** T-20 va T-29 Husanjonga o'tdi. Muhammadda T-50, T-51, T-63 va T-75 qoldi.
+
 0. **Muhit:** `docs/tz/README.md` dagi "Birinchi kunlar" ro'yxatini Muhammad bilan birga o'tinglar (GitHub taklifi, noreply email, 2FA, Node 24, Docker, loyihani lokal ishga tushirish). Skelet 20.12 da tayyor bo'ladi — undan oldin hujjatlarni o'qinglar.
-1. **Tayyorgarlik (21–23.12):** skeletdagi `frontend/src/` tuzilmasini Muhammadga tushuntir (sahifa → `api/<modul>.ts` hook → TanStack Query). Nurmuhammadning wireframe'larini (T-08, 23.12) birga ko'ring.
-2. **T-20 (24.12 dan):** `git switch -c feature/T-20-tovarlar-sahifasi`. Husanjonning kontrakti (24.12) bo'yicha `api/products.ts` hook'lari, keyin toifalar sahifasi (oddiy), keyin tovarlar jadvali va drawer.
+1. **Tayyorgarlik (21–23.12):** skeletdagi `frontend/src/` tuzilmasini Muhammadga tushuntir (sahifa → `api/<modul>.ts` hook → TanStack Query). Wireframe'lar (T-08 — 28.12 dan Muhammad Tovboyevda, 04.01) tayyor bo'lsa — birga ko'ring.
+2. **T-50 (15.01):** hisobdan chiqarish va inventarizatsiya sahifalari — Husanjonning kontrakti (T-32, 08.01) bo'yicha (TZ, T-50). Ungacha Husanjonning tovarlar va kirim sahifalari kodini (T-20, T-29) Muhammad bilan o'qib chiqinglar: T-50 va T-51 shular ustiga quriladi.
 
 ## 7. Har ish sessiyasi oxirida
 
