@@ -8,23 +8,21 @@
 | --- | --- |
 | **Loyiha** | Market — do'konlar uchun SaaS platforma (F-18) |
 | **Rolingiz** | Dizayner |
-| **Nima qilasiz** | Wireframe va oqimlar, dizayn tokenlari va UI kit, kassa, ombor, hisobot, vitrina va landing dizayni |
+| **Nima qilasiz** | Hisobotlar, dashboard va super-admin dizayni, vitrina va landing dizayni, UI tekshiruvi |
 | **Sizning papkalaringiz** | Figma ("Market — UI kit"), `docs/dizayn/` |
 | **GitHub** | **hali yo'q** — GitHub login'ingizni Ilyosga yozing, taklif yuboriladi |
 | **Review juftingiz** | Ilyos — siz uning PR'larini, u sizning PR'laringizni ko'radi |
 | **Sizning TZ'ingiz** | [docs/tz/nurmuhammad-dizayner.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/nurmuhammad-dizayner.md) — har task bo'yicha qadamlar va qabul mezoni |
 | **AI uchun ko'rsatma** | [docs/ai/nurmuhammad.md](https://github.com/suyunovdev/Market/blob/main/docs/ai/nurmuhammad.md) — AI yordamchingizga shu faylni bering |
-| **Issue'laringiz** | [7 ta task](https://github.com/suyunovdev/Market/issues?q=is%3Aissue+label%3Aism%3Anurmuhammad) |
+| **Issue'laringiz** | [3 ta task](https://github.com/suyunovdev/Market/issues?q=is%3Aissue+label%3Aism%3Anurmuhammad) |
 | **Muddat** | 18.12.2026 – 03.02.2027, har chorshanba darsda demo |
+
+> **28.12 dagi taqsimot:** T-08 va T-24 Muhammad Tovboyevga, T-09 Dalerjonga, T-23 Niginaxonga o'tdi. Sizda 3 ta task qoldi. Har task tafsiloti — issue'ning o'zida.
 
 ## Vazifalaringiz
 
 | Task (issue) | Nima | Kontrakt | Muddat | Hafta |
 | --- | --- | --- | --- | --- |
-| [T-08](https://github.com/suyunovdev/Market/issues/8) | Wireframe'lar va asosiy oqimlar | — | **23.12** | H1 · 23.12 |
-| [T-09](https://github.com/suyunovdev/Market/issues/9) | Dizayn tokenlari va UI kit | qoralama 23.12 | **26.12** | H1 · 23.12 |
-| [T-23](https://github.com/suyunovdev/Market/issues/23) | Kassa va chek dizayni | — | **28.12** | Demo №1 · 30.12 |
-| [T-24](https://github.com/suyunovdev/Market/issues/24) | Ombor, kirim va mijozlar ekranlari dizayni | — | **30.12** | Demo №1 · 30.12 |
 | [T-40](https://github.com/suyunovdev/Market/issues/40) | Hisobotlar, dashboard va super-admin dizayni | — | **09.01** | Demo №2 · 13.01 |
 | [T-55](https://github.com/suyunovdev/Market/issues/55) | Vitrina, Mini App va landing dizayni | — | **16.01** | H4 · 20.01 |
 | [T-67](https://github.com/suyunovdev/Market/issues/67) | UI tekshiruvi va matnlar | — | **27.01** | Demo №3 · 27.01 |
@@ -37,10 +35,6 @@ Siz kechiksangiz, bular ham kechikadi. Kechikish xavfi bo'lsa — **muddatdan ol
 
 | Sizning taskingiz | Kim kutadi |
 | --- | --- |
-| [T-08](https://github.com/suyunovdev/Market/issues/8) Wireframe'lar va asosiy oqimlar | Butun frontend |
-| [T-09](https://github.com/suyunovdev/Market/issues/9) Dizayn tokenlari va UI kit | Dalerjon (T-07), Umidjon (T-22), Muhammad Majidov (T-20) |
-| [T-23](https://github.com/suyunovdev/Market/issues/23) Kassa va chek dizayni | Niginaxon (T-21, T-38) |
-| [T-24](https://github.com/suyunovdev/Market/issues/24) Ombor, kirim va mijozlar ekranlari dizayni | Muhammad Majidov (T-29), Umidjon (T-39) |
 | [T-40](https://github.com/suyunovdev/Market/issues/40) Hisobotlar, dashboard va super-admin dizayni | Dalerjon (T-49), Umidjon (T-65, T-66) |
 | [T-55](https://github.com/suyunovdev/Market/issues/55) Vitrina, Mini App va landing dizayni | Muhammad Majidov (T-63), Muhammad Tovboyev (T-68) |
 | [T-67](https://github.com/suyunovdev/Market/issues/67) UI tekshiruvi va matnlar | Frontend (H6 tuzatishlari) |
@@ -50,7 +44,7 @@ Siz kechiksangiz, bular ham kechikadi. Kechikish xavfi bo'lsa — **muddatdan ol
 | Task | Kim qiladi | Qachon tayyor | Sizning qaysi taskingiz uchun |
 | --- | --- | --- | --- |
 | [T-01](https://github.com/suyunovdev/Market/issues/1) Skelet, CI va staging | Ilyos | tayyor **20.12** | — |
-| [T-04](https://github.com/suyunovdev/Market/issues/4) Arxitekturani jamoaga tushuntirish | Behruzbek | tayyor **21.12** | — |
+| [T-04](https://github.com/suyunovdev/Market/issues/4) Arxitekturani jamoaga tushuntirish | Ilyos | tayyor **21.12** | — |
 
 Kutayotgan narsangiz hali tayyor bo'lmasa — kutib o'tirmang: `docs/api.md` dagi kontrakt (yoki dizayn wireframe'i) bo'yicha soxta ma'lumot bilan ishlang.
 
@@ -61,8 +55,8 @@ Kutayotgan narsangiz hali tayyor bo'lmasa — kutib o'tirmang: `docs/api.md` dag
 - [ ] GitHub'da 2FA (ikki bosqichli kirish) ni yoqish
 - [ ] Node.js 24, Git, Docker Desktop, VS Code o'rnatish
 - [ ] [arxitektura.md](https://github.com/suyunovdev/Market/blob/main/docs/arxitektura.md), [api.md](https://github.com/suyunovdev/Market/blob/main/docs/api.md), [tz/README.md](https://github.com/suyunovdev/Market/blob/main/docs/tz/README.md) va [o'z TZ'ingizni](https://github.com/suyunovdev/Market/blob/main/docs/tz/nurmuhammad-dizayner.md) o'qish; tushunmaganlarni yozib qo'yish
-- [ ] 21.12 dagi darsda (T-04, Behruzbek arxitekturani tushuntiradi) savollarni berish
-- [ ] Birinchi taskingiz: **T-08 — Wireframe'lar va asosiy oqimlar** (muddat 23.12). Issue'ni ([T-08](https://github.com/suyunovdev/Market/issues/8)) o'zingizga assign qiling
+- [ ] Darsda (T-04, arxitekturani Ilyos tushuntiradi) savollarni berish
+- [ ] Birinchi taskingiz: **T-40 — Hisobotlar, dashboard va super-admin dizayni** (muddat 09.01). Issue'ni ([T-40](https://github.com/suyunovdev/Market/issues/40)) o'zingizga assign qiling
 - [ ] AI yordamchingizga: "`docs/ai/nurmuhammad.md` faylini to'liq o'qi va undagi ko'rsatma bo'yicha ishni boshla"
 
 ## Haftalik demo (chorshanba, darsda)
