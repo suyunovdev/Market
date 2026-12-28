@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 768" style="max-width:100%;height:auto" font-family="Arial, sans-serif" font-size="13" fill="#333">
+  <rect width="1366" height="768" fill="#f4f4f4"/>
+  <!-- Topbar -->
+  <rect x="0" y="0" width="1366" height="56" fill="#fff" stroke="#ccc"/>
+  <text x="20" y="34" font-size="16" font-weight="bold">Kassa</text>
+  <rect x="96" y="14" width="250" height="28" rx="14" fill="#dcdcdc" stroke="#999"/>
+  <text x="110" y="33" font-size="12">Smena ochiq · 09:00 dan</text>
+  <rect x="56" y="62" width="60" height="0" fill="none"/>
+  <rect x="1130" y="12" width="150" height="34" rx="4" fill="#fff" stroke="#888"/>
+  <text x="1150" y="34">Smena yopish</text>
+  <text x="1300" y="34" fill="#555">Aziz</text>
+
+  <!-- Search -->
+  <rect x="16" y="72" width="860" height="46" rx="6" fill="#fff" stroke="#888" stroke-width="2"/>
+  <text x="34" y="100" fill="#888">Skaner yoki nom / shtrix-kod… (F3)</text>
+  <rect x="800" y="80" width="64" height="30" rx="4" fill="#ddd" stroke="#999"/>
+  <text x="814" y="100">Qidir</text>
+
+  <!-- Category chips -->
+  <g font-size="12">
+    <rect x="16" y="130" width="70" height="28" rx="14" fill="#cfcfcf" stroke="#999"/>
+    <text x="34" y="148">Barchasi</text>
+    <rect x="94" y="130" width="100" height="28" rx="14" fill="#fff" stroke="#bbb"/>
+    <text x="112" y="148">Ichimliklar</text>
+    <rect x="202" y="130" width="90" height="28" rx="14" fill="#fff" stroke="#bbb"/>
+    <text x="220" y="148">Oziq-ovqat</text>
+    <rect x="300" y="130" width="80" height="28" rx="14" fill="#fff" stroke="#bbb"/>
+    <text x="318" y="148">Non</text>
+  </g>
+
+  <!-- Product grid 4 x 2 -->
+  <g>
+    <rect x="16" y="172" width="205" height="150" rx="6" fill="#fff" stroke="#bbb"/>
+    <rect x="28" y="184" width="60" height="60" fill="#e2e2e2" stroke="#aaa"/>
+    <text x="44" y="218" font-size="11" fill="#777">rasm</text>
+    <text x="28" y="270">Sut 1 L</text>
+    <text x="28" y="290" font-weight="bold">12 000 so'm</text>
+    <text x="150" y="290" font-size="11" fill="#777">24 dona</text>
+
+    <rect x="233" y="172" width="205" height="150" rx="6" fill="#fff" stroke="#bbb"/>
+    <rect x="245" y="184" width="60" height="60" fill="#e2e2e2" stroke="#aaa"/>
+    <text x="261" y="218" font-size="11" fill="#777">rasm</text>
+    <text x="245" y="270">Olma (kg)</text>
+    <text x="245" y="290" font-weight="bold">8 500 so'm</text>
+    <text x="367" y="290" font-size="11" fill="#777">2 kg</text>
+
+    <rect x="450" y="172" width="205" height="150" rx="6" fill="#fff" stroke="#bbb"/>
+    <rect x="462" y="184" width="60" height="60" fill="#e2e2e2" stroke="#aaa"/>
+    <text x="478" y="218" font-size="11" fill="#777">rasm</text>
+    <text x="462" y="270">Non</text>
+    <text x="462" y="290" font-weight="bold">4 000 so'm</text>
+    <text x="584" y="290" font-size="11" fill="#777">0 dona</text>
+
+    <rect x="667" y="172" width="205" height="150" rx="6" fill="#fff" stroke="#bbb"/>
+    <rect x="679" y="184" width="60" height="60" fill="#e2e2e2" stroke="#aaa"/>
+    <text x="695" y="218" font-size="11" fill="#777">rasm</text>
+    <text x="679" y="270">Coca-Cola 1,5 L</text>
+    <text x="679" y="290" font-weight="bold">16 000 so'm</text>
+    <text x="801" y="290" font-size="11" fill="#777">10 dona</text>
+
+    <rect x="16" y="336" width="205" height="150" rx="6" fill="#fff" stroke="#bbb"/>
+    <rect x="28" y="348" width="60" height="60" fill="#e2e2e2" stroke="#aaa"/>
+    <text x="44" y="382" font-size="11" fill="#777">rasm</text>
+    <text x="28" y="434">Guruch (kg)</text>
+    <text x="28" y="454" font-weight="bold">14 000 so'm</text>
+    <text x="150" y="454" font-size="11" fill="#777">40 kg</text>
+
+    <rect x="233" y="336" width="205" height="150" rx="6" fill="#fff" stroke="#bbb"/>
+    <rect x="245" y="348" width="60" height="60" fill="#e2e2e2" stroke="#aaa"/>
+    <text x="261" y="382" font-size="11" fill="#777">rasm</text>
+    <text x="245" y="434">Choy</text>
+    <text x="245" y="454" font-weight="bold">18 000 so'm</text>
+    <text x="367" y="454" font-size="11" fill="#777">15 dona</text>
+
+    <rect x="450" y="336" width="205" height="150" rx="6" fill="#fff" stroke="#bbb"/>
+    <rect x="462" y="348" width="60" height="60" fill="#e2e2e2" stroke="#aaa"/>
+    <text x="478" y="382" font-size="11" fill="#777">rasm</text>
+    <text x="462" y="434">Yog'</text>
+    <text x="462" y="454" font-weight="bold">22 000 so'm</text>
+    <text x="584" y="454" font-size="11" fill="#777">8 dona</text>
+
+    <rect x="667" y="336" width="205" height="150" rx="6" fill="#fff" stroke="#bbb"/>
+    <rect x="679" y="348" width="60" height="60" fill="#e2e2e2" stroke="#aaa"/>
+    <text x="695" y="382" font-size="11" fill="#777">rasm</text>
+    <text x="679" y="434">Tuxum (10 ta)</text>
+    <text x="679" y="454" font-weight="bold">13 000 so'm</text>
+    <text x="801" y="454" font-size="11" fill="#777">12 dona</text>
+  </g>
+
+  <!-- Cart panel -->
+  <rect x="892" y="56" width="474" height="712" fill="#fff" stroke="#bbb"/>
+  <text x="912" y="90" font-size="15" font-weight="bold">Savatcha (3)</text>
+  <text x="1300" y="90" font-size="12" fill="#666" text-decoration="underline">Tozalash</text>
+
+  <g>
+    <text x="912" y="130">Sut 1 L</text>
+    <text x="1200" y="130">12 000 so'm</text>
+    <g font-size="12">
+      <rect x="912" y="140" width="86" height="28" rx="4" fill="#fff" stroke="#999"/>
+      <text x="922" y="159">−   2   +</text>
+      <text x="1014" y="160" fill="#666">12 000 × 2</text>
+    </g>
+    <line x1="912" y1="182" x2="1346" y2="182" stroke="#ddd"/>
+
+    <text x="912" y="210">Olma (kg)</text>
+    <text x="1190" y="210">10 625 so'm</text>
+    <g font-size="12">
+      <rect x="912" y="220" width="110" height="28" rx="4" fill="#fff" stroke="#999"/>
+      <text x="922" y="239">1,25 kg</text>
+      <text x="1040" y="240" fill="#666">8 500 × 1,25</text>
+    </g>
+    <line x1="912" y1="262" x2="1346" y2="262" stroke="#ddd"/>
+
+    <text x="912" y="290">Guruch (kg)</text>
+    <text x="1190" y="290">28 000 so'm</text>
+    <g font-size="12">
+      <rect x="912" y="300" width="86" height="28" rx="4" fill="#fff" stroke="#999"/>
+      <text x="922" y="319">−   2   +</text>
+      <text x="1014" y="320" fill="#666">14 000 × 2</text>
+    </g>
+  </g>
+
+  <line x1="912" y1="356" x2="1346" y2="356" stroke="#bbb"/>
+  <text x="912" y="386" fill="#666">Chegirma</text>
+  <text x="1280" y="386">0 so'm</text>
+  <text x="912" y="416" fill="#666">Mijoz</text>
+  <text x="1280" y="416" fill="#666">Tanlash ▾</text>
+  <line x1="912" y1="436" x2="1346" y2="436" stroke="#bbb"/>
+  <text x="912" y="482" font-size="16" font-weight="bold">Jami</text>
+  <text x="1140" y="484" font-size="22" font-weight="bold">50 625 so'm</text>
+
+  <rect x="912" y="512" width="434" height="56" rx="6" fill="#bdbdbd" stroke="#777"/>
+  <text x="1066" y="546" font-size="17" font-weight="bold">To'lov (F2)</text>
+
+  <rect x="912" y="580" width="434" height="40" rx="6" fill="#fff" stroke="#999"/>
+  <text x="1080" y="605">Savatchani tozalash</text>
+
+  <text x="912" y="660" font-size="12" fill="#777">Qaytarish (F9) · Smena (F10) · Yordam (F1)</text>
+</svg>
