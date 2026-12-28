@@ -9,6 +9,13 @@ import {
   LINK_CODE_LENGTH,
 } from './telegram-link-code.util.js';
 import { NotificationsService } from './notifications.service.js';
+import {
+  buildStoreWebAppUrl,
+  formatDailyReportMessage,
+  formatNewOrderMessage,
+  formatOrderStatusMessage,
+  parseStartPayload,
+} from './telegram-messages.util.js';
 
 function signInitData(params: Record<string, string>, botToken: string): string {
   const sorted = Object.entries(params)
@@ -121,5 +128,68 @@ describe('NotificationsService stub', () => {
     const service = new NotificationsService();
     await expect(service.notifyNewOrder(1)).resolves.toBeUndefined();
     await expect(service.notifyOrderStatus(1)).resolves.toBeUndefined();
+  });
+});
+
+describe('telegram start payload and message formatters', () => {
+  it('parseStartPayload barcha holatlarni ajratadi', () => {
+    expect(parseStartPayload('/start')).toEqual({ type: 'empty' });
+    expect(parseStartPayload('')).toEqual({ type: 'empty' });
+    expect(parseStartPayload('/start s_demo-market')).toEqual({
+      type: 'store',
+      slug: 'demo-market',
+    });
+    expect(parseStartPayload('/start link_AB12CD34')).toEqual({
+      type: 'link',
+      code: 'AB12CD34',
+    });
+    expect(parseStartPayload('/start s_bad!')).toEqual({ type: 'unknown' });
+    expect(parseStartPayload('/start unknown')).toEqual({ type: 'unknown' });
+  });
+
+  it('Mini App havolasi va buyurtma xabarlarini to‘g‘ri tuzadi', () => {
+    expect(buildStoreWebAppUrl('https://market.uz/', 'demo-market')).toBe(
+      'https://market.uz/s/demo-market',
+    );
+    const newOrderMsg = formatNewOrderMessage({
+      orderNumber: 15,
+      total: 125000,
+      itemsCount: 3,
+      panelUrl: 'https://market.uz/orders',
+    });
+    expect(newOrderMsg).toContain('№15');
+    expect(newOrderMsg).toContain("125 000 so'm");
+    expect(newOrderMsg).toContain('3 ta');
+
+    expect(formatOrderStatusMessage(15, 'CONFIRMED')).toBe('Buyurtmangiz №15 tasdiqlandi.');
+    expect(formatOrderStatusMessage(15, 'CANCELLED', 'Tovar tugadi')).toContain('Tovar tugadi');
+  });
+
+  it('kunlik hisobot savdosiz kunda null qaytaradi', () => {
+    expect(
+      formatDailyReportMessage({
+        storeName: 'Demo Market',
+        date: '2026-12-28',
+        totalSales: 0,
+        salesCount: 0,
+        avgCheck: 0,
+        debtGiven: 0,
+        lowStockCount: 2,
+      }),
+    ).toBeNull();
+
+    const report = formatDailyReportMessage({
+      storeName: 'Demo Market',
+      date: '2026-12-28',
+      totalSales: 1500000,
+      salesCount: 15,
+      avgCheck: 100000,
+      debtGiven: 200000,
+      lowStockCount: 4,
+    });
+    expect(report).toContain("1 500 000 so'm");
+    expect(report).toContain('15 ta');
+    expect(report).toContain("200 000 so'm");
+    expect(report).toContain('4 ta');
   });
 });
