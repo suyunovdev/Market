@@ -2,8 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { nextNumber, type RawQueryExecutor } from './counters.js';
 
 describe('counters.ts', () => {
-  it("50 ta parallel chaqiruvda 1..50 gacha takrorsiz raqam qaytaradi", async () => {
-    // Eslatma: haqiqiy PostgreSQL bilan integration test T-05 (StoreCounter jadvali) dan keyin qo'shiladi.
+  it("SQL so'rovi tarkibini va 50 ta parallel chaqiruv sonini tekshiradi (mock)", async () => {
     const counters = new Map<string, number>();
     const queryRaw = vi.fn(
       async (query: TemplateStringsArray, storeId: unknown, key: unknown) => {
@@ -34,6 +33,10 @@ describe('counters.ts', () => {
     );
     expect(queryRaw).toHaveBeenCalledTimes(50);
   });
+
+  it.todo(
+    "haqiqiy PostgreSQL (StoreCounter jadvali) bilan 50 ta parallel chaqiruvda 1..50 takrorsiz raqam qaytaradi (T-05 dan keyin)",
+  );
 
   it("boshqa do'kon va kalit uchun raqamlash alohida ketadi", async () => {
     const counters = new Map<string, number>();

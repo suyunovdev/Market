@@ -9,6 +9,13 @@ describe('extractIdempotencyKey', () => {
     expect(extractIdempotencyKey({ headers: { 'idempotency-key': `  ${uuid}  ` } })).toBe(uuid);
   });
 
+  it('katta harfli UUID ni kichik harfga normallashtiradi', () => {
+    const upper = '550E8400-E29B-41D4-A716-446655440000';
+    expect(extractIdempotencyKey({ headers: { 'idempotency-key': upper } })).toBe(
+      upper.toLowerCase(),
+    );
+  });
+
   it.each<[string, Record<string, string | string[] | undefined>]>([
     ['sarlavha yoq', {}],
     ["bo'sh matn", { 'idempotency-key': '' }],

@@ -28,12 +28,21 @@ export function extractIdempotencyKey(request: RequestWithHeaders): string {
     );
   }
 
-  return value;
+  return value.toLowerCase();
 }
 
 /**
  * Pul yaratadigan so'rovlarda dublikatdan himoya qilish uchun sarlavha dekoratori.
- * Misol: `create(@IdempotencyKey() idempotencyKey: string)`.
+ * Qiymatni kichik harfga (lowercase) normallashtiradi — bazadagi unique taqqoslash uchun.
+ *
+ * Muhim: parametr dekoratori Swagger'ga sarlavha qo'shmaydi, shuning uchun endpoint ustida
+ * `@ApiHeader({ name: 'Idempotency-Key', required: true })` ham yozilishi kerak.
+ *
+ * Misol:
+ * ```ts
+ * @ApiHeader({ name: 'Idempotency-Key', required: true })
+ * create(@IdempotencyKey() idempotencyKey: string) {}
+ * ```
  */
 export const IdempotencyKey = createParamDecorator((_data: unknown, ctx: ExecutionContext) => {
   const request = ctx.switchToHttp().getRequest<RequestWithHeaders>();
