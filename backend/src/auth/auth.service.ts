@@ -4,6 +4,7 @@ import {
   ForbiddenException,
   BadRequestException,
   NotFoundException,
+  ConflictException,
 } from '@nestjs/common';
 import { JwtService, type JwtSignOptions } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
@@ -12,8 +13,11 @@ import type { Request, Response } from 'express';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { AuditService } from '../audit/audit.service.js';
 import { verifyPassword, hashPassword } from '../common/password.js';
+import { normalizePhone } from '../common/phone.js';
+import { toSlug, slugCandidates } from './slug.js';
 import type { Role } from '../generated/prisma/client.js';
 import {
+  RegisterDto,
   LoginDto,
   ChangePasswordDto,
   LoginResponseDto,
@@ -43,6 +47,103 @@ export class AuthService {
     private readonly configService: ConfigService,
     private readonly audit: AuditService,
   ) {}
+
+  /**
+   * Ro'yxatdan o'tish (arxitektura.md 7.1): bitta tranzaksiyada
+   * Store (slug nomdan) → "Asosiy filial" → OWNER xodim.
+   * Login sifatida telefon raqami ishlatiladi (`username` = normalizatsiya qilingan telefon).
+   */
+  async register(dto: RegisterDto, req: Request, res: Response): Promise<LoginResponseDto> {
+    const phone = normalizePhone(dto.phone);
+    if (!phone) {
+      throw new BadRequestException({
+        statusCode: 400,
+        code: 'VALIDATION_ERROR',
+        message: "Telefon raqam noto'g'ri",
+      });
+    }
+    if (dto.password === phone || dto.password === dto.phone.trim()) {
+      throw new BadRequestException({
+        statusCode: 400,
+        code: 'VALIDATION_ERROR',
+        message: "Parol telefon raqami bilan bir xil bo'lishi mumkin emas",
+      });
+    }
+
+    const existing = await this.prisma.user.findUnique({ where: { username: phone } });
+    if (existing) throw phoneTaken();
+
+    const passwordHash = await hashPassword(dto.password);
+    const storeName = dto.storeName.trim();
+    const base = toSlug(storeName);
+
+    let created;
+    try {
+      created = await this.prisma.$transaction(async (tx) => {
+        let slug: string | null = null;
+        for (const candidate of slugCandidates(base)) {
+          const taken = await tx.store.findUnique({ where: { slug: candidate } });
+          if (!taken) {
+            slug = candidate;
+            break;
+          }
+        }
+        if (!slug) {
+          throw new ConflictException({
+            statusCode: 409,
+            code: 'SLUG_TAKEN',
+            message: "Do'kon nomi band, boshqa nom tanlang",
+          });
+        }
+
+        const store = await tx.store.create({ data: { name: storeName, slug, phone } });
+        const branch = await tx.branch.create({
+          data: { storeId: store.id, name: 'Asosiy filial', phone },
+        });
+        const user = await tx.user.create({
+          data: {
+            fullName: dto.fullName.trim(),
+            username: phone,
+            passwordHash,
+            role: 'OWNER',
+            mustChangePassword: false,
+          },
+        });
+        return { store, branch, user };
+      });
+    } catch (error) {
+      // Ikki bir vaqtda bir xil telefon bilan yozilsa — unique cheklov ushlaydi.
+      if ((error as { code?: string }).code === 'P2002') throw phoneTaken();
+      throw error;
+    }
+
+    await this.audit.log({
+      actorId: created.user.id,
+      action: 'CREATE',
+      entity: 'Store',
+      entityId: created.store.id,
+      after: { name: created.store.name, slug: created.store.slug },
+      ip: clientIp(req),
+    });
+
+    const accessToken = await this.generateAccessToken(created.user.id, created.user.role);
+    await this.issueRefreshToken(created.user.id, req, res);
+    await this.prisma.user.update({
+      where: { id: created.user.id },
+      data: { lastLoginAt: new Date() },
+    });
+
+    return {
+      accessToken,
+      user: {
+        id: created.user.id,
+        fullName: created.user.fullName,
+        username: created.user.username,
+        role: created.user.role,
+        mustChangePassword: created.user.mustChangePassword,
+      },
+    };
+  }
 
   /** Login: access token (15 daqiqa) + refresh token cookie'da (14 kun). */
   async login(dto: LoginDto, req: Request, res: Response): Promise<LoginResponseDto> {
@@ -353,6 +454,14 @@ export class AuthService {
   private clearRefreshCookie(res: Response): void {
     res.clearCookie('rt', { httpOnly: true, sameSite: 'strict', path: '/api/auth' });
   }
+}
+
+function phoneTaken(): ConflictException {
+  return new ConflictException({
+    statusCode: 409,
+    code: 'PHONE_TAKEN',
+    message: 'Bu raqam bilan do\'kon allaqachon ochilgan. Kirish bo\'limidan kiring.',
+  });
 }
 
 function clientIp(req: Request): string | null {

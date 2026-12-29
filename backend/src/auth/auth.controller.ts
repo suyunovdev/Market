@@ -20,6 +20,7 @@ import type { Request, Response } from 'express';
 import { AuthService } from './auth.service.js';
 import {
   LoginDto,
+  RegisterDto,
   ChangePasswordDto,
   LoginResponseDto,
   RefreshResponseDto,
@@ -52,6 +53,28 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
   ): Promise<LoginResponseDto> {
     return this.authService.login(dto, req, res);
+  }
+
+  @Public()
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 3, ttl: 3600000 } })
+  @Post('register')
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: "Do'kon ochish (ro'yxatdan o'tish)" })
+  @ApiResponse({
+    status: 201,
+    description: "Do'kon, asosiy filial va egasi yaratildi",
+    type: LoginResponseDto,
+  })
+  @ApiResponse({ status: 400, description: "Ma'lumotlar noto'g'ri" })
+  @ApiResponse({ status: 409, description: 'Bu telefon raqam allaqachon ro\'yxatdan o\'tgan' })
+  @ApiResponse({ status: 429, description: "Juda ko'p urinish (limit: soatiga 3 ta)" })
+  async register(
+    @Body() dto: RegisterDto,
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<LoginResponseDto> {
+    return this.authService.register(dto, req, res);
   }
 
   @Public()
