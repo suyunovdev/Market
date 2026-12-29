@@ -8,6 +8,7 @@ import { getLightTheme, getDarkTheme } from './theme';
 import { ThemeModeProvider } from './ThemeModeProvider';
 import { useThemeMode } from './themeMode';
 import { AuthProvider } from '@/auth/AuthProvider';
+import { BranchProvider } from '@/branch';
 import '@/lib/dayjs';
 
 const lightTheme = getLightTheme();
@@ -27,7 +28,9 @@ export function Providers({ children }: { children: ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeModeProvider>
         <ThemedAntd>
-          <AuthProvider>{children}</AuthProvider>
+          <AuthProvider>
+            <BranchProvider>{children}</BranchProvider>
+          </AuthProvider>
         </ThemedAntd>
       </ThemeModeProvider>
       {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />}

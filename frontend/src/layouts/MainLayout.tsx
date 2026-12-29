@@ -1,15 +1,17 @@
 import { useState } from 'react';
-import { Alert, Button, Dropdown, Flex, Grid, Layout, Menu, Typography } from 'antd';
+import { Alert, Button, Dropdown, Flex, Grid, Layout, Menu, Tag, Typography } from 'antd';
 import {
   DownOutlined,
   KeyOutlined,
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  UserOutlined,
 } from '@ant-design/icons';
 import { Link, Outlet, useLocation, useMatches, useNavigate } from 'react-router';
 import { activeMenuKey, menuFor } from '@/app/menu';
 import { useAuth } from '@/auth/useAuth';
+import type { MeWithBranch } from '@/branch';
 import HealthBadge from '@/components/HealthBadge';
 import { Logo, StatusTag, ThemeSwitch } from '@/components';
 import { isTashkentTimezone } from '@/lib/timezone';
@@ -18,6 +20,8 @@ import type { RouteHandle } from '@/pages/PlaceholderPage';
 const SIDER_WIDTH = 240;
 const HEADER_HEIGHT = 56;
 const WRONG_TIMEZONE = !isTashkentTimezone();
+/** T-07 §7: staging muhitida header'da ko'rinadigan belgi. */
+const IS_STAGING = import.meta.env.VITE_APP_ENV === 'staging';
 
 /**
  * Asosiy layout: chap menyu (rolga qarab), header, kontent.
@@ -35,6 +39,8 @@ export default function MainLayout() {
   const handle = useMatches().at(-1)?.handle as RouteHandle | undefined;
   const items = user ? menuFor(user.role) : [];
   const selected = activeMenuKey(location.pathname);
+  // `store` T-11 da `me` javobiga qo'shiladi (docs/api.md §3); SUPER_ADMIN da null.
+  const storeName = (user as MeWithBranch | null)?.store?.name;
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
@@ -108,20 +114,28 @@ export default function MainLayout() {
               <Typography.Text strong ellipsis style={{ fontSize: 16 }}>
                 {handle?.title}
               </Typography.Text>
+              {storeName && !narrow && (
+                <Typography.Text type="secondary" ellipsis>
+                  {storeName}
+                </Typography.Text>
+              )}
             </Flex>
 
             <Flex align="center" gap={4} style={{ flex: 'none' }}>
+              {IS_STAGING && <Tag color="orange">STAGING</Tag>}
               <ThemeSwitch />
               {user && (
                 <Dropdown
                   trigger={['click']}
                   menu={{
                     items: [
+                      { key: 'profile', icon: <UserOutlined />, label: 'Profil' },
                       { key: 'password', icon: <KeyOutlined />, label: 'Parolni almashtirish' },
                       { type: 'divider' },
                       { key: 'logout', icon: <LogoutOutlined />, label: 'Chiqish', danger: true },
                     ],
                     onClick: ({ key }) => {
+                      if (key === 'profile') navigate('/profile');
                       if (key === 'password') navigate('/change-password');
                       if (key === 'logout') void logout();
                     },
