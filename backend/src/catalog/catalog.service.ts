@@ -1,5 +1,17 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { Role } from '../generated/prisma/client.js';
+import { buildImportTemplate } from '../media/import-template.js';
+import { readImportFile } from '../media/excel-file.js';
+import { buildImportPlan, type ExistingProduct } from '../media/import-plan.js';
+import { AppException, ErrorCode } from '../common/errors.js';
+
+/** T-44: import javobi (docs/api.md 4.5). */
+export interface ImportSummary {
+  created: number;
+  updated: number;
+  skipped: number;
+  errors: { row: number; message: string }[];
+}
 import { internalEan13 } from './ean13.js';
 import { assertQuantityValid } from './quantity.js';
 import {
@@ -93,6 +105,30 @@ export class CatalogService {
     return Promise.resolve(
       this.patch(this.fakeProduct(null), { id, barcode: internalEan13(id) }),
     );
+  }
+
+  /** T-44: import uchun namunaviy `.xlsx` fayl (bazaga tegmaydi). */
+  importTemplate(): Promise<Buffer> {
+    return buildImportTemplate();
+  }
+
+  /**
+   * T-44 `dryRun`: faylni o'qib, hech narsa yozmasdan rejani qaytaradi.
+   * Bazadagi mavjud tovarlar T-05 dan keyin o'qiladi; hozircha ro'yxat bo'sh.
+   */
+  async previewImport(data: Buffer): Promise<ImportSummary> {
+    const read = await readImportFile(data);
+    if (!read.ok) {
+      throw new AppException(ErrorCode.FILE_TYPE_NOT_ALLOWED, 415, read.message);
+    }
+    const existing: ExistingProduct[] = [];
+    const plan = buildImportPlan(read.rows, existing);
+    return {
+      created: plan.created,
+      updated: plan.updated,
+      skipped: plan.skipped,
+      errors: plan.errors,
+    };
   }
 
   /** TZ 7-bo'lim: Muhammadali (T-33) sotuvda ishlatadi — 26.12 kelishiladi. */

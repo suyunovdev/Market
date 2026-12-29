@@ -7,7 +7,10 @@ import {
   Patch,
   Post,
   Query,
+  Res,
+  StreamableFile,
 } from '@nestjs/common';
+import type { Response } from 'express';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Role } from '../generated/prisma/client.js';
 import { Roles } from '../common/decorators/roles.decorator.js';
@@ -45,6 +48,20 @@ export class ProductsController {
     @Query('branchId', new ParseIntPipe({ optional: true })) branchId?: number,
   ) {
     return this.catalogService.findByBarcode(barcode, branchId);
+  }
+
+  // T-44: import shabloni ham `:id` dan OLDIN turishi kerak, aks holda "import" id deb o'qilardi.
+  @Get('import/template')
+  @Roles(Role.OWNER, Role.MANAGER)
+  @ApiOperation({ summary: 'Import uchun namunaviy .xlsx fayl' })
+  @ApiResponse({ status: 200, description: '.xlsx fayl (2 ta misol qator bilan)' })
+  async importTemplate(@Res({ passthrough: true }) res: Response): Promise<StreamableFile> {
+    const buffer = await this.catalogService.importTemplate();
+    res.set({
+      'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': 'attachment; filename="mahsulotlar-shablon.xlsx"',
+    });
+    return new StreamableFile(buffer);
   }
 
   @Post()
