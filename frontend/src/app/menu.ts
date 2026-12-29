@@ -4,6 +4,8 @@ import {
   DashboardOutlined,
   InboxOutlined,
   ShoppingCartOutlined,
+  TeamOutlined,
+  TruckOutlined,
 } from '@ant-design/icons';
 import type { Role } from '@/api/auth';
 import { canAccess } from '@/auth/access';
@@ -25,6 +27,8 @@ const MENU: [path: string, icon: ComponentType][] = [
   ['/dashboard', DashboardOutlined],
   ['/pos', ShoppingCartOutlined],
   ['/stock', InboxOutlined],
+  ['/customers', TeamOutlined],
+  ['/suppliers', TruckOutlined],
   ['/admin', CrownOutlined],
 ];
 
