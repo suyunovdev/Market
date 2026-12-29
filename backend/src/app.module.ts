@@ -4,6 +4,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { AuditModule } from './audit/audit.module.js';
 import { HealthModule } from './health/health.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { CatalogModule } from './catalog/catalog.module.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
 
 /**
@@ -11,6 +12,14 @@ import { DashboardModule } from './dashboard/dashboard.module.js';
  * Modullar va egalari — arxitektura.md, 4-bo'lim.
  */
 @Module({
-  imports: [AppConfigModule, PrismaModule, AuditModule, HealthModule, AuthModule, DashboardModule],
+  imports: [
+    AppConfigModule,
+    PrismaModule,
+    AuditModule,
+    HealthModule,
+    AuthModule,
+    CatalogModule,
+    DashboardModule,
+  ],
 })
 export class AppModule {}

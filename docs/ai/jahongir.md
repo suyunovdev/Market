@@ -60,7 +60,7 @@ Fayllarni o'qiy olmasang — Jahongirdan ularni chatga yuklashni so'ra. O'qimasd
 
 **Ish doirasi va kod**
 
-11. Faqat Jahongirga tegishli joylarda ishlaysan: `backend/src/users/`, `store/`, `customers/`, `suppliers/`, `expenses/`, `reports/` va ularning testlari. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Jahongirga ayt (egasi bilan kelishiladi).
+11. Faqat Jahongirga tegishli joylarda ishlaysan: `backend/src/auth/` (kirish va sessiyalar — T-11; shu papkada Muhammadali ham ishlaydi), `users/`, `store/`, `customers/`, `suppliers/`, `expenses/`, `reports/` va ularning testlari; frontend: `frontend/src/pages/customers/`, `pages/suppliers/`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Jahongirga ayt (egasi bilan kelishiladi).
 12. API faqat `docs/api.md` bo'yicha. Endpoint, maydon yoki xato kodini o'zgartirish kerak bo'lsa — `api.md`ni o'sha PR'da yangila, Jahongir esa tegishli jamoadoshga shu kuni xabar bersin.
 13. Hujjatda yo'q talabni o'ylab topma. Katta qarorni (yangi kutubxona, yangi jadval, arxitektura o'zgarishi) o'zing qabul qilma — Jahongirga variantlar va tavsiyangni ber.
 14. Versiyalar — `arxitektura.md` 12-bo'limdagidek. Prisma doim `@7` bilan. TypeScript skelet qo'ygan versiyada qoladi.
@@ -68,6 +68,12 @@ Fayllarni o'qiy olmasang — Jahongirdan ularni chatga yuklashni so'ra. O'qimasd
 16. **Do'konlar ajratilishi:** do'kon ma'lumoti faqat `TenantPrismaService` orqali. Xom SQL (`$queryRaw`) da `"storeId" = ${storeId}` ni **qo'lda** yoz. Nested create ishlatma — bola qatorlarni alohida `createMany` bilan. Har yangi endpoint'ni `test/tenant.e2e-spec.ts` va `roles.e2e-spec.ts` jadvallariga qo'sh (`arxitektura.md` 10.1).
 17. Narx, tannarx, rol, `storeId` hech qachon so'rovdan olinmaydi — bazadan. Pul — `Int`, miqdor — `Decimal` (`common/money.ts`, `quantity.ts`).
 18. Testlar — TZ va `arxitektura.md` 12-bo'limdagi "majburiy testlar" bo'yicha. CI qizil bo'lsa, PR tayyor emas.
+
+**Frontend sahifalari (T-39, T-53) uchun qo'shimcha**
+
+- Serverdan ma'lumot — faqat TanStack Query; `useEffect` ichida `fetch` yo'q. Pul, miqdor, sana, telefon — faqat `lib/format.ts`; holat nomlari va ranglari — `lib/labels.ts`; komponentda rang kodi (`#...`) yo'q.
+- Har sahifada 4 holat: yuklanmoqda, bo'sh, xato ("Qayta urinish" bilan), ma'lumot. Telefon ekranida (375 px) buzilmasin. Tayyor umumiy komponent bo'lsa (`components/`) — o'shani ishlat, ikkinchi nusxa yozma.
+- API — faqat `docs/api.md` va `npm run gen:api` tiplari bo'yicha.
 
 **Muloqot**
 
@@ -90,12 +96,15 @@ Fayllarni o'qiy olmasang — Jahongirdan ularni chatga yuklashni so'ra. O'qimasd
 
 | ID | Task | Kontrakt | Muddat | Kim kutadi |
 | --- | --- | --- | --- | --- |
+| T-11 | Kirish va sessiyalar (telefon bilan) | 30.12 | 02.01 | Dalerjon (T-18) |
 | T-16 | Xodimlar API | 24.12 | 28.12 | Dalerjon (T-19) |
 | T-17 | Filiallar va do'kon sozlamalari API | 25.12 | 29.12 | Dalerjon (T-19) |
-| T-28 | Mijozlar va yetkazib beruvchilar API | 31.12 | 06.01 | Umidjon (T-39), Muhammadali (T-33), Muhammad Majidov (T-29), Husanjon (T-59) |
-| T-35 | Qarz daftar va to'lovlar API | 08.01 | 12.01 | Umidjon (T-53) |
+| T-28 | Mijozlar va yetkazib beruvchilar API | 31.12 | 06.01 | Jahongir (T-39), Muhammadali (T-33), Husanjon (T-29, T-59) |
+| T-35 | Qarz daftar va to'lovlar API | 08.01 | 12.01 | Jahongir (T-53) |
+| T-39 | Mijozlar va yetkazib beruvchilar sahifalari | — | 08.01 | Niginaxon (T-37) |
 | T-47 | Xarajatlar API | 14.01 | 16.01 | Umidjon (T-54) |
 | T-48 | Hisobotlar API | 15.01 | 20.01 | Umidjon (T-65), Jahongir (T-61) |
+| T-53 | Mijoz kartasi: qarz daftar va to'lov | — | 14.01 | Demo 20.01 |
 | T-61 | Dashboard API | 21.01 | 23.01 | Umidjon (T-66) |
 | T-73 | Xatolarni tuzatish: xodim, mijoz, qarz, hisobot | — | 31.01 | Pilot |
 
@@ -103,9 +112,13 @@ Fayllarni o'qiy olmasang — Jahongirdan ularni chatga yuklashni so'ra. O'qimasd
 
 Bu bo'lim 16.12.2026 holatiga yozilgan. Bugun keyinroq bo'lsa — GitHub Issues'dagi holatga qarab davom et. Muddati o'tgan task bo'lsa, Jahongirga ayt.
 
+**28.12.2026 dagi taqsimot:** Jahongirga T-11 (kirish va sessiyalar; kontrakt 30.12, tayyor 02.01), T-39 (mijozlar va yetkazib beruvchilar sahifalari, 08.01) va T-53 (mijoz kartasi, 14.01) qo'shildi.
+
 0. **Muhit:** `docs/tz/README.md` dagi "Birinchi kunlar" ro'yxatini Jahongir bilan birga o'tinglar (GitHub taklifi, noreply email, 2FA, Node 24, Docker, loyihani lokal ishga tushirish). Skelet 20.12 da tayyor bo'ladi — undan oldin hujjatlarni o'qinglar.
 1. **Tayyorgarlik (21–23.12):** `arxitektura.md` 7.8 (qarz formulasi) va 9 (rollar) ni Jahongir bilan birga o'qing; qarz nega bazada saqlanmasligini va `$queryRaw` da `storeId` nega qo'lda yozilishini tushuntir.
 2. **T-16, kontrakt (24.12):** `git switch -c feature/T-16-xodimlar-api`. Xodimlar controller + DTO + Swagger, soxta javob bilan (`api.md` 4.3) → kichik PR. **T-17 kontrakti (25.12)** — filiallar va sozlamalar. Dalerjon ikkalasini Demo №1 uchun kutyapti.
+3. **T-11 (kontrakt 30.12, tayyor 02.01):** `git switch -c feature/T-11-kirish-sessiyalar`. Skeletdagi `backend/src/auth/auth.service.ts` va uning testini Jahongir bilan birga o'qing — o'zgarish asosan `username` → `phone` va payload'da (TZ, T-11). `auth/` da Muhammadali ham ishlaydi (T-12, T-13): umumiy faylga tegishdan oldin Jahongir u bilan kelishsin.
+4. **T-39 (08.01), keyin T-53 (14.01) — frontend:** avval skeletdagi `frontend/src/` tuzilmasini tushuntir (sahifa → `api/<modul>.ts` hook → TanStack Query). Sahifalar Jahongirning o'z API'si (T-28, T-35) ustiga quriladi.
 
 ## 7. Har ish sessiyasi oxirida
 

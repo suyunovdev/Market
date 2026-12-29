@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **Rol** | Backend: kassa — smena, sotuv, chek, qaytarish; umumiy pul va miqdor utilitlari |
-| **Modullar** | `shifts/`, `sales/`, `common/money.ts`, `common/quantity.ts`, `common/counters.ts`, `@IdempotencyKey` |
+| **Rol** | Backend: kassa — smena, sotuv, chek, qaytarish; umumiy pul va miqdor utilitlari; ro'yxatdan o'tish, do'konlarni ajratish, rollar va filial ruxsati |
+| **Modullar** | `shifts/`, `sales/`, `common/money.ts`, `common/quantity.ts`, `common/counters.ts`, `@IdempotencyKey`; `auth/` (ro'yxatdan o'tish, `slug.ts` — T-12), `audit/`, `common/guards/`, `common/decorators/`, `src/prisma/` (TenantPrismaService) — T-13 |
 | **Review juftligi** | Jahongir |
-| **Albatta o'qing** | [arxitektura.md](../arxitektura.md) — 4, 6, 7.3–7.7, 10.1-bo'limlar; [api.md](../api.md) — 1, 2, 4.7 |
+| **Albatta o'qing** | [arxitektura.md](../arxitektura.md) — 4, 6, 7.1, 7.3–7.7, 9, 10-bo'limlar; [api.md](../api.md) — 1, 2, 4.1, 4.7 |
 
 Siz do'konning "kassasi"siz: har bir chek, har bir so'm. Bu yerda xato — do'kon egasining puli. Shuning uchun har qoidaning **testi majburiy**, va bitta sotuv hech qachon ikki marta yozilmasligi kerak (internet uzilib, kassir qayta bossa ham).
 
@@ -14,6 +14,8 @@ Siz do'konning "kassasi"siz: har bir chek, har bir so'm. Bu yerda xato — do'ko
 | ID | Task | Kontrakt | Muddat | Sizni kim kutadi |
 | --- | --- | --- | --- | --- |
 | T-06 | Pul, miqdor va raqamlash utilitlari | — | 23.12 | Butun backend |
+| T-12 | Ro'yxatdan o'tish: yangi do'kon | 30.12 | 02.01 | Dalerjon (T-18) |
+| T-13 | Do'konlarni ajratish, rollar va filial ruxsati | 30.12 | 04.01 | Butun backend |
 | T-15 | Smena API | 26.12 | 30.12 | Niginaxon (T-30), Jahongir (T-35, T-47), Husanjon (T-59) |
 | T-33 | Sotuv API | 28.12 | 09.01 | Niginaxon (T-37) |
 | T-34 | Chek va sotuvlar ro'yxati API | 08.01 | 12.01 | Niginaxon (T-38) |
@@ -58,6 +60,65 @@ Siz do'konning "kassasi"siz: har bir chek, har bir so'm. Bu yerda xato — do'ko
 - [ ] Funksiyalar `common/` da, hammasining unit testi bor
 - [ ] `Float` ko'paytirish ishlatilmagan (`Decimal`)
 - [ ] Raqamlash parallel chaqiruvda takrorlanmaydi (test)
+
+## T-12 · Ro'yxatdan o'tish: yangi do'kon · 02.01 (kontrakt 30.12)
+
+> **28.12 dagi taqsimot:** bu task Behruzbekdan sizga o'tdi. Avvalgi muddat — 28.12, yangisi — 02.01.
+
+**Maqsad:** do'kon egasi saytga kirib, bir daqiqada do'kon ochadi. Qoidalar — `arxitektura.md` 7.1.
+
+1. `POST /api/auth/register` `{ storeName, fullName, phone, password }`: nom 2–60 belgi; parol ≥ 8 va telefon bilan bir xil emas.
+2. **Bitta tranzaksiyada:** slug yaratish → `Store` (`plan = STANDARD`, `planExpiresAt = hozir + TRIAL_DAYS`) → "Asosiy filial" → OWNER (`mustChangePassword = false`) → 5 ta xarajat toifasi (Ijara, Kommunal, Oylik, Transport, Boshqa).
+3. **Slug:** lotinga o'girish (`o'` → `o`, `g'` → `g`, `sh` saqlanadi), kichik harf, bo'shliq → `-`, faqat `a-z0-9-`, 3–40 belgi. Band bo'lsa `-2`, `-3`... `admin`, `api`, `s`, `app`, `login` kabi so'zlar band ro'yxatida. Funksiya — `auth/slug.ts`, unit testi bilan.
+4. Telefon band → `409 PHONE_TAKEN`.
+5. Javob login'dagidek: `201 { accessToken, user: Me }` + `rt` cookie.
+6. **Limit:** bir IP'dan soatiga 3 ta ro'yxatdan o'tish (`@Throttle`).
+7. Audit: `CREATE Store`.
+
+**Testlar:** unit — slug (`"Baraka Market"` → `baraka-market`, `"Do'kon №1"` → `dokon-1`, bo'sh yoki band so'z). E2E — ro'yxatdan o'tish → `me` da do'kon va filial; xuddi shu telefon bilan ikkinchi marta → `409`; 4-urinish → `429`; tranzaksiya: filial yaratishda xato bo'lsa do'kon ham yaratilmaydi.
+
+**Qayerdan boshlash:** avval kontrakt PR'i (DTO + Swagger + soxta javob) — Dalerjon shu kuni sahifani boshlaydi. Keyin `slug.ts` va testlari, keyin tranzaksiya.
+
+**Qabul mezoni**
+
+- [ ] Yangi do'kon ochiladi: filial, ega, xarajat toifalari, 14 kunlik sinov
+- [ ] Slug to'g'ri va unique, band so'zlar ishlatilmaydi
+- [ ] Band telefon `409`, limit `429`
+- [ ] Biror qadam xato bersa, hech narsa yaratilmaydi (test)
+
+## T-13 · Do'konlarni ajratish, rollar va filial ruxsati · 04.01 (stub 30.12)
+
+> **28.12 dagi taqsimot:** bu task Behruzbekdan sizga o'tdi. Avvalgi muddat — 30.12, yangisi — 04.01.
+
+**Maqsad:** loyihadagi eng muhim xavfsizlik qoidasi — `arxitektura.md` 10.1 va 9-bo'lim.
+
+1. **Stub (30.12):** `TenantPrismaService` — hozircha oddiy Prisma'ni qaytaradi; `@CurrentUser()` va `@Roles()` skeletda bor. Jamoa H2 da so'rovlarga `storeId` ni o'zi qo'shib ishlaydi — extension tayyor bo'lgach bu zarar qilmaydi.
+2. **CLS:** `nestjs-cls` — `JwtAuthGuard` xodimni bazadan o'qigach `storeId`, `userId`, `role`, `branchId` ni kontekstga yozadi.
+3. **`TenantPrismaService`:** `prisma.$extends({ query: { $allModels: { $allOperations } } })`:
+   - model `TENANT_MODELS` da bo'lsa: `find*`, `count`, `aggregate`, `groupBy`, `update*`, `delete*`, `upsert` → `where.storeId = ctx`; `create`, `createMany` → `data.storeId = ctx` (boshqa qiymat — xato);
+   - kontekstda `storeId` yo'q → `Error('Tenant konteksti yo'q')`;
+   - `runAs(storeId, fn)` — cron, bot va ochiq API uchun.
+   - Interaktiv tranzaksiya (`db.$transaction(async tx => ...)`) ichida ham filtr ishlashini testda isbotlang.
+4. **`JwtAuthGuard`** har so'rovda xodimni o'qiydi: `isActive`, `role`, `storeId`, `branchId`, do'kon `status`. Do'kon `BLOCKED` → `403 STORE_BLOCKED`. SUPER_ADMIN faqat `/api/admin/*` va `/api/auth/*` ga kira oladi, boshqasi — `403`.
+5. **`mustChangePassword`** — skeletdagidek: faqat `/auth/me`, `/auth/change-password`, `/auth/logout`.
+6. **`BranchAccessService.assertBranch(user, branchId)`**: `user.branchId` bo'lsa va boshqa filial so'ralsa → `403 BRANCH_FORBIDDEN`; filial shu do'konniki bo'lmasa → `404`. `resolveBranch(user, branchId?)` — CASHIER va STOREKEEPER uchun `branchId` yuborilmasa o'z filialini qaytaradi.
+7. **`AuditService.log()`** — skeletda faqat server logiga yozadi. T-05 dagi `AuditLog` jadvaliga yozadigan qiling, `storeId` kontekstdan. Imzo o'zgarmaydi: `log(entry, tx?)`.
+8. **Tenant e2e testi** — `test/tenant.e2e-spec.ts`, jadval ko'rinishida: `[metod, yo'l, A do'kon xodimi B do'konning id'si bilan, kutilgan: 404 yoki bo'sh ro'yxat]`. H2 endpoint'lari (users, branches, store, categories, products) uchun to'ldiring. Keyingi modullar egalari o'z qatorlarini qo'shadi.
+9. **Rollar e2e testi** — `test/roles.e2e-spec.ts`: `[metod, yo'l, rol, kutilgan status]`, 9-bo'lim jadvali bo'yicha, H2 endpoint'lari uchun.
+10. Jamoaga qisqa yo'riqnoma (`docs/tenant.md`, 1 sahifa): yangi endpoint qo'shganda tenant va rollar jadvaliga qanday qator qo'shiladi.
+
+**Testlar:** unit — extension: `findMany` ga filtr qo'shiladi, `create` ga `storeId` yoziladi, kontekstsiz so'rov xato beradi, boshqa `storeId` bilan `create` xato beradi. E2E — yuqoridagi ikki jadval.
+
+**Qayerdan boshlash:** avval bitta model (`Category`) uchun extension'ni yozing va testini yashil qiling, keyin `TENANT_MODELS` ga kengaytiring. Prisma hujjatidagi "Client extensions → query component" bo'limini o'qing.
+
+**Qabul mezoni**
+
+- [ ] Kodda `storeId` yozilmasa ham so'rov faqat o'z do'koni ma'lumotini qaytaradi
+- [ ] Boshqa do'konning id'si bilan so'rov `404` (e2e jadval, H2 endpoint'lari)
+- [ ] Kassir boshqa filial bilan ishlay olmaydi (`403 BRANCH_FORBIDDEN`)
+- [ ] Bloklangan xodim yoki do'konning keyingi so'rovi darhol rad etiladi
+- [ ] Tokensiz `401`, rol yetmasa `403` — adashtirilmaydi
+- [ ] Tenant va rollar testlari CI'da yashil
 
 ## T-15 · Smena API · 30.12 (kontrakt 26.12)
 
@@ -201,4 +262,5 @@ E2E: ikki parallel qaytarish oxirgi donaga → bittasi o'tadi.
 
 - Siz Jahongirning juftisiz: mijozlar qarzi va smena bir-biriga bog'liq — uning `getDebt` va qarz to'lovi kodini tushunib turing.
 - Niginaxon kassa ekranini sizning API'ngizga quradi. Har kontrakt o'zgarishini **o'sha kuni** unga yozing.
-- H3 (T-33 + T-34) eng og'ir haftangiz. T-33 ni Yangi yil haftasida boshlang — 09.01 gacha vaqt kam.
+- 28.12 dan sizda T-12 va T-13 ham bor, keyin darhol T-33 (09.01) va T-34. Yangi yil haftasi og'ir: kechikish xavfi bo'lsa — 02.01 da Ilyosga ayting, muddat o'tgandan keyin emas.
+- T-13 — loyihaning eng muhim xavfsizlik qoidasi: testsiz PR qilinmaydi. `auth/` papkasida Jahongir ham ishlaydi (T-11) — bitta faylga ikkalangiz tegadigan bo'lsangiz, oldindan kelishing.
