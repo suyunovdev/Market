@@ -39,7 +39,7 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
       }}
       parser={(displayValue) => {
         if (!displayValue) return 0;
-        const clean = displayValue.replace(/[^\d-]/g, '');
+        const clean = displayValue.replace(/[^\d]/g, '');
         return clean ? parseInt(clean, 10) : 0;
       }}
       style={addonAfter ? { width: '100%' } : { width: '100%', ...style }}

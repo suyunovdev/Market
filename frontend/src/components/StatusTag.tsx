@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Tag } from 'antd';
+import { Tag, theme } from 'antd';
 import { ROLE_MAP, type StatusMeta } from '@/lib/labels';
 import { useTone } from '@/lib/useTone';
 
@@ -17,13 +17,18 @@ export interface StatusTagProps {
   style?: CSSProperties;
 }
 
-const UNKNOWN = { textColor: '#4B5563', bgColor: '#F3F4F6', borderColor: '#D1D5DB' };
-
 /** Holat yoki rolni bir xil ko'rinishda ko'rsatadi; qorong'i rejimda ranglar avtomatik moslanadi. */
 export function StatusTag({ type, value, className, style }: StatusTagProps) {
   const tone = useTone();
+  const { token } = theme.useToken();
   const meta = (MAPS[type] as Record<string, StatusMeta>)[value];
-  const colors = tone.status(meta ?? UNKNOWN);
+  const colors = meta
+    ? tone.status(meta)
+    : {
+        color: token.colorTextSecondary,
+        background: token.colorFillAlter,
+        borderColor: token.colorBorder,
+      };
 
   return (
     <Tag

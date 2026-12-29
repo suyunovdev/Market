@@ -7,6 +7,32 @@
 
 export const TASHKENT_OFFSET_MS = 5 * 60 * 60 * 1000;
 
+export type Unit = 'PIECE' | 'KG' | 'LITER' | 'METER';
+
+export const UNIT_SHORT: Record<Unit, string> = {
+  PIECE: 'dona',
+  KG: 'kg',
+  LITER: 'l',
+  METER: 'm',
+};
+
+/**
+ * Miqdorni birlik bilan formatlaydi:
+ * formatQty(1.25, 'KG') -> "1,25 kg"
+ * formatQty(3, 'PIECE') -> "3 dona"
+ */
+export function formatQty(quantity: number, unit: Unit): string {
+  if (typeof quantity !== 'number' || !Number.isFinite(quantity)) {
+    return `0 ${UNIT_SHORT[unit]}`;
+  }
+  if (unit === 'PIECE') {
+    return `${Math.round(quantity)} ${UNIT_SHORT[unit]}`;
+  }
+  const rounded = Math.round(quantity * 1000) / 1000;
+  const text = rounded.toFixed(3).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+  return `${text || '0'} ${UNIT_SHORT[unit]}`;
+}
+
 /**
  * Pul miqdorini formatlaydi: 350000 -> "350 000 so'm"
  * Nol va manfiy summalarni to'g'ri ko'rsatadi:

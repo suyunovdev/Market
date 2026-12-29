@@ -5,6 +5,7 @@ import {
   formatDateTime,
   formatMoney,
   formatPhone,
+  formatQty,
   formatTime,
   normalizePhone,
 } from './format';
@@ -123,10 +124,23 @@ describe('Vaqt formatlash (Toshkent vaqti UTC+5)', () => {
   });
 });
 
+describe('formatQty', () => {
+  it('miqdorni birlikka qarab formatlaydi (dona — butun, kg/l/m — vergul bilan)', () => {
+    expect(formatQty(1.25, 'KG')).toBe('1,25 kg');
+    expect(formatQty(1.25, 'LITER')).toBe('1,25 l');
+    expect(formatQty(2.5, 'METER')).toBe('2,5 m');
+    expect(formatQty(3, 'PIECE')).toBe('3 dona');
+    expect(formatQty(2.0, 'KG')).toBe('2 kg');
+    expect(formatQty(1.23456, 'KG')).toBe('1,235 kg');
+    expect(formatQty(Number.NaN, 'KG')).toBe('0 kg');
+  });
+});
+
 describe('PhoneInput yordamchi funksiyalari (paste tekshiruvi)', () => {
   it('paste qilingan +998 prefiksli raqamlarni to\'g\'ri ajratib oladi (+998998901234 kabi xatolik bo\'lmaydi)', () => {
     expect(extractLocalPhoneDigits('+998 90 123 45 67')).toBe('901234567');
     expect(extractLocalPhoneDigits('998901234567')).toBe('901234567');
+    expect(extractLocalPhoneDigits('+998901234567')).toBe('901234567');
     expect(extractLocalPhoneDigits('901234567')).toBe('901234567');
     expect(extractLocalPhoneDigits('+998 (93) 555-44-33')).toBe('935554433');
     expect(extractLocalPhoneDigits('90 123 45 67')).toBe('901234567');
