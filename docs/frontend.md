@@ -10,6 +10,7 @@ frontend/src/
   api/         backend bilan aloqa: client.ts (axios), auth.ts, health.ts, schema.d.ts (OpenAPI tiplari)
   app/         ilova yadrosi: routes.ts, menu.ts, router.tsx, theme.ts, themeMode.ts, providers.tsx
   auth/        kirish holati va rol himoyasi: AuthProvider, RequireAuth, RequireRole, access.ts, redirect.ts
+  branch/      joriy filial: BranchProvider, useBranch() (T-36 da tanlagich qo'shiladi)
   components/  umumiy kichik komponentlar (MoneyText, StatusTag, PageHeader, EmptyState, ...)
   layouts/     qobiqlar: MainLayout (menyu + header), AuthLayout (kirish), BlankLayout (vitrina)
   lib/         yordamchilar: format.ts (pul/sana), timezone.ts, tone.ts (rang ohanglari), useTableParams.ts
