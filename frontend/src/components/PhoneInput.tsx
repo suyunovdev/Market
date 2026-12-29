@@ -34,9 +34,8 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
     setDisplayValue(toDisplay(value));
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const inputVal = e.target.value;
-    const digits = extractLocalPhoneDigits(inputVal);
+  const applyRaw = (raw: string) => {
+    const digits = extractLocalPhoneDigits(raw);
     const formatted = formatLocalDigits(digits);
     setDisplayValue(formatted);
 
@@ -50,6 +49,18 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
     }
   };
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    applyRaw(e.target.value);
+  };
+
+  // maxLength={12} bo'lgani uchun "+998 90 123 45 67" paste qilinganda kesilib qolmasligi uchun alohida ushlaymiz
+  const handlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    const pasted = e.clipboardData.getData('text');
+    if (!pasted) return;
+    e.preventDefault();
+    applyRaw(pasted);
+  };
+
   return (
     <Space.Compact style={{ width: '100%', ...style }} className={className}>
       <Space.Addon disabled={disabled} status={status}>
@@ -58,6 +69,7 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
       <Input
         value={displayValue}
         onChange={handleChange}
+        onPaste={handlePaste}
         placeholder={placeholder}
         maxLength={12} // 9 raqam + 3 probel
         disabled={disabled}
