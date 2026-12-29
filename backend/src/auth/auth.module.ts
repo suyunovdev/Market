@@ -5,6 +5,8 @@ import { APP_GUARD } from '@nestjs/core';
 import { PrismaModule } from '../prisma/prisma.module.js';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
+import { RegisterController } from './register.controller.js';
+import { RegisterService } from './register.service.js';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../common/guards/roles.guard.js';
 
@@ -19,9 +21,10 @@ import { RolesGuard } from '../common/guards/roles.guard.js';
       },
     ]),
   ],
-  controllers: [AuthController],
+  controllers: [AuthController, RegisterController],
   providers: [
     AuthService,
+    RegisterService,
     JwtAuthGuard,
     RolesGuard,
     // Har endpoint sukut bo'yicha himoyalangan; ochiq endpoint — @Public()
