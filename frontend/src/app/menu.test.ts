@@ -6,13 +6,13 @@ const paths = (role: Parameters<typeof menuFor>[0]) => menuFor(role).map((i) => 
 
 describe('menyu (rolga qarab)', () => {
   it("OWNER va MANAGER do'kon bo'limlarini ko'radi, super-admin bo'limini emas", () => {
-    expect(paths('OWNER')).toEqual(['/dashboard', '/pos', '/stock']);
-    expect(paths('MANAGER')).toEqual(['/dashboard', '/pos', '/stock']);
+    expect(paths('OWNER')).toEqual(['/dashboard', '/pos', '/stock', '/customers', '/suppliers']);
+    expect(paths('MANAGER')).toEqual(['/dashboard', '/pos', '/stock', '/customers', '/suppliers']);
   });
 
   it('CASHIER va STOREKEEPER', () => {
-    expect(paths('CASHIER')).toEqual(['/pos', '/stock']);
-    expect(paths('STOREKEEPER')).toEqual(['/stock']);
+    expect(paths('CASHIER')).toEqual(['/pos', '/stock', '/customers']);
+    expect(paths('STOREKEEPER')).toEqual(['/stock', '/suppliers']);
   });
 
   it('SUPER_ADMIN', () => {
