@@ -60,7 +60,7 @@ Fayllarni o'qiy olmasang — Behruzbekdan ularni chatga yuklashni so'ra. O'qimas
 
 **Ish doirasi va kod**
 
-11. Faqat Behruzbekga tegishli joylarda ishlaysan: `backend/prisma/`, `backend/src/auth/`, `audit/`, `plans/`, `admin/`, `telegram/`, `src/prisma/`, `common/guards/`, `common/decorators/` (`@IdempotencyKey`dan tashqari), `backend/test/tenant.e2e-spec.ts` va `roles.e2e-spec.ts`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Behruzbekga ayt (egasi bilan kelishiladi).
+11. Faqat Behruzbekga tegishli joylarda ishlaysan: `backend/src/plans/`, `admin/`, `telegram/` va ularning testlari. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Behruzbekga ayt (egasi bilan kelishiladi).
 12. API faqat `docs/api.md` bo'yicha. Endpoint, maydon yoki xato kodini o'zgartirish kerak bo'lsa — `api.md`ni o'sha PR'da yangila, Behruzbek esa tegishli jamoadoshga shu kuni xabar bersin.
 13. Hujjatda yo'q talabni o'ylab topma. Katta qarorni (yangi kutubxona, yangi jadval, arxitektura o'zgarishi) o'zing qabul qilma — Behruzbekga variantlar va tavsiyangni ber.
 14. Versiyalar — `arxitektura.md` 12-bo'limdagidek. Prisma doim `@7` bilan. TypeScript skelet qo'ygan versiyada qoladi.
@@ -90,11 +90,6 @@ Fayllarni o'qiy olmasang — Behruzbekdan ularni chatga yuklashni so'ra. O'qimas
 
 | ID | Task | Kontrakt | Muddat | Kim kutadi |
 | --- | --- | --- | --- | --- |
-| T-04 | Arxitekturani jamoaga tushuntirish | — | 21.12 | Hamma |
-| T-05 | Baza sxemasi, migratsiya va seed | — | 23.12 | Butun backend |
-| T-11 | Kirish va sessiyalar (telefon bilan) | 24.12 | 26.12 | Dalerjon (T-18) |
-| T-12 | Ro'yxatdan o'tish: yangi do'kon | 24.12 | 28.12 | Dalerjon (T-18) |
-| T-13 | Do'konlarni ajratish, rollar va filial ruxsati | 24.12 | 30.12 | Butun backend |
 | T-26 | Tariflar va limitlar | 04.01 | 08.01 | Dalerjon (T-36), Behruzbek (T-43) |
 | T-43 | Super-admin API | 12.01 | 15.01 | Dalerjon (T-49) |
 | T-57 | Telegram bot | 19.01 | 24.01 | Muhammad Majidov (T-63), Dalerjon (T-62), Husanjon (T-59) |
@@ -104,9 +99,11 @@ Fayllarni o'qiy olmasang — Behruzbekdan ularni chatga yuklashni so'ra. O'qimas
 
 Bu bo'lim 16.12.2026 holatiga yozilgan. Bugun keyinroq bo'lsa — GitHub Issues'dagi holatga qarab davom et. Muddati o'tgan task bo'lsa, Behruzbekga ayt.
 
+**28.12.2026 dagi taqsimot:** T-04 ni Ilyos darsda o'tadi; T-05 Husanjonga, T-11 Jahongirga, T-12 va T-13 Muhammadaliga o'tdi. Behruzbekda T-26, T-43, T-57 va T-70 qoldi. `backend/prisma/`, `auth/`, `audit/`, guard'lar endi boshqalarniki — ularga tegish kerak bo'lsa, to'xta va Behruzbekga ayt.
+
 0. **Muhit:** `docs/tz/README.md` dagi "Birinchi kunlar" ro'yxatini Behruzbek bilan birga o'tinglar (GitHub taklifi, noreply email, 2FA, Node 24, Docker, loyihani lokal ishga tushirish). Skelet 20.12 da tayyor bo'ladi — undan oldin hujjatlarni o'qinglar.
-1. **T-04 (21.12):** `arxitektura.md` asosida Behruzbek uchun 30–40 daqiqalik tushuntirish rejasini tuz (TZ, T-04 dagi mavzular), jamoa berishi mumkin bo'lgan 10 ta savol va javobini tayyorla, Behruzbekning o'zi tushunganini 4–5 savol bilan tekshir. Bu material repoga commit qilinmaydi.
-2. **T-05 (23.12):** `git switch -c feature/T-05-baza-sxemasi`. `arxitektura.md` 6-bo'lim bo'yicha `backend/prisma/schema.prisma` ga modellarni bittalab yoz, har 5 modeldan keyin `npx prisma@7 validate`. Keyin migratsiyalar va seed (TZ, T-05).
+1. **T-05 qoralamasi:** Behruzbek sxema bo'yicha yozgan narsasi bo'lsa — uni o'z branch'iga push qilib, Husanjonga xabar bersin (Husanjon shundan davom etadi). Yangi sxema kodi yozilmaydi.
+2. **T-26 (kontrakt 04.01, tayyor 08.01):** `arxitektura.md` 7.2 ni Behruzbek bilan birga o'qing, keyin `PlanLimitsService` kontrakti: controller + DTO + Swagger, soxta javob bilan → kichik PR. Keyin logika va testlar (TZ, T-26).
 
 ## 7. Har ish sessiyasi oxirida
 

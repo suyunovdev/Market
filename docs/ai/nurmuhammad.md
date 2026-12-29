@@ -90,10 +90,6 @@ Fayllarni o'qiy olmasang — Nurmuhammaddan ularni chatga yuklashni so'ra. O'qim
 
 | ID | Task | Kontrakt | Muddat | Kim kutadi |
 | --- | --- | --- | --- | --- |
-| T-08 | Wireframe'lar va asosiy oqimlar | — | 23.12 | Butun frontend |
-| T-09 | Dizayn tokenlari va UI kit | qoralama 23.12 | 26.12 | Dalerjon (T-07), Umidjon (T-22), Muhammad Majidov (T-20) |
-| T-23 | Kassa va chek dizayni | — | 28.12 | Niginaxon (T-21, T-38) |
-| T-24 | Ombor, kirim va mijozlar ekranlari dizayni | — | 30.12 | Muhammad Majidov (T-29), Umidjon (T-39) |
 | T-40 | Hisobotlar, dashboard va super-admin dizayni | — | 09.01 | Dalerjon (T-49), Umidjon (T-65, T-66) |
 | T-55 | Vitrina, Mini App va landing dizayni | — | 16.01 | Muhammad Majidov (T-63), Muhammad Tovboyev (T-68) |
 | T-67 | UI tekshiruvi va matnlar | — | 27.01 | Frontend (H6 tuzatishlari) |
@@ -102,9 +98,11 @@ Fayllarni o'qiy olmasang — Nurmuhammaddan ularni chatga yuklashni so'ra. O'qim
 
 Bu bo'lim 16.12.2026 holatiga yozilgan. Bugun keyinroq bo'lsa — GitHub Issues'dagi holatga qarab davom et. Muddati o'tgan task bo'lsa, Nurmuhammadga ayt.
 
+**28.12.2026 dagi taqsimot:** T-08 va T-24 Muhammad Tovboyevga, T-09 Dalerjonga, T-23 Niginaxonga o'tdi. Nurmuhammadda T-40, T-55 va T-67 qoldi.
+
 0. **Muhit:** `docs/tz/README.md` dagi "Birinchi kunlar" ro'yxatini Nurmuhammad bilan birga o'tinglar (GitHub taklifi, noreply email, 2FA, Node 24, Docker, loyihani lokal ishga tushirish). Skelet 20.12 da tayyor bo'ladi — undan oldin hujjatlarni o'qinglar.
-1. **T-08 (23.12):** `arxitektura.md` 5.1 (sahifalar va rollar) va 8 (oqimlar) dan Nurmuhammad uchun 14 ekran ro'yxatini tuz: har ekranda qaysi ma'lumot, qaysi tugmalar, 4 holat. Bu — Figma'dagi wireframe uchun reja. `docs/dizayn/oqimlar.md` ni 5 oqim bilan yoz.
-2. **T-09 (qoralama 23.12):** tokenlar jadvali va kontrast hisobi (WCAG formulasi bilan) — `docs/dizayn/tokenlar.md`.
+1. **T-40 (09.01):** hisobotlar, dashboard va super-admin dizayni — `arxitektura.md` 5.1 dan shu ekranlar ro'yxatini tuz: har ekranda qaysi ma'lumot, qaysi tugmalar, 4 holat (TZ, T-40).
+2. Tokenlar (T-09) endi Dalerjonda — ranglar va o'lchamlar uchun uning `docs/dizayn/tokenlar.md` faylidan foydalaning.
 
 ## 7. Har ish sessiyasi oxirida
 
