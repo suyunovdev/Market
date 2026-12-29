@@ -60,7 +60,7 @@ Fayllarni o'qiy olmasang — Umidjondan ularni chatga yuklashni so'ra. O'qimasda
 
 **Ish doirasi va kod**
 
-11. Faqat Umidjonga tegishli joylarda ishlaysan: `frontend/src/components/`, `lib/format.ts`, `lib/labels.ts` (Dalerjon bilan kelishib), `pages/customers/`, `pages/suppliers/`, `pages/expenses/`, `pages/reports/`, `pages/dashboard/`, `pages/dev/`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Umidjonga ayt (egasi bilan kelishiladi).
+11. Faqat Umidjonga tegishli joylarda ishlaysan: `frontend/src/pages/expenses/`, `pages/reports/`, `pages/dashboard/`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Umidjonga ayt (egasi bilan kelishiladi).
 12. API faqat `docs/api.md` bo'yicha. Endpoint, maydon yoki xato kodini o'zgartirish kerak bo'lsa — `api.md`ni o'sha PR'da yangila, Umidjon esa tegishli jamoadoshga shu kuni xabar bersin.
 13. Hujjatda yo'q talabni o'ylab topma. Katta qarorni (yangi kutubxona, yangi jadval, arxitektura o'zgarishi) o'zing qabul qilma — Umidjonga variantlar va tavsiyangni ber.
 14. Versiyalar — `arxitektura.md` 12-bo'limdagidek. Prisma doim `@7` bilan. TypeScript skelet qo'ygan versiyada qoladi.
@@ -90,9 +90,6 @@ Fayllarni o'qiy olmasang — Umidjondan ularni chatga yuklashni so'ra. O'qimasda
 
 | ID | Task | Kontrakt | Muddat | Kim kutadi |
 | --- | --- | --- | --- | --- |
-| T-22 | Umumiy komponentlar | — | 28.12 | Butun frontend |
-| T-39 | Mijozlar va yetkazib beruvchilar sahifalari | — | 08.01 | Niginaxon (T-37) |
-| T-53 | Mijoz kartasi: qarz daftar va to'lov | — | 14.01 | Demo 20.01 |
 | T-54 | Xarajatlar sahifasi | — | 17.01 | Demo 20.01 |
 | T-65 | Hisobotlar sahifasi | — | 22.01 | Demo №3 |
 | T-66 | Dashboard | — | 26.01 | Demo №3 |
@@ -102,9 +99,11 @@ Fayllarni o'qiy olmasang — Umidjondan ularni chatga yuklashni so'ra. O'qimasda
 
 Bu bo'lim 16.12.2026 holatiga yozilgan. Bugun keyinroq bo'lsa — GitHub Issues'dagi holatga qarab davom et. Muddati o'tgan task bo'lsa, Umidjonga ayt.
 
+**28.12.2026 dagi taqsimot:** T-22 Niginaxonga, T-39 va T-53 Jahongirga o'tdi. Umidjonda T-54, T-65, T-66 va T-77 qoldi.
+
 0. **Muhit:** `docs/tz/README.md` dagi "Birinchi kunlar" ro'yxatini Umidjon bilan birga o'tinglar (GitHub taklifi, noreply email, 2FA, Node 24, Docker, loyihani lokal ishga tushirish). Skelet 20.12 da tayyor bo'ladi — undan oldin hujjatlarni o'qinglar.
-1. **T-22 (28.12, butun frontend kutyapti):** `git switch -c feature/T-22-umumiy-komponentlar`. Avval `lib/format.ts` va uning testlari (24.12 gacha — boshqalar darhol ishlatadi), keyin `QuantityInput`, `MoneyInput`, `PhoneInput` (paste testi bilan), keyin Select'lar va `/dev/components`.
-2. Skeletdagi komponentlarni (F-2 dan kelgan) avval o'qib chiq va nimasi Market'ga mos emasligini Umidjonga ayt.
+1. **T-54 (17.01):** xarajatlar sahifasi — Jahongirning kontrakti (T-47, 14.01) bo'yicha (TZ, T-54).
+2. Ungacha skeletdagi `frontend/src/` tuzilmasini va Niginaxonning umumiy komponentlarini (T-22) Umidjon bilan o'qib chiqinglar — sahifalarda o'shalar ishlatiladi.
 
 ## 7. Har ish sessiyasi oxirida
 

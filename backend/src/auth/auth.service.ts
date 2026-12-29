@@ -32,7 +32,7 @@ const ME_SELECT = {
 /**
  * Kirish va sessiyalar (arxitektura.md 10.2).
  *
- * SKELET: login `username` bilan. T-11 da Behruzbek telefon bilan login, `storeId` payload'i,
+ * SKELET: login `username` bilan. T-11 da Jahongir telefon bilan login, `storeId` payload'i,
  * `STORE_BLOCKED` va to'liq `Me` (api.md 3-bo'lim) ni qo'shadi.
  */
 @Injectable()

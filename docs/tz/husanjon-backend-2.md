@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **Rol** | Backend: tovar katalogi, ombor (qoldiq, kirim, inventarizatsiya) va onlayn buyurtmalar |
-| **Modullar** | `catalog/`, `stock/`, `orders/` |
-| **Review juftligi** | Behruzbek |
-| **Albatta o'qing** | [arxitektura.md](../arxitektura.md) — 4, 6, 7.3, 7.4, 7.11, 10.1-bo'limlar; [api.md](../api.md) — 2, 4.5, 4.6, 4.12 |
+| **Rol** | Backend: baza sxemasi; tovar katalogi, ombor (qoldiq, kirim, inventarizatsiya) va onlayn buyurtmalar. Frontend: toifalar, tovarlar, kirim va qoldiq sahifalari |
+| **Modullar** | `backend/prisma/`, `src/prisma/tenant-models.ts`, `catalog/`, `stock/`, `orders/`; frontend: `pages/products/`, `pages/categories/`, `pages/stock/`, `pages/receipts/` |
+| **Review juftligi** | Behruzbek. Frontend sahifalaringizni (T-20, T-29) Dalerjon ham ko'radi; `backend/prisma/` PR'ingizni — Ilyos |
+| **Albatta o'qing** | [arxitektura.md](../arxitektura.md) — 4, 5 (frontend), 6, 7.3, 7.4, 7.11, 10.1, 12-bo'limlar; [api.md](../api.md) — 1, 2, 3, 4.5, 4.6, 4.12 |
 
 Siz do'konning "omboriga" javobgarsiz: qaysi tovar qancha bor, qayerdan keldi, qayerga ketdi. **Qoldiqqa faqat sizning `StockService` yozadi** — sotuv ham, qaytarish ham, buyurtma ham shu orqali o'tadi. Shuning uchun `StockService` — loyihaning eng ko'p ishlatiladigan va eng yaxshi testlangan joyi bo'lishi kerak.
 
@@ -13,8 +13,11 @@ Siz do'konning "omboriga" javobgarsiz: qaysi tovar qancha bor, qayerdan keldi, q
 
 | ID | Task | Kontrakt | Muddat | Sizni kim kutadi |
 | --- | --- | --- | --- | --- |
-| T-14 | Toifalar va tovarlar API | 24.12 | 29.12 | Muhammad Majidov (T-20), Muhammadali (T-33) |
-| T-27 | Qoldiq, harakatlar va kirim API | 31.12 | 05.01 | Muhammad Majidov (T-29), Muhammadali (T-33) |
+| T-05 | Baza sxemasi, migratsiya va seed | — | 30.12 | Butun backend |
+| T-14 | Toifalar va tovarlar API | 24.12 | 29.12 | o'zingiz (T-20), Muhammadali (T-33) |
+| T-20 | Toifalar va tovarlar sahifalari | — | 04.01 | Demo 06.01 |
+| T-27 | Qoldiq, harakatlar va kirim API | 31.12 | 05.01 | o'zingiz (T-29), Muhammadali (T-33) |
+| T-29 | Kirim va qoldiq sahifalari | — | 06.01 | — |
 | T-32 | Hisobdan chiqarish va inventarizatsiya API | 08.01 | 13.01 | Muhammad Majidov (T-50) |
 | T-44 | Tovar rasmi va Excel import API | 14.01 | 17.01 | Muhammad Majidov (T-51, T-63) |
 | T-45 | Filiallararo ko'chirish API (past ustuvorlik) | 15.01 | 19.01 | Muhammad Majidov (T-51) |
@@ -23,6 +26,42 @@ Siz do'konning "omboriga" javobgarsiz: qaysi tovar qancha bor, qayerdan keldi, q
 | T-71 | Xatolarni tuzatish: katalog, ombor, buyurtma | — | 31.01 | Pilot |
 
 ---
+
+## T-05 · Baza sxemasi, migratsiya va seed · 30.12
+
+> **28.12 dagi taqsimot:** bu task Behruzbekdan sizga o'tdi. Avvalgi muddat — 23.12, yangisi — 30.12.
+
+**Maqsad:** 31 jadvalli sxema, migratsiyalar va soxta ma'lumot. Butun jamoa shu bazada ishlaydi.
+
+1. Skeletdagi `backend/prisma/schema.prisma` da faqat `User` va `RefreshToken` bor. 6.1-bo'limdagi enum'lar va 6.2-bo'limdagi hamma modelni yozing: bog'lanishlar, `@@index`, `@@unique`.
+   - Har model (Store, RefreshToken, SubscriptionPayment'dan tashqari) — `storeId Int` + `store Store @relation(...)` + `@@index([storeId])`.
+   - Do'kon ichida unique kalitlar — `@@unique([storeId, barcode])`, `@@unique([storeId, number])` va hokazo.
+   - Miqdor — `Decimal @db.Decimal(12, 3)`. Pul — `Int`. `spentAt` — `@db.Date`. `StoreCounter` — `@@id([storeId, key])`.
+2. Skeletda `init` migratsiyasi bor (`User`, `RefreshToken`). Sizniki — keyingisi: `npx prisma migrate dev --create-only --name schema`.
+   - `User` ga majburiy `phone` qo'shiladi, skelet seed'idagi soxta xodimlar (`owner`, `cashier` ...) unga xalaqit beradi. Yaratilgan `migration.sql` boshiga `DELETE FROM "RefreshToken"; DELETE FROM "User";` yozing, keyin `npx prisma migrate dev`. Staging'da ham shu ishlaydi.
+   - `username` o'chgani uchun skeletdagi `auth.service.ts`, DTO'lar va seed **shu PR'da** `phone` ga o'tkaziladi (T-11 ning 1-bandi — Jahongirga xabar bering), aks holda CI qizil bo'ladi.
+3. Ikkinchi migratsiya — qo'lda SQL: `npx prisma migrate dev --create-only --name constraints` → 6.3-bo'limdagi SQL → `npx prisma migrate dev`.
+4. `src/prisma/tenant-models.ts` — `storeId` bor modellar ro'yxati (`TENANT_MODELS`). T-13 shundan foydalanadi.
+5. `prisma/seed.ts` — faqat soxta ma'lumot (`@faker-js/faker`):
+   - **Ikki do'kon** (do'konlar ajratilishini sinash uchun): "Demo Market" (STANDARD, 2 filial) va "Kichik do'kon" (FREE, 1 filial);
+   - har do'konda har rolda bittadan xodim (telefonlar `+99890000000X` ko'rinishida), CASHIER va STOREKEEPER — filialga bog'langan;
+   - "Demo Market": 8 toifa, ~120 tovar (oziq-ovqat, ichimlik, xo'jalik; 15 tasi `KG`), shtrix-kodlar `200...` bilan; 3 yetkazib beruvchi; har filialga kirim (POSTED, qoldiq va tannarx bilan); 20 mijoz (5 tasida qarz); oxirgi 14 kunga ~300 sotuv (har xil to'lov), 5 qaytarish, 10 xarajat; 3 onlayn buyurtma (NEW, CONFIRMED, COMPLETED);
+   - "Kichik do'kon": 20 tovar, 30 sotuv.
+   - Sotuv va kirimlar seed'da ham **qoidaga mos**: `Stock` = `StockMovement` yig'indisi, `Sale` to'lovlari = `total`.
+   - Parol `SEED_PASSWORD` env'dan, repoda yozilmaydi. `NODE_ENV=production` bo'lsa seed **o'zi to'xtaydi**.
+   - SUPER_ADMIN seed'da yaratilmaydi — `npm run create-super-admin` skripti (`SUPER_ADMIN_PHONE`, `SUPER_ADMIN_PASSWORD` env'dan).
+6. Cheklovni qo'lda sinang: `psql` da bitta kassirga ikkinchi `OPEN` smena INSERT qiling — xato berishi kerak.
+7. `arxitektura.md` dagi ER diagrammani yakuniy sxema bilan solishtiring, farq bo'lsa yangilang.
+
+**Qayerdan boshlash:** `arxitektura.md` 6.2 ni AI'ga bering va modellarni bittalab yozdiring; har 5 modeldan keyin `npx prisma@7 validate` qiling. Seed uchun ma'lumot yaratish funksiyalarini (`seedStore`, `seedSales`) alohida yozing.
+
+**Qabul mezoni**
+
+- [ ] Barcha jadvallar va bog'lanishlar sxemada, migratsiya ishlaydi
+- [ ] `npx prisma migrate reset` noldan xatosiz o'tadi va seed ma'lumot qo'shadi
+- [ ] 6.3-bo'limdagi cheklovlar bazada bor, ikkinchi ochiq smena rad etiladi
+- [ ] Seed'da `Stock` va `StockMovement` mos, sotuvlar to'lovlari `total` ga teng
+- [ ] Seed'da haqiqiy odam ma'lumoti va parol yo'q; production'da ishga tushmaydi
 
 ## T-14 · Toifalar va tovarlar API · 29.12 (kontrakt 24.12)
 
@@ -45,7 +84,7 @@ Siz do'konning "omboriga" javobgarsiz: qaysi tovar qancha bor, qayerdan keldi, q
 
 **Testlar:** unit — EAN-13 nazorat raqami (ma'lum kodlar: `4006381333931`), shtrix-kod dublikati, `PIECE` tovarga `minStock: 1.5` → `422`. E2E — boshqa do'konning tovari `404`; kassir tovar yarata olmaydi (`403`).
 
-**Qayerdan boshlash:** kontrakt PR'i birinchi (24.12) — Muhammad Majidov shu kuni sahifani boshlaydi. Keyin toifalar (oddiy CRUD: controller → service → Prisma; tuzilmasi `health/` va `auth/` dagidek, to'liq namuna — F-2 dagi [`chairs` moduli](https://github.com/suyunovdev/Dental/tree/main/backend/src/chairs)), keyin tovarlar.
+**Qayerdan boshlash:** kontrakt PR'i birinchi (24.12) — sahifa (T-20, 28.12 dan o'zingizda) shu kontrakt ustiga quriladi. Keyin toifalar (oddiy CRUD: controller → service → Prisma; tuzilmasi `health/` va `auth/` dagidek, to'liq namuna — F-2 dagi [`chairs` moduli](https://github.com/suyunovdev/Dental/tree/main/backend/src/chairs)), keyin tovarlar.
 
 **Qabul mezoni**
 
@@ -54,6 +93,27 @@ Siz do'konning "omboriga" javobgarsiz: qaysi tovar qancha bor, qayerdan keldi, q
 - [ ] Qidiruv shtrix-kod, artikul va nom bo'yicha ishlaydi
 - [ ] Kassir tannarxni ko'rmaydi
 - [ ] Narx o'zgarishi auditga yoziladi
+
+## T-20 · Toifalar va tovarlar sahifalari · 04.01
+
+> **28.12 dagi taqsimot:** bu task Muhammad Majidovdan sizga o'tdi. Avvalgi muddat — 30.12, yangisi — 04.01.
+
+**Kimdan kutasiz:** o'zingiz (T-14, kontrakt 24.12), Dalerjon (T-09)
+
+**Maqsad:** ega tovarlarni tez kiritadi va topadi. API — `api.md` 4.5 (o'zingizning T-14).
+
+1. **`/categories`:** jadval (nom, tartib, tovarlar soni, holat), qo'shish va tahrir — modal.
+2. **`/products`:** jadval — nom, toifa, shtrix-kod, birlik, narx, tannarx (CASHIER'da ustun yo'q), joriy filialdagi qoldiq (`useBranch()`), holat. Qidiruv (debounce 300 ms) — nom, shtrix-kod yoki artikul; toifa, "kam qolgan", "vitrinada" filtrlari; sahifalash URL'da (`useTableParams`).
+3. **Tovar drawer'i** (qo'shish va tahrir): nom, toifa, shtrix-kod (skaner bilan ham to'ldiriladi — maydonda turganda skanerlash), artikul, birlik, sotuv narxi (`MoneyInput`), kam qolgan chegarasi (`QuantityInput` — birlikka qarab), vitrinada ko'rsatish, tavsif. "Shtrix-kod yaratish" tugmasi (kodi yo'q tovarda). `BARCODE_TAKEN` → maydon ostida xato.
+4. **Tezkor kiritish:** drawer'da "Saqlash va yana qo'shish" — forma tozalanadi, toifa va birlik saqlanib qoladi. `Enter` — saqlash.
+5. Narx o'zgarganda tasdiq so'ramaydi, lekin "Narx o'zgardi: 12 000 → 13 500" xabari chiqadi.
+
+**Qabul mezoni**
+
+- [ ] Toifa va tovar qo'shiladi, tahrirlanadi, nofaol qilinadi
+- [ ] Qidiruv shtrix-kod, artikul va nom bo'yicha ishlaydi; filtrlar URL'da saqlanadi
+- [ ] Kassir tannarxni ko'rmaydi, tahrir tugmalari yo'q
+- [ ] 10 ta tovarni sichqonchasiz kiritish mumkin (Tab, Enter)
 
 ## T-27 · Qoldiq, harakatlar va kirim API · 05.01 (kontrakt 31.12)
 
@@ -96,6 +156,30 @@ E2E: oxirgi 1 dona tovarga `Promise.all` bilan ikki `apply` → bittasi o'tadi, 
 - [ ] Manfiy qoldiq sozlamasi ishlaydi; parallel chiqim qoldiqni buzmaydi (test)
 - [ ] O'tkazilgan kirimni o'zgartirib bo'lmaydi
 - [ ] Kassa katalogi bitta so'rovda keladi
+
+## T-29 · Kirim va qoldiq sahifalari · 06.01
+
+> **28.12 dagi taqsimot:** bu task Muhammad Majidovdan sizga o'tdi.
+
+**Kimdan kutasiz:** o'zingiz (T-27, kontrakt 31.12), Jahongir (T-28), Muhammad Tovboyev (T-24)
+
+**Maqsad:** yetkazib beruvchidan kelgan tovarni kiritish va qoldiqni ko'rish. API — `api.md` 4.6 (qoldiq, harakatlar, kirim), dizayn — T-24.
+
+1. **`/receipts`:** ro'yxat (№, sana, filial, yetkazib beruvchi, summa, holat), filtrlar.
+2. **`/receipts/new` va `/receipts/:id`** (DRAFT — tahrir, POSTED — faqat ko'rish):
+   - yuqorida: filial, yetkazib beruvchi (`SupplierSelect` — Niginaxon T-22; ro'yxatda yo'q bo'lsa — shu yerda qo'shish), izoh;
+   - qatorlar jadvali: tovar (`ProductSelect` — qidiruv yoki skaner), miqdor (`QuantityInput`), kirim narxi, summa (avtomatik); qator qo'shish `Enter` bilan;
+   - pastda jami; "Qoralama saqlash", "O'tkazish" (tasdiq: "Qoldiqqa qo'shiladi, keyin o'zgartirib bo'lmaydi"), "Bekor qilish".
+   - O'tkazilganda: "Qoldiq yangilandi, tannarx qayta hisoblandi".
+3. **`/stock`:** qoldiq jadvali — tovar, miqdor, band, bo'sh, kam qolgan belgisi (qizil), tannarx va qiymat (CASHIER'da yo'q); OWNER uchun ostida jami qiymat. Filtrlar: qidiruv, toifa, "faqat kam qolgan".
+4. **`/stock/movements`:** harakatlar tarixi — vaqt, tovar, tur (rangli belgi — `labels.ts`), miqdor (+ yashil / − qizil), qoldiq, hujjat (bosilsa ochiladi), xodim.
+
+**Qabul mezoni**
+
+- [ ] Kirim qoralama sifatida saqlanadi va o'tkaziladi, qoldiq sahifasida darhol ko'rinadi
+- [ ] O'tkazilgan kirimni o'zgartirib bo'lmaydi (tugmalar yo'q)
+- [ ] Har tovarning harakatlar tarixi va hujjatlari ko'rinadi
+- [ ] 50 qatorli kirim sekinlashmaydi
 
 ## T-32 · Hisobdan chiqarish va inventarizatsiya API · 13.01 (kontrakt 08.01)
 
@@ -216,5 +300,7 @@ T-44 tayyor va kritik xato bo'lmasagina boshlanadi. Vaqt yetmasa — birinchi qi
 
 ## Eslatmalar
 
-- H4 va H5 da 4 ta task bor (T-44, T-45, T-58, T-59). Kechikish xavfi bo'lsa — T-45 ni birinchi qisqartiring va 13.01 da Behruzbek bilan Ilyosga ayting.
-- Siz Behruzbekning juftisiz: uning tenant va auth kodini tushunib turing — u yo'q bo'lsa, siz davom ettirasiz.
+- H4 va H5 da 4 ta task bor (T-44, T-45, T-58, T-59). Kechikish xavfi bo'lsa — T-45 ni birinchi qisqartiring va 13.01 da Ilyosga ayting.
+- Siz Behruzbekning juftisiz. Tenant va auth kodi 28.12 dan Muhammadali (T-12, T-13) va Jahongirda (T-11) — sxemangiz ularga to'g'ridan-to'g'ri ta'sir qiladi: o'zgarishni o'sha kuni ikkalasiga yozing.
+- T-05 ni butun backend kutyapti (30.12). Behruzbek sxema qoralamasini push qilsa — o'shandan davom eting; qilmasa, kutib o'tirmang, noldan boshlang.
+- T-20 va T-29 — frontend sahifalari. Boshlashdan oldin Dalerjonning skeletini (T-07) va `frontend/src/` tuzilmasini o'qing; umumiy komponentlar — Niginaxonda (T-22). Savol bo'lsa — Dalerjonga.

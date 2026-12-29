@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| **Rol** | Frontend yetakchisi: skelet, tema, menyu va rollar; kirish va ro'yxatdan o'tish; xodimlar, filiallar, sozlamalar; super-admin paneli; onlayn buyurtmalar sahifasi |
-| **Papkalar** | `frontend/src/app/`, `auth/`, `branch/`, `layouts/` (PosLayout va PublicLayout'dan tashqari), `pages/auth/`, `pages/staff/`, `pages/settings/`, `pages/profile/`, `pages/admin/`, `pages/orders/` |
+| **Rol** | Frontend yetakchisi: skelet, tema, menyu va rollar; dizayn tokenlari va UI kit; kirish va ro'yxatdan o'tish; xodimlar, filiallar, sozlamalar; super-admin paneli; onlayn buyurtmalar sahifasi |
+| **Papkalar** | `frontend/src/app/`, `auth/`, `branch/`, `layouts/` (PosLayout va PublicLayout'dan tashqari), `pages/auth/`, `pages/staff/`, `pages/settings/`, `pages/profile/`, `pages/admin/`, `pages/orders/`; `docs/dizayn/tokenlar.md`, `docs/dizayn/ui-kit.md` |
 | **Review juftligi** | Muhammad Majidov |
 | **Albatta o'qing** | [arxitektura.md](../arxitektura.md) — 5, 7.1, 7.2, 9-bo'limlar; [api.md](../api.md) — 1, 2, 3, 4.1–4.4, 4.12 (panel), 4.13, 4.14 |
 
@@ -14,6 +14,7 @@ Siz frontendning "skeleti va yuzi"siz: foydalanuvchi birinchi ko'radigan sahifa 
 | ID | Task | Kontrakt | Muddat | Sizni kim kutadi |
 | --- | --- | --- | --- | --- |
 | T-07 | Frontend skeleti: tema, menyu, rol himoyasi | — | 23.12 | Butun frontend |
+| T-09 | Dizayn tokenlari va UI kit | qoralama 30.12 | 02.01 | o'zingiz (T-07), Niginaxon (T-22), Husanjon (T-20) |
 | T-18 | Kirish, ro'yxatdan o'tish va parol sahifalari | — | 29.12 | Demo №1 |
 | T-19 | Xodimlar, filiallar va sozlamalar sahifalari | — | 30.12 | Demo №1 |
 | T-36 | Filial tanlagich, profil va tarif sahifasi | — | 09.01 | — |
@@ -32,7 +33,7 @@ Skeletda (T-01, Ilyos) Vite + React 19 + AntD 6 + TanStack Query + React Router,
 1. **Rollar:** `Role` tipi va `menu.ts` — 5.1-jadvaldagi hamma sahifa (hali yo'qlari — "Tez kunda" bo'sh sahifa bilan), har birida `roles`. Menyu va `RequireRole` bitta shu ro'yxatdan o'qiydi.
 2. **Yo'naltirish:** kirgandan keyin rolga qarab (5.1 ostidagi qoida); `mustChangePassword` → `/change-password`; 403 va 404 sahifalari.
 3. **Layout'lar:** `MainLayout` (chap menyu, header'da do'kon nomi, foydalanuvchi menyusi), `AuthLayout`. `PosLayout` (Niginaxon) va `PublicLayout` (Muhammad Majidov) uchun bo'sh fayl va yo'l.
-4. **Tema:** `theme.ts` — Nurmuhammadning tokenlari (T-09 qoralamasi 23.12; yakuniysi 26.12 da yangilanadi). Komponentlarda rang kodi yo'q.
+4. **Tema:** `theme.ts` — T-09 tokenlari (28.12 dan T-09 ham sizda: qoralama 30.12, yakuniysi 02.01). Komponentlarda rang kodi yo'q.
 5. **`BranchProvider` / `useBranch()`** — stub: CASHIER/STOREKEEPER uchun `me.branchId`, boshqalar uchun birinchi filial. T-36 da tanlagich qo'shiladi.
 6. `lib/labels.ts` — rollar nomlari skeletda bor (`ROLE_MAP`). Ranglarini T-09 tokenlariga moslang; boshqa holatlar shu faylga shu tuzilmada qo'shiladi.
 7. Staging'da "STAGING" belgisi (`VITE_APP_ENV`).
@@ -47,11 +48,32 @@ Skeletda (T-01, Ilyos) Vite + React 19 + AntD 6 + TanStack Query + React Router,
 - [ ] Tema tokenlardan, komponentlarda rang kodi yo'q
 - [ ] `docs/frontend.md` — boshqa frontendchi unga qarab sahifa qo'sha oladi
 
+## T-09 · Dizayn tokenlari va UI kit · 02.01 (qoralama 30.12)
+
+> **28.12 dagi taqsimot:** bu task Nurmuhammaddan sizga o'tdi. Avvalgi muddat — 26.12, yangisi — 02.01.
+
+**Maqsad:** butun ilova bitta rang, shrift va o'lchamlar tizimida. Tokenlarni `theme.ts` ga o'zingiz ko'chirasiz (T-07).
+
+1. **Tokenlar** (`docs/dizayn/tokenlar.md`): ranglar — asosiy (brend), muvaffaqiyat, ogohlantirish, xato, neytrallar; matn darajalari; shrift (o'zbek lotin harflari `o'`, `g'` to'g'ri chiqadigan, masalan Inter yoki Manrope); o'lchamlar (bo'shliqlar, burchak radiusi); AntD token nomlari bilan (`colorPrimary`, `borderRadius` ...).
+2. **Kontrast:** har matn/fon juftligi WCAG AA (≥ 4,5:1, katta matn ≥ 3:1) — jadvalda kontrast qiymati bilan. Hover va bosilgan holatlar ham.
+3. **Holat ranglari** — `labels.ts` uchun: buyurtma holatlari, hujjat holatlari (qoralama, o'tkazilgan, bekor), harakat turlari (kirim, sotuv, qaytdi, hisobdan chiqarildi, inventarizatsiya, ko'chirish), qarz (qizil) — har biri nom va rang bilan.
+4. **UI kit** (Figma shart emas — kodda): tokenlar `frontend/src/app/theme.ts` da; tugmalar, inputlar, jadval, drawer, modal, kartalar, teglar, bo'sh holat va xato holati shu tema bilan qanday ko'rinishi — `docs/dizayn/ui-kit.md` da skrinshotlar bilan. Pul, miqdor va telefon inputlari — Niginaxonning T-22 komponentlari: ular tayyor bo'lgach skrinshotni yangilang.
+5. Faqat yorug' tema (qorong'i — keyin).
+
+**Qayerdan boshlash:** F-2 dagi `docs/dizayn/tokenlar.md` (kontrast jadvali bilan) — tayyor namuna.
+
+**Qabul mezoni**
+
+- [ ] `tokenlar.md` da hamma token AntD nomi bilan
+- [ ] Hamma juftlik AA kontrastdan o'tadi (jadvalda)
+- [ ] Holatlar nomi va rangi bitta jadvalda
+- [ ] Tokenlar `theme.ts` da, asosiy komponentlar skrinshoti `docs/dizayn/ui-kit.md` da
+
 ## T-18 · Kirish, ro'yxatdan o'tish va parol sahifalari · 29.12
 
-**Maqsad:** do'kon egasi bir daqiqada do'kon ochadi. API — `api.md` 4.1 (T-11, T-12 — Behruzbek, kontrakt 24.12).
+**Maqsad:** do'kon egasi bir daqiqada do'kon ochadi. API — `api.md` 4.1 (T-11 — Jahongir, T-12 — Muhammadali; kontrakt 30.12).
 
-1. **`/login`:** telefon (`PhoneInput` — Umidjon T-22; tayyor bo'lmasa vaqtincha oddiy input) + parol. Xatolar: `INVALID_CREDENTIALS`, `USER_BLOCKED`, `STORE_BLOCKED`, `TOO_MANY_REQUESTS` — har biriga tushunarli matn. "Do'kon ochish" havolasi.
+1. **`/login`:** telefon (`PhoneInput` — Niginaxon T-22; tayyor bo'lmasa vaqtincha oddiy input) + parol. Xatolar: `INVALID_CREDENTIALS`, `USER_BLOCKED`, `STORE_BLOCKED`, `TOO_MANY_REQUESTS` — har biriga tushunarli matn. "Do'kon ochish" havolasi.
 2. **`/register`:** do'kon nomi, ismingiz, telefon, parol, parolni takrorlash. Ostida: "14 kun bepul sinov, karta kerak emas". `PHONE_TAKEN` → maydon ostida "Bu raqam bilan do'kon ochilgan. Kirish". Muvaffaqiyat → `/dashboard` va kutib olish xabari ("Birinchi tovaringizni qo'shing").
 3. **`/change-password`:** joriy, yangi, takrorlash; muvaffaqiyatdan keyin rolga qarab yo'naltirish.
 4. Formalar mobil ekranda ham qulay (ega ko'pincha telefondan ochadi).
@@ -146,3 +168,5 @@ Skeletda (T-01, Ilyos) Vite + React 19 + AntD 6 + TanStack Query + React Router,
 - Har seshanba Ilyosga 3 qator: nima tayyor, nima kechikyapti, qanday xavf bor.
 - Frontend jamoadoshlari qotib qolsa — birinchi yordam sizdan.
 - H2 (T-07 + T-18 + T-19) — Demo №1 asosan sizning sahifalaringiz. Kechikish xavfini 27.12 da ayting.
+- T-09 (28.12 dan sizda): tokenlarni butun frontend kutadi — qoralamani 30.12 da bering.
+- Backendchilar ham sahifa yozadi: Husanjon (T-20, T-29), Jahongir (T-39, T-53). Ularning frontend PR'larini siz ham ko'rasiz.
