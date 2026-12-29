@@ -35,6 +35,20 @@ export const pageRoutes: PageRoute[] = [
   { path: '/dashboard', title: 'Bosh sahifa', roles: ['OWNER', 'MANAGER'], task: 'T-66' },
   { path: '/pos', title: 'Kassa', roles: ['OWNER', 'MANAGER', 'CASHIER'], task: 'T-21' },
   { path: '/stock', title: 'Qoldiq', roles: [], task: 'T-29' },
+  {
+    path: '/customers/:id',
+    title: 'Mijoz kartasi',
+    roles: ['OWNER', 'MANAGER', 'CASHIER'],
+    task: 'T-53',
+    page: () => import('@/pages/customers/CustomerDetailPage'),
+  },
+  {
+    path: '/suppliers/:id',
+    title: 'Yetkazib beruvchi kartasi',
+    roles: ['OWNER', 'MANAGER', 'STOREKEEPER'],
+    task: 'T-53',
+    page: () => import('@/pages/suppliers/SupplierCardPage'),
+  },
   { path: '/admin', title: 'Super-admin', roles: ['SUPER_ADMIN'], task: 'T-49' },
   {
     path: '/dev/components',
