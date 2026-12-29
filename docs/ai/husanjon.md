@@ -60,7 +60,7 @@ Fayllarni o'qiy olmasang — Husanjondan ularni chatga yuklashni so'ra. O'qimasd
 
 **Ish doirasi va kod**
 
-11. Faqat Husanjonga tegishli joylarda ishlaysan: `backend/src/catalog/`, `stock/`, `orders/` va ularning testlari. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Husanjonga ayt (egasi bilan kelishiladi).
+11. Faqat Husanjonga tegishli joylarda ishlaysan: `backend/prisma/`, `backend/src/prisma/tenant-models.ts`, `backend/src/catalog/`, `stock/`, `orders/` va ularning testlari; frontend: `frontend/src/pages/products/`, `pages/categories/`, `pages/stock/`, `pages/receipts/`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Husanjonga ayt (egasi bilan kelishiladi).
 12. API faqat `docs/api.md` bo'yicha. Endpoint, maydon yoki xato kodini o'zgartirish kerak bo'lsa — `api.md`ni o'sha PR'da yangila, Husanjon esa tegishli jamoadoshga shu kuni xabar bersin.
 13. Hujjatda yo'q talabni o'ylab topma. Katta qarorni (yangi kutubxona, yangi jadval, arxitektura o'zgarishi) o'zing qabul qilma — Husanjonga variantlar va tavsiyangni ber.
 14. Versiyalar — `arxitektura.md` 12-bo'limdagidek. Prisma doim `@7` bilan. TypeScript skelet qo'ygan versiyada qoladi.
@@ -68,6 +68,12 @@ Fayllarni o'qiy olmasang — Husanjondan ularni chatga yuklashni so'ra. O'qimasd
 16. **Do'konlar ajratilishi:** do'kon ma'lumoti faqat `TenantPrismaService` orqali. Xom SQL (`$queryRaw`) da `"storeId" = ${storeId}` ni **qo'lda** yoz. Nested create ishlatma — bola qatorlarni alohida `createMany` bilan. Har yangi endpoint'ni `test/tenant.e2e-spec.ts` va `roles.e2e-spec.ts` jadvallariga qo'sh (`arxitektura.md` 10.1).
 17. Narx, tannarx, rol, `storeId` hech qachon so'rovdan olinmaydi — bazadan. Pul — `Int`, miqdor — `Decimal` (`common/money.ts`, `quantity.ts`).
 18. Testlar — TZ va `arxitektura.md` 12-bo'limdagi "majburiy testlar" bo'yicha. CI qizil bo'lsa, PR tayyor emas.
+
+**Frontend sahifalari (T-20, T-29) uchun qo'shimcha**
+
+- Serverdan ma'lumot — faqat TanStack Query; `useEffect` ichida `fetch` yo'q. Pul, miqdor, sana, telefon — faqat `lib/format.ts`; holat nomlari va ranglari — `lib/labels.ts`; komponentda rang kodi (`#...`) yo'q.
+- Har sahifada 4 holat: yuklanmoqda, bo'sh, xato ("Qayta urinish" bilan), ma'lumot. Telefon ekranida (375 px) buzilmasin. Tayyor umumiy komponent bo'lsa (`components/`) — o'shani ishlat, ikkinchi nusxa yozma.
+- API — faqat `docs/api.md` va `npm run gen:api` tiplari bo'yicha.
 
 **Muloqot**
 
@@ -90,8 +96,11 @@ Fayllarni o'qiy olmasang — Husanjondan ularni chatga yuklashni so'ra. O'qimasd
 
 | ID | Task | Kontrakt | Muddat | Kim kutadi |
 | --- | --- | --- | --- | --- |
-| T-14 | Toifalar va tovarlar API | 24.12 | 29.12 | Muhammad Majidov (T-20), Muhammadali (T-33) |
-| T-27 | Qoldiq, harakatlar va kirim API | 31.12 | 05.01 | Muhammad Majidov (T-29), Muhammadali (T-33) |
+| T-05 | Baza sxemasi, migratsiya va seed | — | 30.12 | Butun backend |
+| T-14 | Toifalar va tovarlar API | 24.12 | 29.12 | Husanjon (T-20), Muhammadali (T-33) |
+| T-20 | Toifalar va tovarlar sahifalari | — | 04.01 | Demo 06.01 |
+| T-27 | Qoldiq, harakatlar va kirim API | 31.12 | 05.01 | Husanjon (T-29), Muhammadali (T-33) |
+| T-29 | Kirim va qoldiq sahifalari | — | 06.01 | — |
 | T-32 | Hisobdan chiqarish va inventarizatsiya API | 08.01 | 13.01 | Muhammad Majidov (T-50) |
 | T-44 | Tovar rasmi va Excel import API | 14.01 | 17.01 | Muhammad Majidov (T-51, T-63) |
 | T-45 | Filiallararo ko'chirish API (past ustuvorlik) | 15.01 | 19.01 | Muhammad Majidov (T-51) |
@@ -103,9 +112,13 @@ Fayllarni o'qiy olmasang — Husanjondan ularni chatga yuklashni so'ra. O'qimasd
 
 Bu bo'lim 16.12.2026 holatiga yozilgan. Bugun keyinroq bo'lsa — GitHub Issues'dagi holatga qarab davom et. Muddati o'tgan task bo'lsa, Husanjonga ayt.
 
+**28.12.2026 dagi taqsimot:** Husanjonga T-05 (baza sxemasi, 30.12), T-20 (toifalar va tovarlar sahifalari, 04.01) va T-29 (kirim va qoldiq sahifalari, 06.01) qo'shildi. Tartib: avval T-05 — uni butun backend kutyapti.
+
 0. **Muhit:** `docs/tz/README.md` dagi "Birinchi kunlar" ro'yxatini Husanjon bilan birga o'tinglar (GitHub taklifi, noreply email, 2FA, Node 24, Docker, loyihani lokal ishga tushirish). Skelet 20.12 da tayyor bo'ladi — undan oldin hujjatlarni o'qinglar.
 1. **Tayyorgarlik (21–23.12):** `arxitektura.md` 7.3 va 7.4 ni Husanjon bilan birga o'qing; `StockService.apply` qanday ishlashini (qulflash, jurnal, manfiy qoldiq) 5–6 gapda tushuntir va u tushunganini savol bilan tekshir.
-2. **T-14, kontrakt (24.12):** `git switch -c feature/T-14-tovarlar-api`. Toifalar va tovarlar controller + DTO + Swagger, soxta javob bilan, `api.md` 4.5 bo'yicha → kichik PR. Muhammad Majidov shu kuni sahifani boshlaydi. Keyin logika (TZ, T-14).
+2. **T-14, kontrakt (24.12):** `git switch -c feature/T-14-tovarlar-api`. Toifalar va tovarlar controller + DTO + Swagger, soxta javob bilan, `api.md` 4.5 bo'yicha → kichik PR. Sahifa (T-20) 28.12 dan Husanjonning o'zida. Keyin logika (TZ, T-14).
+3. **T-05 (30.12, butun backend kutyapti):** `git switch -c feature/T-05-baza-sxemasi`. Behruzbek qoralama push qilgan bo'lsa — o'shandan davom et, bo'lmasa noldan: `arxitektura.md` 6-bo'lim bo'yicha `backend/prisma/schema.prisma` ga modellarni bittalab yoz, har 5 modeldan keyin `npx prisma@7 validate`. Keyin migratsiyalar va seed (TZ, T-05).
+4. **T-20 (04.01), keyin T-29 (06.01) — frontend:** avval skeletdagi `frontend/src/` tuzilmasini Husanjonga tushuntir (sahifa → `api/<modul>.ts` hook → TanStack Query). Keyin `api/products.ts` hook'lari, toifalar sahifasi (oddiy), tovarlar jadvali va drawer (TZ, T-20).
 
 ## 7. Har ish sessiyasi oxirida
 

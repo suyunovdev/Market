@@ -8,7 +8,7 @@ generator client {
 }
 
 // Skelet (T-01): faqat kirish uchun kerakli ikki jadval.
-// Qolgan 29 jadval, Store bilan bog'lanish va telefon bilan login — T-05 va T-11 (Behruzbek).
+// Qolgan 29 jadval, Store bilan bog'lanish va telefon bilan login — T-05 (Husanjon) va T-11 (Jahongir).
 // Sxema: docs/arxitektura.md, 6-bo'lim.
 
 enum Role {

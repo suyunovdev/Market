@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **Rol** | Backend: xodimlar, filiallar va sozlamalar; mijozlar va qarz daftar; yetkazib beruvchilar; xarajatlar; hisobotlar va dashboard |
-| **Modullar** | `users/`, `store/`, `customers/`, `suppliers/`, `expenses/`, `reports/` |
-| **Review juftligi** | Muhammadali |
-| **Albatta o'qing** | [arxitektura.md](../arxitektura.md) — 4, 6, 7.5, 7.8–7.10, 7.13, 9, 10.1-bo'limlar; [api.md](../api.md) — 2, 4.3, 4.4, 4.8–4.11 |
+| **Rol** | Backend: kirish va sessiyalar; xodimlar, filiallar va sozlamalar; mijozlar va qarz daftar; yetkazib beruvchilar; xarajatlar; hisobotlar va dashboard. Frontend: mijozlar va yetkazib beruvchilar sahifalari, mijoz kartasi |
+| **Modullar** | `auth/` (kirish va sessiyalar — T-11), `users/`, `store/`, `customers/`, `suppliers/`, `expenses/`, `reports/`; frontend: `pages/customers/`, `pages/suppliers/` |
+| **Review juftligi** | Muhammadali. Frontend sahifalaringizni (T-39, T-53) Dalerjon ham ko'radi |
+| **Albatta o'qing** | [arxitektura.md](../arxitektura.md) — 4, 5 (frontend), 6, 7.1, 7.5, 7.8–7.10, 7.13, 9, 10.1-bo'limlar; [api.md](../api.md) — 1, 2, 3, 4.1, 4.3, 4.4, 4.8–4.11 |
 
 Siz do'kon egasining "daftari"siz: kim ishlaydi, kim qancha qarz, kimga qancha qarzmiz, pul qayerga ketdi va oy oxirida qancha foyda qoldi. Hisobotlardagi raqam sotuvlar va kassa bilan **tiyin-tiyinigacha** mos kelishi kerak — aks holda ega tizimga ishonmaydi.
 
@@ -13,16 +13,47 @@ Siz do'kon egasining "daftari"siz: kim ishlaydi, kim qancha qarz, kimga qancha q
 
 | ID | Task | Kontrakt | Muddat | Sizni kim kutadi |
 | --- | --- | --- | --- | --- |
+| T-11 | Kirish va sessiyalar (telefon bilan) | 30.12 | 02.01 | Dalerjon (T-18) |
 | T-16 | Xodimlar API | 24.12 | 28.12 | Dalerjon (T-19) |
 | T-17 | Filiallar va do'kon sozlamalari API | 25.12 | 29.12 | Dalerjon (T-19) |
-| T-28 | Mijozlar va yetkazib beruvchilar API | 31.12 | 06.01 | Umidjon (T-39), Muhammadali (T-33), Muhammad Majidov (T-29), Husanjon (T-59) |
-| T-35 | Qarz daftar va to'lovlar API | 08.01 | 12.01 | Umidjon (T-53) |
+| T-28 | Mijozlar va yetkazib beruvchilar API | 31.12 | 06.01 | o'zingiz (T-39), Muhammadali (T-33), Husanjon (T-29, T-59) |
+| T-35 | Qarz daftar va to'lovlar API | 08.01 | 12.01 | o'zingiz (T-53) |
+| T-39 | Mijozlar va yetkazib beruvchilar sahifalari | — | 08.01 | Niginaxon (T-37) |
 | T-47 | Xarajatlar API | 14.01 | 16.01 | Umidjon (T-54) |
 | T-48 | Hisobotlar API | 15.01 | 20.01 | Umidjon (T-65), o'zingiz (T-61) |
+| T-53 | Mijoz kartasi: qarz daftar va to'lov | — | 14.01 | Demo 20.01 |
 | T-61 | Dashboard API | 21.01 | 23.01 | Umidjon (T-66) |
 | T-73 | Xatolarni tuzatish: xodim, mijoz, qarz, hisobot | — | 31.01 | Pilot |
 
 ---
+
+## T-11 · Kirish va sessiyalar (telefon bilan) · 02.01 (kontrakt 30.12)
+
+> **28.12 dagi taqsimot:** bu task Behruzbekdan sizga o'tdi. Avvalgi muddat — 26.12, yangisi — 02.01.
+
+**Maqsad:** skeletdagi login'ni Market'ga moslash. Endpoint'lar — `api.md` 4.1.
+
+Skeletda login, refresh, logout, `me`, parolni almashtirish **ishlaydi** (username bilan). Siz:
+
+1. **Login telefon bilan:** `{ phone, password }`. Telefon `common/phone.ts` bilan normallashtiriladi (`90 123 45 67` → `+998901234567`).
+2. Tekshiruv tartibi: xodim topilmadi yoki parol xato → `401 INVALID_CREDENTIALS` ("Telefon yoki parol noto'g'ri" — qaysi biri xatoligini aytmaymiz); `isActive = false` → `403 USER_BLOCKED`; do'kon `BLOCKED` → `403 STORE_BLOCKED`.
+3. Access token payload: `{ sub, storeId, role }`. `lastLoginAt` yangilanadi.
+4. `Me` javobi `api.md` 3-bo'limdagidek: `store` ichida `effectivePlan` (T-26 gacha `plan` ning o'zi).
+5. **Limit faqat login'da:** `@Throttle({ default: { limit: 5, ttl: 60000 } })` — global `ThrottlerGuard` YO'Q. F-2 da global limit butun API'ni daqiqasiga 5 so'rovga tushirib qo'ygan edi.
+6. **Audit:** `LOGIN` va `LOGIN_FAILED` (telefon bilan, parolsiz).
+7. `AuthService.revokeAllSessions(userId)` va `revokeStoreSessions(storeId)` (do'kon bloklanganda, T-43) — kontrakt PR'ida bering.
+
+**Testlar:** unit — refresh almashishi; eski tokenni qayta ishlatganda hamma sessiyalar yopilishi. E2E — login → me → refresh → logout → refresh `401`; 6-urinish `429`; 20 ta ketma-ket `GET /api/health` → hammasi `200` (global limit yo'qligini isbotlaydi); bloklangan xodim `403 USER_BLOCKED`; bloklangan do'kon `403 STORE_BLOCKED`.
+
+**Qayerdan boshlash:** skeletdagi `backend/src/auth/auth.service.ts` va uning testini o'qing — o'zgartirish asosan `username` → `phone` va payload'da.
+
+**Qabul mezoni**
+
+- [ ] Telefon bilan login ishlaydi, raqam har xil yozilsa ham topiladi
+- [ ] Refresh token har safar almashadi, eskisi ikkinchi marta ishlamaydi
+- [ ] Bloklangan xodim va bloklangan do'kon kira olmaydi
+- [ ] Limit faqat login'da, boshqa endpoint'larda yo'q (test)
+- [ ] Hech bir javobda `passwordHash` yoki token hash yo'q
 
 ## T-16 · Xodimlar API · 28.12 (kontrakt 24.12)
 
@@ -34,7 +65,7 @@ Siz do'kon egasining "daftari"siz: kim ishlaydi, kim qancha qarz, kimga qancha q
    - `role`: `OWNER` va `SUPER_ADMIN` yaratib bo'lmaydi (`403`); MANAGER faqat CASHIER va STOREKEEPER yaratadi va boshqaradi;
    - CASHIER va STOREKEEPER uchun `branchId` majburiy va shu do'konniki;
    - yangi xodim — `mustChangePassword = true`; parol `common/password.ts` bilan hash.
-3. **Bloklash:** o'zini va OWNER'ni bloklab bo'lmaydi; `AuthService.revokeAllSessions(userId)` (Behruzbek). Parolni tiklashda ham sessiyalar yopiladi.
+3. **Bloklash:** o'zini va OWNER'ni bloklab bo'lmaydi; `AuthService.revokeAllSessions(userId)` (T-11 — 28.12 dan o'zingizda). Parolni tiklashda ham sessiyalar yopiladi.
 4. Javobda hech qachon `passwordHash` yo'q.
 5. Audit: yaratish, rol yoki filial o'zgarishi, bloklash, parolni tiklash.
 6. Tenant va rollar e2e jadvallariga o'z endpoint'laringizni qo'shing.
@@ -106,6 +137,24 @@ Siz do'kon egasining "daftari"siz: kim ishlaydi, kim qancha qarz, kimga qancha q
 - [ ] Daftar oxiridagi qoldiq mijozning qarziga teng (test)
 - [ ] Ikki marta bosish dublikat to'lov yaratmaydi
 
+## T-39 · Mijozlar va yetkazib beruvchilar sahifalari · 08.01
+
+> **28.12 dagi taqsimot:** bu task Umidjondan sizga o'tdi.
+
+**Kimdan kutasiz:** o'zingiz (T-28, kontrakt 31.12), Muhammad Tovboyev (T-24)
+
+**Maqsad:** mijozlar ro'yxati (qarz bilan) va yetkazib beruvchilar. API — `api.md` 4.8, 4.9 (T-28), dizayn — T-24.
+
+1. **`/customers`:** jadval — ism, telefon, qarz (qizil, katta birinchi bo'lishi mumkin), limit, holat; qidiruv; "Faqat qarzdorlar" filtri; ostida jami qarz. Qo'shish va tahrir — drawer (`debtLimit` maydoni CASHIER'ga ko'rinmaydi; "Limitsiz" / "Qarzga bermaslik" / summa).
+2. **`/suppliers`:** jadval — nom, telefon, bizning qarzimiz; qo'shish va tahrir.
+3. Qator bosilsa — kartaga o'tadi (T-53).
+
+**Qabul mezoni**
+
+- [ ] Mijoz va yetkazib beruvchi qo'shiladi va topiladi
+- [ ] Qarz ro'yxatda ko'rinadi, jami to'g'ri
+- [ ] Kassir qarz limitini ko'rmaydi va o'zgartira olmaydi
+
 ## T-47 · Xarajatlar API · 16.01 (kontrakt 14.01)
 
 **Maqsad:** ijara, oylik, transport — hamma xarajat. Endpoint'lar — `api.md` 4.10, qoidalar — `arxitektura.md` 7.10.
@@ -147,6 +196,26 @@ Siz do'kon egasining "daftari"siz: kim ishlaydi, kim qancha qarz, kimga qancha q
 - [ ] Excel fayllar ochiladi va raqamlar JSON bilan bir xil
 - [ ] Foyda faqat egaga ko'rinadi
 
+## T-53 · Mijoz kartasi: qarz daftar va to'lov · 14.01
+
+> **28.12 dagi taqsimot:** bu task Umidjondan sizga o'tdi.
+
+**Kimdan kutasiz:** o'zingiz (T-35, kontrakt 08.01)
+
+**Maqsad:** "qarz daftar" — kim qachon qancha olgan va to'lagan. API — `api.md` 4.8 (ledger, payments — T-35).
+
+1. **`/customers/:id`:** yuqorida — ism, telefon (qo'ng'iroq), qarz (katta), limit; tablar:
+   - **Qarz daftar:** sana, nima (sotuv — chek raqami bosilsa ochiladi; qaytarish; to'lov), summa (+ qizil / − yashil), qoldiq; davr filtri;
+   - **Xaridlar:** shu mijozning cheklari (`GET /sales?customerId=`).
+2. **"Qarz to'lovi"** tugmasi: summa ("Hammasi" tugmasi bilan), usul, izoh; `Idempotency-Key` (oyna ochilganda yaratiladi, qayta urinishda o'sha); naqd va smena yo'q → `SHIFT_REQUIRED` → "Avval kassada smenani oching". Muvaffaqiyat → kichik chek (ixtiyoriy chop etish) va yangi qarz.
+3. **`/suppliers/:id`:** daftar (kirimlar + to'lovlar) va "To'lov" (OWNER, MANAGER; "Kassadan naqd" belgisi).
+
+**Qabul mezoni**
+
+- [ ] Daftardagi oxirgi qoldiq kartadagi qarzga teng
+- [ ] Qarz to'lovi qabul qilinadi, ikki marta bosilsa ikkita yozilmaydi
+- [ ] Yetkazib beruvchiga to'lov qilinadi va daftarda ko'rinadi
+
 ## T-61 · Dashboard API · 23.01 (kontrakt 21.01)
 
 **Maqsad:** ega ilovani ochganda bir qarashda hamma narsa. Endpoint — `GET /api/dashboard`.
@@ -174,4 +243,6 @@ Siz do'kon egasining "daftari"siz: kim ishlaydi, kim qancha qarz, kimga qancha q
 ## Eslatmalar
 
 - Sizda modul ko'p (6 ta), lekin har biri o'rtacha. H2 da ikkita task bor (T-16, T-17) — Dalerjon Demo №1 uchun ikkalasini kutyapti, kontraktlarni 24–25.12 da bering.
-- `$queryRaw` ni eng ko'p siz yozasiz (qarz, hisobotlar). Har birida `"storeId"` — Behruzbek review'da birinchi shuni tekshiradi.
+- `$queryRaw` ni eng ko'p siz yozasiz (qarz, hisobotlar). Har birida `"storeId"` — review'da birinchi shu tekshiriladi.
+- 28.12 dan sizda T-11 (kirish va sessiyalar) ham bor: kontraktini (30.12) Dalerjon T-18 uchun kutyapti. `auth/` papkasida Muhammadali ham ishlaydi (T-12, T-13) — bitta faylga ikkalangiz tegadigan bo'lsangiz, oldindan kelishing.
+- T-39 va T-53 — frontend sahifalari, o'z API'ngiz (T-28, T-35) ustida. Boshlashdan oldin Dalerjonning skeletini (T-07) va `frontend/src/` tuzilmasini o'qing; umumiy komponentlar — Niginaxonda (T-22). Savol bo'lsa — Dalerjonga.
