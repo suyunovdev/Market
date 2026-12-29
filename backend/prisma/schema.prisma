@@ -11,6 +11,29 @@ generator client {
 // Qolgan 29 jadval, Store bilan bog'lanish va telefon bilan login — T-05 (Husanjon) va T-11 (Jahongir).
 // Sxema: docs/arxitektura.md, 6-bo'lim.
 
+// T-39: mijozlar va yetkazib beruvchilar
+model Customer {
+  id           Int       @id @default(autoincrement())
+  name         String
+  phone        String?   @unique
+  email        String?   @unique
+  address      String?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Supplier {
+  id           Int       @id @default(autoincrement())
+  name         String
+  phone        String?   @unique
+  email        String?   @unique
+  address      String?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
 enum Role {
   SUPER_ADMIN
   OWNER
