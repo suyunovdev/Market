@@ -4,6 +4,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { AuditModule } from './audit/audit.module.js';
 import { HealthModule } from './health/health.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { CatalogModule } from './catalog/catalog.module.js';
 import { CustomersModule } from './customers/customers.module.js';
 import { SuppliersModule } from './suppliers/suppliers.module.js';
 
@@ -18,6 +19,7 @@ import { SuppliersModule } from './suppliers/suppliers.module.js';
     AuditModule,
     HealthModule,
     AuthModule,
+    CatalogModule,
     CustomersModule,
     SuppliersModule,
   ],

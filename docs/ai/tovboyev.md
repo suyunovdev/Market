@@ -60,7 +60,7 @@ Fayllarni o'qiy olmasang — Muhammaddan ularni chatga yuklashni so'ra. O'qimasd
 
 **Ish doirasi va kod**
 
-11. Faqat Muhammadga tegishli joylarda ishlaysan: `docs/qa/`, `landing/`, `.github/ISSUE_TEMPLATE/`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Muhammadga ayt (egasi bilan kelishiladi).
+11. Faqat Muhammadga tegishli joylarda ishlaysan: `docs/qa/`, `landing/`, `.github/ISSUE_TEMPLATE/`, `docs/dizayn/` (oqimlar, wireframe, T-24). Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Muhammadga ayt (egasi bilan kelishiladi).
 12. API faqat `docs/api.md` bo'yicha. Endpoint, maydon yoki xato kodini o'zgartirish kerak bo'lsa — `api.md`ni o'sha PR'da yangila, Muhammad esa tegishli jamoadoshga shu kuni xabar bersin.
 13. Hujjatda yo'q talabni o'ylab topma. Katta qarorni (yangi kutubxona, yangi jadval, arxitektura o'zgarishi) o'zing qabul qilma — Muhammadga variantlar va tavsiyangni ber.
 14. Versiyalar — `arxitektura.md` 12-bo'limdagidek. Prisma doim `@7` bilan. TypeScript skelet qo'ygan versiyada qoladi.
@@ -68,6 +68,11 @@ Fayllarni o'qiy olmasang — Muhammaddan ularni chatga yuklashni so'ra. O'qimasd
 16. Test keys — jadval: ID, oldingi holat, qadamlar, kutilgan natija, rol. Xato — GitHub issue (`bug` shabloni) ustuvorlik bilan; tuzatishni o'zing yozmaysan, egasiga berasan.
 17. Har keysni ikki test do'koni (A va B) bilan ham o'ylab ko'r: A do'kon xodimi B do'kon ma'lumotini ko'rmasligi kerak.
 18. Landing — statik HTML + CSS (`landing/`), React emas. Lighthouse talablari TZ'da.
+
+**Wireframe va dizayn (T-08, T-24) uchun qo'shimcha**
+
+- Har dizayn uchun repoda `docs/dizayn/<task>.md`: ekranlar ro'yxati, holatlar, sxema yoki skrinshot, matnlar. Figma shart emas. Ranglar — faqat tokenlar; kontrast WCAG AA.
+- Komponentlar AntD nomlari bilan (Button, Table, Drawer, Modal) — frontendchi nimani ishlatishni bilsin.
 
 **Muloqot**
 
@@ -90,7 +95,9 @@ Fayllarni o'qiy olmasang — Muhammaddan ularni chatga yuklashni so'ra. O'qimasd
 
 | ID | Task | Kontrakt | Muddat | Kim kutadi |
 | --- | --- | --- | --- | --- |
+| T-08 | Wireframe'lar va asosiy oqimlar | — | 04.01 | Butun frontend |
 | T-10 | Test reja va QA tartibi | — | 23.12 | — |
+| T-24 | Ombor, kirim va mijozlar ekranlari dizayni | — | 05.01 | Husanjon (T-29), Jahongir (T-39) |
 | T-25 | Demo №1 keyslari va regress | — | 29.12 | Demo №1 |
 | T-31 | Ombor va kirim keyslari | — | 06.01 | — |
 | T-41 | Kassa keyslari va Demo №2 regress | — | 12.01 | Demo №2 |
@@ -103,9 +110,13 @@ Fayllarni o'qiy olmasang — Muhammaddan ularni chatga yuklashni so'ra. O'qimasd
 
 Bu bo'lim 16.12.2026 holatiga yozilgan. Bugun keyinroq bo'lsa — GitHub Issues'dagi holatga qarab davom et. Muddati o'tgan task bo'lsa, Muhammadga ayt.
 
+**28.12.2026 dagi taqsimot:** Muhammadga T-08 (wireframe'lar va oqimlar, 04.01 — butun frontend kutyapti) va T-24 (ombor, kirim va mijozlar ekranlari dizayni, 05.01) qo'shildi.
+
 0. **Muhit:** `docs/tz/README.md` dagi "Birinchi kunlar" ro'yxatini Muhammad bilan birga o'tinglar (GitHub taklifi, noreply email, 2FA, Node 24, Docker, loyihani lokal ishga tushirish). Skelet 20.12 da tayyor bo'ladi — undan oldin hujjatlarni o'qinglar.
 1. **T-10 (23.12):** `git switch -c feature/T-10-test-reja`. F-2 namunasi asosida `docs/qa/test-reja.md`: nima, qayerda, qachon, keys shakli, xato ustuvorligi (TZ, T-10). Muhammadga test keys nima ekanini va yaxshi xato hisoboti qanday yozilishini misol bilan tushuntir.
 2. Keyin **T-25** uchun ro'yxatdan o'tish va kirish keyslari — `api.md` 2-bo'limdagi xato kodlaridan foydalanib.
+3. **T-08 (04.01):** `arxitektura.md` 5.1 (sahifalar va rollar) va 8 (oqimlar) dan 14 ekran ro'yxatini tuz: har ekranda qaysi ma'lumot, qaysi tugmalar, 4 holat. `docs/dizayn/oqimlar.md` ni 5 oqim bilan (mermaid) yoz. Sxemalarni Muhammad o'zi chizadi (qog'oz yoki bepul asbob) va rasm qilib `docs/dizayn/wireframe/` ga qo'yadi.
+4. **T-24 (05.01):** ombor, kirim va mijozlar ekranlari — `docs/dizayn/t24-ombor-mijozlar.md` (TZ, T-24).
 
 ## 7. Har ish sessiyasi oxirida
 

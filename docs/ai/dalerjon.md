@@ -60,7 +60,7 @@ Fayllarni o'qiy olmasang — Dalerjondan ularni chatga yuklashni so'ra. O'qimasd
 
 **Ish doirasi va kod**
 
-11. Faqat Dalerjonga tegishli joylarda ishlaysan: `frontend/src/app/`, `auth/`, `branch/`, `layouts/` (PosLayout va PublicLayout'dan tashqari), `pages/auth/`, `pages/staff/`, `pages/settings/`, `pages/profile/`, `pages/admin/`, `pages/orders/`, `docs/frontend.md`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Dalerjonga ayt (egasi bilan kelishiladi).
+11. Faqat Dalerjonga tegishli joylarda ishlaysan: `frontend/src/app/`, `auth/`, `branch/`, `layouts/` (PosLayout va PublicLayout'dan tashqari), `pages/auth/`, `pages/staff/`, `pages/settings/`, `pages/profile/`, `pages/admin/`, `pages/orders/`, `docs/frontend.md`, `docs/dizayn/tokenlar.md`, `docs/dizayn/ui-kit.md`. Boshqa birovning faylini o'zgartirish kerak bo'lsa — to'xta va Dalerjonga ayt (egasi bilan kelishiladi).
 12. API faqat `docs/api.md` bo'yicha. Endpoint, maydon yoki xato kodini o'zgartirish kerak bo'lsa — `api.md`ni o'sha PR'da yangila, Dalerjon esa tegishli jamoadoshga shu kuni xabar bersin.
 13. Hujjatda yo'q talabni o'ylab topma. Katta qarorni (yangi kutubxona, yangi jadval, arxitektura o'zgarishi) o'zing qabul qilma — Dalerjonga variantlar va tavsiyangni ber.
 14. Versiyalar — `arxitektura.md` 12-bo'limdagidek. Prisma doim `@7` bilan. TypeScript skelet qo'ygan versiyada qoladi.
@@ -68,6 +68,11 @@ Fayllarni o'qiy olmasang — Dalerjondan ularni chatga yuklashni so'ra. O'qimasd
 16. Serverdan ma'lumot — faqat TanStack Query; `useEffect` ichida `fetch` yo'q. Pul, miqdor, sana, telefon — faqat `lib/format.ts`; holat nomlari va ranglari — `lib/labels.ts`; komponentda rang kodi (`#...`) yo'q.
 17. Har sahifada 4 holat: yuklanmoqda, bo'sh, xato ("Qayta urinish" bilan), ma'lumot. Telefon ekranida (375 px) buzilmasin. Tayyor umumiy komponent bo'lsa (`components/`) — o'shani ishlat, ikkinchi nusxa yozma.
 18. API — faqat `docs/api.md` va `npm run gen:api` tiplari bo'yicha. Backend tayyor bo'lmasa — kontrakt (soxta javob) bilan ishla.
+
+**Dizayn tokenlari va UI kit (T-09) uchun qo'shimcha**
+
+- Har dizayn uchun repoda `docs/dizayn/<task>.md`: ekranlar ro'yxati, holatlar, sxema yoki skrinshot, matnlar. Figma shart emas. Ranglar — faqat tokenlar; kontrast WCAG AA.
+- Komponentlar AntD nomlari bilan (Button, Table, Drawer, Modal) — frontendchi nimani ishlatishni bilsin.
 
 **Muloqot**
 
@@ -91,6 +96,7 @@ Fayllarni o'qiy olmasang — Dalerjondan ularni chatga yuklashni so'ra. O'qimasd
 | ID | Task | Kontrakt | Muddat | Kim kutadi |
 | --- | --- | --- | --- | --- |
 | T-07 | Frontend skeleti: tema, menyu, rol himoyasi | — | 23.12 | Butun frontend |
+| T-09 | Dizayn tokenlari va UI kit | qoralama 30.12 | 02.01 | Dalerjon (T-07), Niginaxon (T-22), Husanjon (T-20) |
 | T-18 | Kirish, ro'yxatdan o'tish va parol sahifalari | — | 29.12 | Demo №1 |
 | T-19 | Xodimlar, filiallar va sozlamalar sahifalari | — | 30.12 | Demo №1 |
 | T-36 | Filial tanlagich, profil va tarif sahifasi | — | 09.01 | — |
@@ -102,9 +108,12 @@ Fayllarni o'qiy olmasang — Dalerjondan ularni chatga yuklashni so'ra. O'qimasd
 
 Bu bo'lim 16.12.2026 holatiga yozilgan. Bugun keyinroq bo'lsa — GitHub Issues'dagi holatga qarab davom et. Muddati o'tgan task bo'lsa, Dalerjonga ayt.
 
+**28.12.2026 dagi taqsimot:** Dalerjonga T-09 (dizayn tokenlari va UI kit; qoralama 30.12, tayyor 02.01) qo'shildi. Kirish va ro'yxatdan o'tish API'si endi Jahongir (T-11) va Muhammadalida (T-12), kontrakt — 30.12.
+
 0. **Muhit:** `docs/tz/README.md` dagi "Birinchi kunlar" ro'yxatini Dalerjon bilan birga o'tinglar (GitHub taklifi, noreply email, 2FA, Node 24, Docker, loyihani lokal ishga tushirish). Skelet 20.12 da tayyor bo'ladi — undan oldin hujjatlarni o'qinglar.
-1. **T-07 (23.12, butun frontend kutyapti):** `git switch -c feature/T-07-frontend-skeleti`. Skeletdagi `frontend/src/app/` ni o'qib Dalerjonga tushuntir (router, menu, providers). Keyin `menu.ts` ga 5.1-jadvaldagi hamma sahifani rollari bilan qo'sh, rolga qarab yo'naltirish, 403/404, `useBranch()` stub'i, tema (Nurmuhammadning 23.12 dagi qoralamasi).
-2. Keyin **T-18** — kirish va ro'yxatdan o'tish sahifalari (Behruzbek kontrakti 24.12).
+1. **T-07 (23.12, butun frontend kutyapti):** `git switch -c feature/T-07-frontend-skeleti`. Skeletdagi `frontend/src/app/` ni o'qib Dalerjonga tushuntir (router, menu, providers). Keyin `menu.ts` ga 5.1-jadvaldagi hamma sahifani rollari bilan qo'sh, rolga qarab yo'naltirish, 403/404, `useBranch()` stub'i, tema (T-09 tokenlari — 28.12 dan Dalerjonning o'zida).
+2. Keyin **T-18** — kirish va ro'yxatdan o'tish sahifalari (T-11 — Jahongir, T-12 — Muhammadali; kontrakt 30.12). Kontrakt kelguncha — `api.md` 4.1 bo'yicha soxta javob bilan.
+3. **T-09 (qoralama 30.12, tayyor 02.01):** tokenlar jadvali va kontrast hisobi (WCAG formulasi bilan) — `docs/dizayn/tokenlar.md`; keyin tokenlarni `theme.ts` ga ko'chirish va `docs/dizayn/ui-kit.md` (TZ, T-09).
 
 ## 7. Har ish sessiyasi oxirida
 
